@@ -1,0 +1,43 @@
+{
+  "approval": {
+    "title": "Approvals",
+    "category": "Category",
+    "categories": {
+      "attendance": "Attendance",
+      "finance": "Finance",
+      "personnel": "People",
+      "administration": "Office"
+    },
+    "tabs": {
+      "create": "New request",
+      "waiting": "To do",
+      "decided": "Done",
+      "created": "Sent"
+    },
+    "empty": {
+      "waiting": "Nothing to approve",
+      "decided": "You haven’t approved anything yet",
+      "created": "You haven’t sent any requests yet"
+    },
+    "searchForm": "Search forms",
+    "searchRequest": "Search by person, content or number",
+    "progress": "Progress",
+    "steps": {
+      "waiting": "Not started",
+      "pending": "In review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "commentPlaceholder": "Add a comment",
+    "withdraw": "Withdraw",
+    "withdrawTitle": "Withdraw this request?",
+    "withdrawHint": "Nobody can approve it after that.",
+    "form": {
+      "enter": "Enter the {label}",
+      "choose": "Choose the {label}",
+      "approvers": "Approvers",
+      "submit": "Submit",
+      "success": "Request sent"
+    }
+  }
+}

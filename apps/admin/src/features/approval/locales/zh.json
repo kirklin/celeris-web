@@ -1,0 +1,43 @@
+{
+  "approval": {
+    "title": "审批",
+    "category": "分类",
+    "categories": {
+      "attendance": "考勤",
+      "finance": "财务",
+      "personnel": "人事",
+      "administration": "行政"
+    },
+    "tabs": {
+      "create": "发起申请",
+      "waiting": "待处理",
+      "decided": "已处理",
+      "created": "已发起"
+    },
+    "empty": {
+      "waiting": "暂无待处理的申请",
+      "decided": "暂无已处理的申请",
+      "created": "暂无已发起的申请"
+    },
+    "searchForm": "搜索审批",
+    "searchRequest": "搜索申请人、内容或编号",
+    "progress": "审批进度",
+    "steps": {
+      "waiting": "未开始",
+      "pending": "审批中",
+      "approved": "已同意",
+      "rejected": "已拒绝"
+    },
+    "commentPlaceholder": "请输入审批意见",
+    "withdraw": "撤回",
+    "withdrawTitle": "确定撤回该申请？",
+    "withdrawHint": "撤回后，审批人将无法继续处理",
+    "form": {
+      "enter": "请输入{label}",
+      "choose": "请选择{label}",
+      "approvers": "审批人",
+      "submit": "提交",
+      "success": "提交成功"
+    }
+  }
+}
