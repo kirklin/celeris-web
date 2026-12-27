@@ -3,14 +3,14 @@ import { formatToDate, formatToDateTime } from "../dateUtil";
 
 describe("formatToDate function", () => {
   it("should return formatted date when given a valid date object", () => {
-    const validDate = new Date("2023-01-01T00:00:00.000Z");
+    const validDate = new Date("2023-01-01T00:00:00.000");
     const expectedOutput = "2023-01-01";
     const actualOutput = formatToDate(validDate);
     expect(actualOutput).toBe(expectedOutput);
   });
 
   it("should return formatted date with the given format when passed a valid date object and a format string", () => {
-    const validDate = new Date("2023-01-01T00:00:00.000Z");
+    const validDate = new Date("2023-01-01T00:00:00.000");
     const formatString = "YYYY-MM-DD";
     const expectedOutput = "2023-01-01";
     const actualOutput = formatToDate(validDate, formatString);
