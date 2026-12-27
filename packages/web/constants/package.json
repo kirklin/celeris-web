@@ -21,5 +21,10 @@
   },
   "dependencies": {
     "lodash-es": "catalog:"
+  },
+  "devDependencies": {
+    "@types/lodash-es": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
   }
 }

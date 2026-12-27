@@ -16,10 +16,9 @@
     "@celeris/locale": "workspace:*",
     "@celeris/types": "workspace:*",
     "@celeris/utils": "workspace:*",
-    "axios": "catalog:",
-    "qs": "catalog:"
+    "axios": "catalog:"
   },
   "devDependencies": {
-    "@types/qs": "catalog:"
+    "vitest": "catalog:"
   }
 }

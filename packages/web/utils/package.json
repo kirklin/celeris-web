@@ -27,10 +27,15 @@
     "prepublishOnly": "npm run build",
     "postinstall": "npm run build"
   },
+  "peerDependencies": {
+    "vue": ">=3.3.4",
+    "vue-router": ">=4.0.0"
+  },
   "dependencies": {
+    "@celeris/constants": "workspace:*",
+    "@celeris/types": "workspace:*",
     "@kirklin/logger": "catalog:",
     "@kirklin/palette": "catalog:",
-    "algorithm-snowflake": "catalog:",
     "colord": "catalog:",
     "crypto-js": "catalog:",
     "dayjs": "catalog:",
@@ -39,10 +44,11 @@
     "path-to-regexp": "catalog:"
   },
   "devDependencies": {
-    "@celeris/constants": "workspace:*",
-    "@celeris/types": "workspace:*",
     "@types/crypto-js": "catalog:",
     "@types/lodash-es": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
   }

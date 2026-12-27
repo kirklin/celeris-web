@@ -8,11 +8,11 @@
     "build": "nitro build",
     "preview": "node .output/server/index.mjs"
   },
-  "dependencies": {},
   "devDependencies": {
     "@celeris/constants": "workspace:*",
     "@celeris/types": "workspace:*",
-    "h3": "catalog:",
-    "nitropack": "catalog:"
+    "consola": "catalog:",
+    "nitropack": "catalog:",
+    "vue-router": "catalog:"
   }
 }

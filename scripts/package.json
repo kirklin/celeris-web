@@ -14,7 +14,10 @@
   },
   "devDependencies": {
     "@types/prompts": "catalog:",
+    "directory-tree": "catalog:",
+    "esno": "catalog:",
     "execa": "catalog:",
-    "prompts": "catalog:"
+    "prompts": "catalog:",
+    "treeify": "catalog:"
   }
 }

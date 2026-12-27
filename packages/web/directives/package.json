@@ -26,6 +26,8 @@
     "@celeris/utils": "workspace:*"
   },
   "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
     "vue": "catalog:"
   }
 }

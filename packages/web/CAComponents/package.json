@@ -23,11 +23,10 @@
     "naive-ui": ">=2.38.2",
     "vue": ">=3.3.4"
   },
-  "dependencies": {},
   "devDependencies": {
-    "@celeris/constants": "workspace:*",
-    "@celeris/utils": "workspace:*",
     "naive-ui": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
     "vue": "catalog:"
   }
 }

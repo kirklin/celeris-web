@@ -17,11 +17,16 @@
     "prepublishOnly": "npm run build",
     "postinstall": "npm run build"
   },
+  "peerDependencies": {
+    "vue": ">=3.3.4",
+    "vue-router": ">=4.0.0"
+  },
   "dependencies": {
     "@celeris/constants": "workspace:*"
   },
   "devDependencies": {
-    "pinia": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
   }

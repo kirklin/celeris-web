@@ -18,14 +18,12 @@
     "unocss": "catalog:"
   },
   "dependencies": {
+    "@iconify/json": "catalog:",
     "@kirklin/reset-css": "catalog:",
-    "animate.css": "catalog:",
     "unocss-preset-chinese": "catalog:",
     "unocss-preset-ease": "catalog:"
   },
   "devDependencies": {
-    "@iconify/json": "catalog:",
-    "@iconify/vue": "catalog:",
     "unocss": "catalog:"
   }
 }

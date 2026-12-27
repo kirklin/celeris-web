@@ -23,11 +23,19 @@
     "prepublishOnly": "npm run build",
     "postinstall": "npm run build"
   },
+  "peerDependencies": {
+    "vue": ">=3.3.4",
+    "vue-i18n": ">=11.0.0"
+  },
   "dependencies": {
     "@celeris/constants": "workspace:*",
     "@celeris/hooks": "workspace:*",
     "@celeris/utils": "workspace:*",
-    "iso-639-1": "catalog:",
+    "iso-639-1": "catalog:"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
     "vue": "catalog:",
     "vue-i18n": "catalog:"
   }

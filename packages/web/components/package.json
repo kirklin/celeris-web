@@ -12,18 +12,19 @@
     "clean": "pnpm rimraf node_modules && pnpm rimraf dist"
   },
   "peerDependencies": {
-    "vue": ">=3.3.4"
+    "vue": ">=3.3.4",
+    "vue-router": ">=4.0.0"
   },
   "dependencies": {
+    "@celeris/assets": "workspace:*",
     "@celeris/ca-components": "workspace:*",
     "@celeris/constants": "workspace:*",
-    "@celeris/styles": "workspace:*",
     "@celeris/utils": "workspace:*",
+    "@iconify/vue": "catalog:",
     "echarts": "catalog:",
     "vue-echarts": "catalog:"
   },
   "devDependencies": {
-    "@celeris/assets": "workspace:*",
     "@celeris/types": "workspace:*",
     "vue": "catalog:",
     "vue-router": "catalog:"
