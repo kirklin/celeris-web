@@ -20,22 +20,22 @@ const defaultRippleOptions: RippleOptions = {
 // 创建 Ripple 指令
 const RippleDirective: Directive = {
   beforeMount(el, binding) {
-    if (binding.value === false) {
-      return;
-    }
+    el.__rippleDisabled__ = binding.value === false;
 
     const options = getRippleOptions(binding.modifiers);
-    const background = el.getAttribute("ripple-background") || options.background;
 
     const eventListener = (event: MouseEvent | TouchEvent) => {
-      createRipple(event, el, background, options);
+      if (!el.__rippleDisabled__) {
+        createRipple(event, el, el.getAttribute("ripple-background") || options.background, options);
+      }
     };
 
     el.addEventListener(options.event, eventListener);
   },
 
   updated(el, binding) {
-    if (!binding.value) {
+    el.__rippleDisabled__ = binding.value === false;
+    if (el.__rippleDisabled__) {
       clearRipple(el);
       return;
     }
@@ -75,6 +75,11 @@ function createRipple(event: MouseEvent | TouchEvent, el: HTMLElement, backgroun
   const ripple = createRippleElement(dx, dy, radius, options.transition, background, zIndex);
   const rippleContainer = createRippleContainer(width, height, border, getComputedStyle(el));
 
+  // The ripple is positioned against the element, which therefore cannot stay static
+  // 波纹相对元素定位，元素不能是 static
+  if (getComputedStyle(el).position === "static") {
+    el.style.position = "relative";
+  }
   rippleContainer.appendChild(ripple);
   el.appendChild(rippleContainer);
 
@@ -155,11 +160,6 @@ function addRippleClearEventListeners(el: HTMLElement, rippleContainer: HTMLElem
     el.removeEventListener("mouseup", clearRipple);
     el.removeEventListener("mouseleave", clearRipple);
     el.removeEventListener("dragstart", clearRipple);
-    setTimeout(() => {
-      if (!el.querySelector(".ripple-container")) {
-        el.style.position = getComputedStyle(el).position !== "static" ? getComputedStyle(el).position : "";
-      }
-    }, transition + 260);
   };
 
   el.addEventListener("mouseup", clearRipple);
