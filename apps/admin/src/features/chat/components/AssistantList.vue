@@ -37,7 +37,7 @@ const results = computed(() => {
           >
             <AssistantAvatar :name="name" />
             <span class="min-w-0 flex-1">
-              <span class="block truncate" :class="{ 'text-link': id === selected.id }">{{ name }}</span>
+              <span class="block truncate">{{ name }}</span>
               <span class="block truncate text-sm text-muted-foreground">{{ description }}</span>
             </span>
           </button>

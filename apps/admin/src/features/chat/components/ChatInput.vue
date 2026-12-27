@@ -33,7 +33,7 @@ function handleEnter(event: KeyboardEvent) {
 
 <template>
   <form class="mx-auto w-full max-w-3xl px-4 pb-4" @submit.prevent="send">
-    <div class="rounded-xl border border-input bg-panel transition-colors focus-within:border-primary">
+    <div class="rounded-2xl border border-input bg-panel transition-colors focus-within:border-primary">
       <NInput
         v-model:value="text"
         type="textarea"

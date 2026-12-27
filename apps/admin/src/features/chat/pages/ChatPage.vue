@@ -24,28 +24,30 @@ watch([() => assistant.value.id, () => conversation.value?.id], () => {
 </script>
 
 <template>
-  <!-- Assistants on the left, the conversation in the middle, the assistant and the history on the right -->
-  <!-- 左侧为助手列表，中间为会话，右侧为助手信息和历史记录 -->
-  <div class="flex h-full">
-    <AssistantList v-if="isAssistantColumnShown" class="w-60 shrink-0 border-r border-border bg-sunken" />
+  <!-- Two panels: the assistants, then the conversation with everything about it on the right -->
+  <!-- 两块面板：左侧为助手列表，右侧为会话及其相关信息 -->
+  <div class="flex h-full gap-2 bg-frame">
+    <AssistantList v-if="isAssistantColumnShown" class="w-64 shrink-0 rounded-xl bg-panel" />
     <NDrawer v-else v-model:show="isAssistantDrawerOpen" placement="left" :width="280">
       <AssistantList />
     </NDrawer>
 
-    <div class="flex min-w-0 flex-1 flex-col">
-      <ChatToolbar
-        :should-show-assistant-button="!isAssistantColumnShown"
-        :should-show-info-button="!isInfoColumnShown"
-        @open-assistants="isAssistantDrawerOpen = true"
-        @open-info="isInfoDrawerOpen = true"
-      />
-      <ChatMessages class="min-h-0 flex-1" />
-      <ChatInput class="shrink-0" />
-    </div>
+    <div class="flex min-w-0 flex-1 rounded-xl bg-panel">
+      <div class="flex min-w-0 flex-1 flex-col">
+        <ChatToolbar
+          :should-show-assistant-button="!isAssistantColumnShown"
+          :should-show-info-button="!isInfoColumnShown"
+          @open-assistants="isAssistantDrawerOpen = true"
+          @open-info="isInfoDrawerOpen = true"
+        />
+        <ChatMessages class="min-h-0 flex-1" />
+        <ChatInput class="shrink-0" />
+      </div>
 
-    <ChatInfo v-if="isInfoColumnShown" class="w-72 shrink-0 border-l border-border" />
-    <NDrawer v-else v-model:show="isInfoDrawerOpen" placement="right" :width="300">
-      <ChatInfo />
-    </NDrawer>
+      <ChatInfo v-if="isInfoColumnShown" class="w-72 shrink-0 border-l border-border" />
+      <NDrawer v-else v-model:show="isInfoDrawerOpen" placement="right" :width="300">
+        <ChatInfo />
+      </NDrawer>
+    </div>
   </div>
 </template>

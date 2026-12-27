@@ -58,7 +58,6 @@ const ratings = computed(() => [
           <button
             type="button"
             class="h-9 min-w-0 flex-1 truncate rounded-lg px-2 text-left"
-            :class="{ 'text-link': conversation.id === selected?.id }"
             :aria-current="conversation.id === selected?.id"
             @click="selectConversation(conversation.id)"
           >

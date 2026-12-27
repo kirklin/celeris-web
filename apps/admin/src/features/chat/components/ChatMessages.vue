@@ -42,7 +42,7 @@ watch([() => conversation.value?.id, () => items.value.length], async () => {
       <template #default="{ item }: { item: ChatMessage & { isWaiting?: boolean } }">
         <div class="mx-auto w-full max-w-3xl px-4 py-3">
           <div v-if="item.isMine" class="flex justify-end">
-            <p class="max-w-[80%] rounded-xl bg-sunken px-4 py-2.5 wrap-anywhere whitespace-pre-wrap" :title="formatToDateTime(item.date)">
+            <p class="max-w-[80%] rounded-xl bg-primary-soft px-4 py-2.5 wrap-anywhere whitespace-pre-wrap" :title="formatToDateTime(item.date)">
               {{ item.text }}
             </p>
           </div>
