@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { logger } from "@celeris/utils";
-import { useNaiveUIConfigProvider } from "~/composables";
+import { useAppSetting, useNaiveUIConfigProvider } from "~/composables";
 import { subscribeStore } from "~/store/subscribe";
 
 /**
@@ -10,6 +10,10 @@ import { subscribeStore } from "~/store/subscribe";
 subscribeStore();
 logger.info("I'm ready!  ⸜(๑'ᵕ'๑)⸝⋆*");
 const { configProviderProps } = useNaiveUIConfigProvider();
+const { getLocale } = useAppSetting();
+watchEffect(() => {
+  document.documentElement.lang = getLocale.value;
+});
 </script>
 
 <template>
