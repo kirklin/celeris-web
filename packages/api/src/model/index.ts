@@ -6,3 +6,4 @@ export * from "./dashboard";
 export * from "./message";
 export * from "./organization";
 export * from "./page";
+export * from "./workplace";

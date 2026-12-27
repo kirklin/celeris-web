@@ -20,6 +20,7 @@ import type {
   ServerPage,
   UserAnalysis,
   UserInfo,
+  WorkplaceOverview,
 } from "./model";
 
 // Define the API endpoint URLs
@@ -33,6 +34,7 @@ const API = {
   DataOverview: "/dashboard/data-overview",
   UserAnalysis: "/dashboard/user-analysis",
   ApiUsage: "/dashboard/api-usage",
+  Workplace: "/workplace/overview",
   Departments: "/organization/departments",
   Members: "/organization/members",
   RemoveMembers: "/organization/members/remove",
@@ -167,6 +169,7 @@ function createQueries(client: HttpClient) {
     dataOverview: () => ({ queryKey: ["dashboard", "data-overview"], queryFn: get<DataOverview>(API.DataOverview) }),
     userAnalysis: () => ({ queryKey: ["dashboard", "user-analysis"], queryFn: get<UserAnalysis>(API.UserAnalysis) }),
     apiUsage: () => ({ queryKey: ["dashboard", "api-usage"], queryFn: get<ApiUsage>(API.ApiUsage) }),
+    workplace: () => ({ queryKey: ["workplace"], queryFn: get<WorkplaceOverview>(API.Workplace) }),
     departments: () => ({ queryKey: ["organization", "departments"], queryFn: get<Department[]>(API.Departments) }),
     members: () => ({ queryKey: ["organization", "members"], queryFn: get<Member[]>(API.Members) }),
     groups: () => ({ queryKey: ["organization", "groups"], queryFn: get<Group[]>(API.Groups) }),
