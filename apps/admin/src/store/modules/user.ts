@@ -11,6 +11,7 @@ import { PAGE_NOT_FOUND_ROUTE } from "~/router/routes/basic";
 import { createLoginLocation, getLoginRedirect, isPageNotFound } from "~/router/utils";
 import { DEFAULT_PROJECT_SETTING } from "~/setting/projectSetting";
 import { usePermissionStore } from "~/store/modules/permission";
+import { loginStorage, setShouldRememberLogin } from "~/store/plugin/loginStorage";
 import { APP_USER_STORE_ID } from "../constants";
 
 interface UserState {
@@ -45,8 +46,8 @@ interface UserState {
 
 export const useUserStore = defineStore(APP_USER_STORE_ID, {
   persist: {
-    pick: ["userInfo", "token", "refreshToken", "roleList", "updatedAt"],
-    storage: DEFAULT_PROJECT_SETTING.permissionCacheType === PermissionCacheTypeConstants.LOCAL_STORAGE ? localStorage : sessionStorage,
+    pick: ["userInfo", "token", "refreshToken", "roleList"],
+    storage: DEFAULT_PROJECT_SETTING.permissionCacheType === PermissionCacheTypeConstants.LOCAL_STORAGE ? loginStorage : sessionStorage,
   },
   state: (): UserState => ({
     // Whether the user should be logged in
@@ -170,7 +171,7 @@ export const useUserStore = defineStore(APP_USER_STORE_ID, {
      * @param {object} payload - Login parameters and options.
      * @param {string} payload.username - The username of the user.
      * @param {string} payload.password - The password of the user.
-     * @param {boolean} payload.remember - Whether to remember the user. 是否记住用户
+     * @param {boolean} payload.remember - Whether to stay logged in after the browser is closed. 关闭浏览器后是否保持登录
      * @param {boolean} [payload.redirectToHome] - Whether to redirect to the home page after login. 登录后是否重定向到首页
      * @param {MessageMode} [payload.errorMessageMode] - The error message display mode.
      * @returns {Promise<UserInfo|null>} The user's information or null if there was an error.
@@ -181,8 +182,9 @@ export const useUserStore = defineStore(APP_USER_STORE_ID, {
       errorMessageMode?: MessageMode;
     }) {
       try {
-        const { errorMessageMode, redirectToHome = true, ...loginParams } = payload;
+        const { errorMessageMode, redirectToHome = true, remember, ...loginParams } = payload;
         const { token } = await loginApi(loginParams, errorMessageMode);
+        setShouldRememberLogin(remember);
         this.setToken(token);
         return this.performAfterLoginAction(redirectToHome);
       } catch (error) {

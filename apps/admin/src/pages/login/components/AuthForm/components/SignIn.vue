@@ -20,6 +20,7 @@ const loginFormModel: SignInFromType = reactive<SignInFromType>({
   username: "kirklin",
   password: "123456",
 });
+const shouldRemember = ref(true);
 const loginRules: FormRules = reactive({
   username: [{ required: true, message: t("page.login.form.username.error"), trigger: "blur" }],
   password: [{ required: true, message: t("page.login.form.password.error"), trigger: "blur" }],
@@ -46,7 +47,7 @@ async function signIn(e: Event) {
     // Login the user
     const userInfo = await useUserStore().login({
       ...unref(loginFormModel),
-      remember: true,
+      remember: shouldRemember.value,
       errorMessageMode: "none",
     });
     if (userInfo) {
@@ -82,7 +83,7 @@ async function signIn(e: Event) {
     </NFormItem>
     <div class="flex flex-col items-end gap-6">
       <div class="flex justify-between w-full">
-        <NCheckbox size="large">
+        <NCheckbox v-model:checked="shouldRemember" size="large">
           {{ t('page.login.form.remember') }}
         </NCheckbox>
         <NButton text type="primary" @click="emit('forgotPassword')">
