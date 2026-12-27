@@ -1,22 +1,14 @@
 {
   "extends": "@celeris/tsconfig/tsconfig.base.json",
   "compilerOptions": {
-    "target": "esnext",
     "lib": [
       "esnext",
       "dom"
     ],
-    "baseUrl": ".",
-    "module": "esnext",
-    "strict": true,
-    "sourceMap": false,
-    "allowSyntheticDefaultImports": true,
-    "skipLibCheck": true
+    "sourceMap": false
   },
   "include": [
-    "src/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules"
+    "index.ts",
+    "src"
   ]
 }

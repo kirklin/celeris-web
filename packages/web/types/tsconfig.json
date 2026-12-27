@@ -1,9 +1,7 @@
 {
   "extends": "@celeris/tsconfig/tsconfig.base.json",
-  "compilerOptions": {
-    "target": "esnext",
-    "baseUrl": ".",
-    "module": "esnext"
-  },
-  "include": ["src"]
+  "include": [
+    "index.ts",
+    "src"
+  ]
 }
