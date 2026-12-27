@@ -2,7 +2,7 @@
   "name": "@celeris/theme",
   "type": "module",
   "version": "0.0.3",
-  "description": "Colours, CSS variables and the Tailwind theme shared by every framework",
+  "description": "Colours, icons, CSS variables and the Tailwind theme shared by every framework",
   "author": "Kirk Lin (https://github.com/kirklin)",
   "license": "MIT",
   "homepage": "https://github.com/kirklin/celeris-web",
@@ -16,11 +16,13 @@
   ],
   "exports": {
     ".": "./src/index.ts",
+    "./tailwind": "./src/tailwind.ts",
     "./package.json": "./package.json",
     "./theme.css": "./theme.css"
   },
   "files": [
     "dist",
+    "icons",
     "theme.css"
   ],
   "scripts": {
@@ -29,12 +31,17 @@
     "typecheck": "tsc",
     "prepack": "pnpm run build"
   },
+  "peerDependencies": {
+    "tailwindcss": ">=4.0.0"
+  },
   "dependencies": {
+    "@iconify/tailwind4": "catalog:",
     "@kirklin/palette": "catalog:",
     "colord": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "tailwindcss": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
@@ -42,6 +49,7 @@
   "publishConfig": {
     "exports": {
       ".": "./dist/index.mjs",
+      "./tailwind": "./dist/tailwind.mjs",
       "./package.json": "./package.json",
       "./theme.css": "./theme.css"
     }

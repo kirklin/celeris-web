@@ -565,6 +565,9 @@ importers:
 
   packages/theme:
     dependencies:
+      '@iconify/tailwind4':
+        specifier: 'catalog:'
+        version: 1.2.3(tailwindcss@4.3.5)
       '@kirklin/palette':
         specifier: 'catalog:'
         version: 0.2.1
@@ -575,6 +578,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.3.5
       tsdown:
         specifier: 'catalog:'
         version: 0.23.13(@vue/language-core@3.4.5)(typescript@7.1.2)(vue-tsc@3.4.5(typescript@7.1.2))
