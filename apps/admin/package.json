@@ -25,6 +25,7 @@
     "@vueuse/core": "catalog:",
     "colord": "catalog:",
     "headless-highlighter": "catalog:",
+    "markdown-it": "catalog:",
     "naive-ui": "catalog:",
     "pinia": "catalog:",
     "pinia-plugin-persistedstate": "catalog:",
