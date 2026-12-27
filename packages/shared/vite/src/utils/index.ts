@@ -24,10 +24,11 @@ export function updateEnvVariables(envConf: Recordable<string>): Partial<ViteEnv
     // 根据键名和值类型进行特殊处理
     // Perform special handling according to key name and value type
     switch (key) {
-      case "VITE_PORT":
+      case "VITE_PORT": {
         realValue = Number(realValue) || 8888;
         break;
-      case "VITE_PROXY":
+      }
+      case "VITE_PROXY": {
         if (realValue) {
           try {
             // 将VITE_PROXY转换为JSON对象，并替换单引号为双引号，如果失败则设置为空对象
@@ -38,15 +39,19 @@ export function updateEnvVariables(envConf: Recordable<string>): Partial<ViteEnv
           }
         }
         break;
-      default:
+      }
+      default: {
         // 将字符串"true"和"false"转换为布尔值，其他情况不变
         // Convert string "true" and "false" to boolean values, otherwise keep unchanged
         realValue = realValue === "true" ? true : realValue === "false" ? false : realValue;
+      }
     }
 
     // 设置环境变量的值，如果是字符串类型则直接赋值，否则转换为JSON字符串赋值，并将其添加到viteEnv对象中
     // Set the value of the environment variable, if it is a string type then assign directly, otherwise convert to JSON string and assign, and add it to the viteEnv object
-    if (realValue) {
+    // `false` is a real value here: it is how a switch gets turned off
+    // 这里的 `false` 是有效值，用来关闭某个开关
+    if (realValue !== "") {
       viteEnv[key] = realValue;
       process.env[key] = typeof realValue === "string" ? realValue : JSON.stringify(realValue);
     }
