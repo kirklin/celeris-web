@@ -19,6 +19,18 @@ export const [provideMessageView, useInjectedMessageView] = createInjectionState
   const current = computed(() => messageStore.current);
   const members = computed(() => current.value ? getMembers(current.value) : []);
 
+  // The answers to each message, from the first to the latest
+  // 每条消息收到的回复，按时间先后排列
+  const replyIds = computed(() => {
+    const ids: Record<string, string[]> = {};
+    for (const { id, replyToId, isRecalled } of current.value?.messages ?? []) {
+      if (replyToId && !isRecalled) {
+        (ids[replyToId] ??= []).push(id);
+      }
+    }
+    return ids;
+  });
+
   function getGroup({ groupId }: Conversation) {
     return organizationStore.groups.find(({ id }) => id === groupId);
   }
@@ -89,7 +101,7 @@ export const [provideMessageView, useInjectedMessageView] = createInjectionState
   // 各会话中正在输入的成员
   const typingMembers = ref<Record<string, string | undefined>>({});
 
-  return { current, members, getGroup, getMembers, getName, getSenderName, getSummary, drafts, setDraft, highlightedId, jumpTo, getElementId, typingMembers };
+  return { current, members, replyIds, getGroup, getMembers, getName, getSenderName, getSummary, drafts, setDraft, highlightedId, jumpTo, getElementId, typingMembers };
 });
 
 export function useMessageView() {

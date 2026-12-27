@@ -2,7 +2,7 @@
  * One click away on every message
  * 消息上可以直接点击的表情
  */
-export const QUICK_REACTIONS = ["👍", "👌", "❤️", "🎉", "😄"];
+export const QUICK_REACTION = "👍";
 
 export const EMOJIS = [
   "😀",

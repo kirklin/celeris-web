@@ -27,6 +27,14 @@ export function useFormatTime() {
   }
 
   /**
+   * The exact moment: the time for today, the day and the time for anything before
+   * 准确的时刻：今天只显示时间，更早显示日期和时间
+   */
+  function formatMoment(time: number): string {
+    return getDaysAgo(time, now.value.getTime()) === 0 ? formatClock(time) : `${formatDay(time)} ${formatClock(time)}`;
+  }
+
+  /**
    * As short as it gets, for lists: the time for today, the day for anything before
    * 列表中使用的最短形式：今天显示时间，更早显示日期
    */
@@ -51,5 +59,5 @@ export function useFormatTime() {
     return `${formatDay(time)} ${formatClock(time)}`;
   }
 
-  return { now, formatClock, formatDay, formatShort, formatRelative };
+  return { now, formatClock, formatDay, formatMoment, formatShort, formatRelative };
 }

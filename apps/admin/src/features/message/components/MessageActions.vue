@@ -3,13 +3,15 @@ import type { Message } from "@celeris/api/model";
 import type { DropdownOption } from "naive-ui";
 import { renderIcon } from "@celeris/vue";
 import { useMessageStore } from "~/stores/message";
-import { QUICK_REACTIONS } from "../emojis";
+import { QUICK_REACTION } from "../emojis";
 import { useMessageView } from "../useMessageView";
 import EmojiPicker from "./EmojiPicker.vue";
 
 const { message } = defineProps<{
   message: Message;
 }>();
+
+const BUTTON_CLASS = "h-6! w-8! rounded-none!";
 
 const { t } = useI18n();
 const { copy } = useCopy();
@@ -36,21 +38,13 @@ function handleSelect(key: string) {
 </script>
 
 <template>
-  <div v-if="current?.type !== 'bot'" class="items-center rounded-lg border border-border bg-popover p-0.5 shadow-block" @click.stop>
-    <button
-      v-for="emoji in QUICK_REACTIONS.slice(0, 3)"
-      :key="emoji"
-      type="button"
-      class="flex size-7 items-center justify-center rounded-md transition-colors hover:bg-hover"
-      :aria-label="t('message.reactWith', { emoji })"
-      @click="react(emoji)"
-    >
-      {{ emoji }}
-    </button>
-    <EmojiPicker :label="t('message.moreReactions')" class="size-7!" @select="react" />
-    <CAIconButton :label="t('message.reply')" icon="icon-[ca--reply]" placement="top" class="size-7!" @click="setDraft(current!.id, { replyToId: message.id })" />
+  <!-- One bar, divided by lines. 连成一条的操作栏，以细线分隔 -->
+  <div v-if="current?.type !== 'bot'" class="divide-x divide-border overflow-hidden rounded-md border border-border bg-popover" @click.stop>
+    <CAIconButton :label="t('message.like')" icon="icon-[ca--thumb-up]" placement="top" :class="BUTTON_CLASS" @click="react(QUICK_REACTION)" />
+    <EmojiPicker :label="t('message.moreReactions')" :class="BUTTON_CLASS" @select="react" />
+    <CAIconButton :label="t('message.reply')" icon="icon-[ca--reply]" placement="top" :class="BUTTON_CLASS" @click="setDraft(current!.id, { replyToId: message.id })" />
     <NDropdown v-if="options.length" v-model:show="isMenuOpen" :options="options" trigger="click" placement="bottom-end" @select="handleSelect">
-      <CAIconButton :label="t('common.more')" icon="icon-[ca--more]" placement="top" :tooltip-disabled="isMenuOpen" class="size-7!" />
+      <CAIconButton :label="t('common.more')" icon="icon-[ca--more]" placement="top" :tooltip-disabled="isMenuOpen" :class="BUTTON_CLASS" />
     </NDropdown>
   </div>
 </template>

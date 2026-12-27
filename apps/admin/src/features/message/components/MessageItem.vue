@@ -17,19 +17,22 @@ const { message } = defineProps<{
 const { t } = useI18n();
 const messageStore = useMessageStore();
 const { currentMember, getMemberName } = useOrganizationStore();
-const { current, getSenderName, getSummary, setDraft, highlightedId, jumpTo, getElementId } = useMessageView();
-const { formatClock } = useFormatTime();
+const { current, replyIds, getSenderName, getSummary, setDraft, highlightedId, jumpTo, getElementId } = useMessageView();
+const { formatClock, formatMoment } = useFormatTime();
 
 const isSystem = computed(() => message.content.type === "system" || message.isRecalled);
 const repliedMessage = computed(() => current.value?.messages.find(({ id }) => id === message.replyToId));
 
-// Touch screens have no hover, a tap shows the actions there
-// 触屏没有悬停状态，点击消息即可显示操作按钮
+// The time and the actions only show up on the message under the mouse, so that a conversation stays calm.
+// Touch screens have no hover, a tap shows them there
+// 时间和操作栏只在鼠标移到消息上时显示，保持会话简洁；触屏没有悬停状态，点击消息即可显示
 const itemRef = useTemplateRef<HTMLElement>("item");
 const isActive = ref(false);
 onClickOutside(itemRef, () => {
   isActive.value = false;
 });
+
+const revealClass = computed(() => ["transition-opacity group-focus-within:opacity-100 group-hover:opacity-100", isActive.value ? "opacity-100" : "opacity-0"]);
 
 function editAgain() {
   if (message.content.type === "text") {
@@ -62,12 +65,14 @@ function editAgain() {
           <AppTile v-if="current?.type === 'bot'" icon="icon-[ca--approval]" color="green" :size="32" />
           <NameAvatar v-else :name="getSenderName(message)" />
         </MemberPopover>
+        <!-- The name is only shown once, so the time takes the place of the avatar. 连续的消息不再显示姓名，时间显示在头像的位置 -->
+        <time v-else :title="formatToDateTime(message.sentAt)" class="block pt-2.5 text-center text-xs text-subtle-foreground tabular-nums" :class="revealClass">{{ formatClock(message.sentAt) }}</time>
       </div>
 
-      <div class="flex max-w-[min(80%,36rem)] min-w-0 flex-col" :class="message.isMine ? 'items-end' : 'items-start'">
-        <p v-if="isGroupStart" class="mb-1 flex items-baseline gap-2 text-xs text-muted-foreground">
-          <span v-if="!message.isMine">{{ getSenderName(message) }}</span>
-          <time :title="formatToDateTime(message.sentAt)" class="text-subtle-foreground tabular-nums">{{ formatClock(message.sentAt) }}</time>
+      <div class="flex max-w-[min(80%,36rem)] @xl:max-w-[min(100%-13rem,36rem)] min-w-0 flex-col" :class="message.isMine ? 'items-end' : 'items-start'">
+        <p v-if="isGroupStart" class="mb-1 flex items-baseline gap-2 text-xs text-muted-foreground" :class="{ 'flex-row-reverse': message.isMine }">
+          <span>{{ getSenderName(message) }}</span>
+          <time :title="formatToDateTime(message.sentAt)" class="whitespace-nowrap text-subtle-foreground tabular-nums" :class="revealClass">{{ formatMoment(message.sentAt) }}</time>
         </p>
 
         <div class="flex max-w-full items-end gap-1.5" :class="{ 'flex-row-reverse': message.isMine }">
@@ -79,14 +84,23 @@ function editAgain() {
                 </button>
               </template>
             </MessageContent>
+            <!-- Next to the bubble, or above it where that would be too narrow. 显示在气泡旁边，空间不足时显示在上方 -->
             <MessageActions
               :message="message"
-              class="absolute bottom-full z-10 mb-[-0.5rem] group-focus-within:flex group-hover:flex"
-              :class="[message.isMine ? 'right-0' : 'left-0', isActive ? 'flex' : 'hidden']"
+              class="absolute bottom-full z-10 mb-[-0.5rem] group-focus-within:flex group-hover:flex @xl:top-0 @xl:bottom-auto @xl:mb-0"
+              :class="[
+                message.isMine ? 'right-0 @xl:right-full @xl:mr-1.5' : 'left-0 @xl:left-full @xl:ml-1.5',
+                isActive ? 'flex' : 'hidden',
+              ]"
             />
           </div>
           <MessageReceipt v-if="message.isMine" :message="message" />
         </div>
+
+        <button v-if="replyIds[message.id]" type="button" class="mt-1 flex items-center gap-1 text-sm text-link hover:underline" @click.stop="jumpTo(replyIds[message.id].at(-1)!)">
+          <CAIcon icon="icon-[ca--chat-filled]" class="text-sm!" />
+          {{ t("message.replyCount", { count: replyIds[message.id].length }, replyIds[message.id].length) }}
+        </button>
 
         <div v-if="message.reactions?.length" class="mt-1 flex flex-wrap gap-1">
           <CATooltip v-for="{ emoji, memberIds } in message.reactions" :key="emoji" :text="memberIds.map(getMemberName).join(t('message.nameSeparator'))">

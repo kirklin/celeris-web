@@ -38,7 +38,7 @@ async function handleResend() {
   <NSpin v-if="messageStore.sendingIds.includes(message.id)" :size="14" class="mb-1" />
   <CAIconButton v-else-if="messageStore.failedIds.includes(message.id)" :label="t('message.resend')" icon="icon-[ca--error-filled]" class="text-error!" @click="handleResend" />
   <CATooltip v-else-if="current?.type === 'direct'" :text="label">
-    <span class="mb-1 flex text-base" :class="isReadByAll ? 'text-link' : 'text-subtle-foreground'">
+    <span class="flex text-sm" :class="isReadByAll ? 'text-link' : 'text-subtle-foreground'">
       <span :class="isReadByAll ? 'icon-[ca--check-double]' : 'icon-[ca--check]'" aria-hidden="true" />
       <span class="sr-only">{{ label }}</span>
     </span>
@@ -46,7 +46,7 @@ async function handleResend() {
   <!-- In a group it matters who has read it. 群组中可以查看哪些成员已读 -->
   <NPopover v-else trigger="click" placement="left-end" :show-arrow="false" class="p-3!">
     <template #trigger>
-      <button type="button" class="mb-1 flex text-base" :class="isReadByAll ? 'text-link' : 'text-subtle-foreground hover:text-foreground'" :aria-label="label" :title="label">
+      <button type="button" class="flex text-sm" :class="isReadByAll ? 'text-link' : 'text-subtle-foreground hover:text-foreground'" :aria-label="label" :title="label">
         <span :class="readers.length ? 'icon-[ca--check-double]' : 'icon-[ca--check]'" aria-hidden="true" />
       </button>
     </template>
