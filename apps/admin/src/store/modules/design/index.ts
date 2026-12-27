@@ -1,6 +1,6 @@
 import type { ThemeSetting } from "@celeris/types";
 import type { GlobalTheme, GlobalThemeOverrides } from "naive-ui";
-import { deepMerge } from "@celeris/utils";
+import { cloneDeep, deepMerge } from "@celeris/utils";
 import { darkTheme, lightTheme } from "naive-ui";
 import { defineStore } from "pinia";
 import { DEFAULT_THEME_SETTING } from "~/setting/themeSetting";
@@ -10,16 +10,13 @@ import { getNaiveUICustomTheme } from "./themeUtils";
 interface DesignState {
   themeSetting: ThemeSetting;
 }
-const colorMode = useColorMode({
-  initialValue: DEFAULT_THEME_SETTING.shouldFollowSystemTheme ? "auto" : (DEFAULT_THEME_SETTING.shouldEnableDarkMode ? "dark" : "light"),
-});
 const isOsDarkTheme = usePreferredDark();
 export const useDesignStore = defineStore(APP_DESIGN_STORE_ID, {
   persist: {
     pick: ["themeSetting"],
   },
   state: (): DesignState => ({
-    themeSetting: DEFAULT_THEME_SETTING,
+    themeSetting: cloneDeep(DEFAULT_THEME_SETTING),
   }),
   getters: {
     //  获取主题设置
@@ -68,13 +65,9 @@ export const useDesignStore = defineStore(APP_DESIGN_STORE_ID, {
     },
     // 设置暗黑模式
     setDarkMode(darkMode: boolean): void {
-      if (this.themeSetting.shouldFollowSystemTheme) {
-        colorMode.value = "auto";
-        this.setThemeSetting({ shouldEnableDarkMode: isOsDarkTheme.value });
-      } else {
-        colorMode.value = darkMode ? "dark" : "light";
-        this.setThemeSetting({ shouldEnableDarkMode: darkMode });
-      }
+      // Choosing a mode by hand means no longer following the system
+      // 手动选择后不再跟随系统
+      this.setThemeSetting({ shouldEnableDarkMode: darkMode, shouldFollowSystemTheme: false });
     },
     // 设置色弱模式
     setColorWeakMode(colorWeakMode: boolean): void {
@@ -86,8 +79,9 @@ export const useDesignStore = defineStore(APP_DESIGN_STORE_ID, {
     },
     // 设置跟随系统主题
     setFollowSystemTheme(followSystemTheme: boolean): void {
-      colorMode.value = followSystemTheme ? "auto" : this.getThemeSetting.shouldEnableDarkMode ? "dark" : "light";
-      this.setThemeSetting({ shouldFollowSystemTheme: followSystemTheme });
+      // Keep what is on screen when the switch is turned off
+      // 关闭跟随系统时，保持当前显示的模式
+      this.setThemeSetting({ shouldEnableDarkMode: this.getDarkMode, shouldFollowSystemTheme: followSystemTheme });
     },
     // 设置主题颜色
     setThemeColor(themeColor: string): void {
@@ -95,7 +89,7 @@ export const useDesignStore = defineStore(APP_DESIGN_STORE_ID, {
     },
     // 重置状态
     resetDesignState() {
-      this.setThemeSetting(DEFAULT_THEME_SETTING);
+      this.themeSetting = cloneDeep(DEFAULT_THEME_SETTING);
     },
   },
 });

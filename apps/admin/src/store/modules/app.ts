@@ -1,6 +1,5 @@
 import type { HeaderSetting, MenuSetting, ProjectSetting, TransitionSetting } from "@celeris/types";
-import type { DeepPartial } from "unocss";
-import { deepMerge } from "@celeris/utils";
+import { cloneDeep, deepMerge } from "@celeris/utils";
 import { defineStore } from "pinia";
 import { resetRouter } from "~/router";
 import { DEFAULT_PROJECT_SETTING } from "~/setting/projectSetting";
@@ -19,7 +18,9 @@ export const useAppStore = defineStore(APP_STORE_ID, {
     pick: ["projectSetting"],
   },
   state: (): AppState => ({
-    projectSetting: DEFAULT_PROJECT_SETTING,
+    // Cloned, otherwise restoring the persisted state would overwrite the defaults themselves
+    // 必须克隆，否则恢复持久化数据时会改掉默认值本身
+    projectSetting: cloneDeep(DEFAULT_PROJECT_SETTING),
     pageLoading: false,
   }),
   getters: {
@@ -79,7 +80,10 @@ export const useAppStore = defineStore(APP_STORE_ID, {
 
     resetAPPState() {
       resetRouter();
-      this.setProjectSetting(DEFAULT_PROJECT_SETTING);
+      // The language belongs to the visitor, not to the account that logged out
+      // 语言跟随访问者，不随账号退出而重置
+      const { locale } = this.projectSetting;
+      this.projectSetting = { ...cloneDeep(DEFAULT_PROJECT_SETTING), locale };
     },
   },
 });

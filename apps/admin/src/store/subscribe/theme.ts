@@ -29,6 +29,16 @@ export default function subscribeThemeStore() {
       },
       { immediate: true },
     );
+    // Everything on <html> is derived from the store, so that it can never disagree with it
+    // <html> 上的状态全部由 store 推导，两者不会不一致
+    watch(() => designStore.getDarkMode, dark => document.documentElement.classList.toggle("dark", dark), { immediate: true });
+    watch(
+      [() => designStore.getGrayMode, () => designStore.getColorWeakMode],
+      ([gray, colorWeak]) => {
+        document.documentElement.style.filter = [gray && "grayscale(1)", colorWeak && "invert(0.8)"].filter(Boolean).join(" ");
+      },
+      { immediate: true },
+    );
   });
   /**
    * 组件销毁时清理effect scope
