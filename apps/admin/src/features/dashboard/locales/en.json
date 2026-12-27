@@ -1,10 +1,9 @@
 {
   "dashboard": {
     "title": "Dashboard",
-    "overview": "Overview",
     "last30Days": "Last 30 days, compared to the 30 days before",
     "comparedToPrevious": "Compared to the 30 days before",
-    "users": "Users",
+    "trend": "Trend",
     "models": "Model usage",
     "model": "Model",
     "calls": "Calls",

@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import type { Trend } from "@celeris/api/model";
+import type { Trend, UserMetric } from "@celeris/api/model";
 import type { EChartsOption } from "echarts";
 import { useQuery } from "@tanstack/vue-query";
 import { api } from "~/shared/api";
 import { useFormatMetric } from "../useFormatMetric";
-import GrowthRate from "./GrowthRate.vue";
+import MetricBlock from "./MetricBlock.vue";
 
 const { t } = useI18n();
 const { formatMetric, formatDate } = useFormatMetric();
-const { data, isPending } = useQuery(api.queries.userAnalysis());
+const { data } = useQuery(api.queries.userAnalysis());
 
 // Percentages are a level, so they are drawn as a line. Amounts add up, so they are drawn as bars
 // 百分比表示水平，使用折线；数量可以累加，使用柱形
@@ -31,23 +31,25 @@ function createOption({ name, unit, values }: Trend): EChartsOption {
   };
 }
 
-const metrics = computed(() => data.value?.metrics.map(metric => ({ ...metric, option: createOption(metric) })));
+const names: UserMetric[] = ["satisfaction", "spending", "sharing", "growth"];
+const metrics = computed(() => names.map((name) => {
+  const metric = data.value?.metrics.find(item => item.name === name);
+  return { name, metric, option: metric && createOption(metric) };
+}));
 </script>
 
 <template>
-  <PageSection :title="t('dashboard.users')">
-    <div class="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 2xl:grid-cols-4">
-      <NSkeleton v-for="index in isPending ? 4 : 0" :key="index" height="154px" :sharp="true" />
-      <div v-for="{ name, unit, count, growth, option } in metrics" :key="name" class="bg-panel p-4">
-        <div class="text-sm text-muted-foreground">
-          {{ t(`dashboard.metrics.${name}`) }}
-        </div>
-        <div class="mt-1 flex items-baseline gap-2">
-          <span class="text-xl font-medium">{{ formatMetric(count, unit, data?.currency) }}</span>
-          <GrowthRate :value="growth" />
-        </div>
-        <CAChart :option="option" height="64px" class="mt-3" />
-      </div>
+  <MetricBlock
+    v-for="{ name, metric, option } in metrics"
+    :key="name"
+    :label="t(`dashboard.metrics.${name}`)"
+    :value="metric?.count"
+    :unit="metric?.unit"
+    :currency="data?.currency"
+    :growth="metric?.growth"
+  >
+    <div class="mt-3 h-16">
+      <CAChart v-if="option" :option="option" />
     </div>
-  </PageSection>
+  </MetricBlock>
 </template>

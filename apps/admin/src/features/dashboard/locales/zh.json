@@ -1,10 +1,9 @@
 {
   "dashboard": {
     "title": "仪表盘",
-    "overview": "数据总览",
     "last30Days": "最近 30 天，与上一个 30 天相比",
     "comparedToPrevious": "与上一个 30 天相比",
-    "users": "用户分析",
+    "trend": "趋势",
     "models": "模型调用",
     "model": "模型",
     "calls": "调用次数",

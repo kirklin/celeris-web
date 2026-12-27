@@ -58,22 +58,6 @@ function renderCalls(calls: number) {
 
 <template>
   <PageSection :title="t('dashboard.models')">
-    <template v-if="data" #extra>
-      <dl class="flex gap-6">
-        <div class="flex gap-2">
-          <dt class="text-muted-foreground">
-            {{ t("dashboard.balance") }}
-          </dt>
-          <dd>{{ formatMetric(data.balance, "currency", data.currency) }}</dd>
-        </div>
-        <div class="flex gap-2">
-          <dt class="text-muted-foreground">
-            {{ t("dashboard.errorsToday") }}
-          </dt>
-          <dd>{{ data.errors }}</dd>
-        </div>
-      </dl>
-    </template>
     <NSkeleton v-if="isPending" text :repeat="4" />
     <CATable v-else :table="table" />
   </PageSection>
