@@ -7,11 +7,13 @@
   "license": "MIT",
   "homepage": "https://github.com/kirklin/celeris-web",
   "exports": {
-    "./*": "./*",
-    ".": "./"
+    "./uno.config": "./uno.config.ts",
+    ".": "./index.ts"
   },
   "files": [
-    "**/*.css"
+    "**/*.css",
+    "index.ts",
+    "uno.config.ts"
   ],
   "scripts": {},
   "peerDependencies": {
