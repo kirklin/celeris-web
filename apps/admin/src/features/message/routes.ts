@@ -1,4 +1,5 @@
 import type { AppPage } from "~/shared/pages";
+import { TabStyleConstants } from "@celeris/core/tabs";
 
 const pages: AppPage[] = [
   {
@@ -24,6 +25,9 @@ const pages: AppPage[] = [
           // Drafts and the place in a conversation survive a look at another page
           // 切换到其他页面后，草稿和浏览位置仍会保留
           shouldKeepAlive: true,
+          // Made of two panels, so there is no single page for a tab to join
+          // 页面由两块面板组成，标签页无法与其中一块相连
+          tabStyle: TabStyleConstants.FLOATING,
         },
       },
     ],
