@@ -1,0 +1,102 @@
+{
+  "examples": {
+    "table": {
+      "title": "Tables",
+      "basic": "Basic table",
+      "pagination": "Paginated table",
+      "input": "User input",
+      "expected": "Expected reply",
+      "status": "Result",
+      "passed": "Passed",
+      "failed": "Failed",
+      "inputNumber": "User input {number}",
+      "expectedNumber": "Expected reply {number}",
+      "cases": {
+        "weather": {
+          "input": "What’s the weather like today?",
+          "expected": "Says it needs live data and suggests a forecast"
+        },
+        "joke": {
+          "input": "Tell me a joke",
+          "expected": "Tells a short joke that hurts nobody"
+        },
+        "translate": {
+          "input": "Translate “hello” into French",
+          "expected": "Bonjour"
+        },
+        "plan": {
+          "input": "Make me a plan to lose weight",
+          "expected": "Covers food and exercise, and suggests asking a doctor"
+        },
+        "explain": {
+          "input": "What is artificial intelligence?",
+          "expected": "Explains it in plain words with an example"
+        },
+        "book": {
+          "input": "Recommend a novel",
+          "expected": "Gives the title, the author and a reason"
+        },
+        "sky": {
+          "input": "Why is the sky blue?",
+          "expected": "Explains how air scatters blue light"
+        },
+        "backup": {
+          "input": "How do I back up my files?",
+          "expected": "Covers a local copy and a cloud copy"
+        },
+        "cook": {
+          "input": "Any cooking tips?",
+          "expected": "Lists three to five useful tips"
+        },
+        "hobby": {
+          "input": "Do you have hobbies?",
+          "expected": "Says it is an AI without hobbies"
+        }
+      }
+    },
+    "palette": {
+      "title": "Palettes",
+      "hint": "Every color comes with 10 shades. Click one to copy it."
+    },
+    "directive": {
+      "title": "Directives",
+      "copy": "Copy",
+      "copyHint": "Add v-copy to a button to copy a text when it’s clicked.",
+      "copyPlaceholder": "Text to copy",
+      "ripple": "Ripple",
+      "rippleHint": "Add v-ripple to an element to spread a ripple from where it’s clicked.",
+      "rippleOnPanel": "Click to see the ripple",
+      "rippleOnColor": "Click to see the ripple"
+    },
+    "result": {
+      "title": "Results",
+      "success": "Success",
+      "fail": "Failure",
+      "successTitle": "Submitted",
+      "successHint": "Your content was created and is waiting for review.",
+      "content": "Content",
+      "contentValue": "Product introduction",
+      "creator": "Created by",
+      "creatorValue": "General assistant",
+      "createdAt": "Created at",
+      "failTitle": "Couldn’t submit",
+      "failHint": "Check these and try again.",
+      "reasons": {
+        "network": {
+          "title": "You’re offline",
+          "solution": "Check your connection"
+        },
+        "tooLong": {
+          "title": "Too long",
+          "solution": "Keep it under 2,000 characters"
+        }
+      }
+    },
+    "frame": {
+      "title": "Websites",
+      "viteEmbedded": "Vite docs (embedded)",
+      "viteExternal": "Vite docs (new tab)",
+      "githubExternal": "GitHub (new tab)"
+    }
+  }
+}
