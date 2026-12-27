@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { isNil } from "@celeris/utils";
+import { useAppSetting } from "~/composables";
+
 const props = defineProps<{
   title: string;
   val?: number;
@@ -8,18 +11,14 @@ const props = defineProps<{
 }>();
 const { title, val, currency, centered, horizontal } = toRefs(props);
 
-const valueString = computed(() => {
-  const value = val?.value || 0;
+const { getLocale } = useAppSetting();
 
-  if (!value) {
+const valueString = computed(() => {
+  if (isNil(val?.value)) {
     return "";
   }
-
-  if (currency?.value) {
-    return new Intl.NumberFormat("zh-CN", { style: "currency", currency: "CNY" }).format(value);
-  } else {
-    return new Intl.NumberFormat("zh-CN").format(value);
-  }
+  const options: Intl.NumberFormatOptions = currency?.value ? { style: "currency", currency: currency.value } : {};
+  return new Intl.NumberFormat(getLocale.value, options).format(val.value);
 });
 </script>
 

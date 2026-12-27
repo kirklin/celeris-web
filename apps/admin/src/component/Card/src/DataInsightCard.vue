@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { isNil } from "@celeris/utils";
+import { useAppSetting } from "~/composables";
+
 const props = withDefaults(
   defineProps<{
     title: string;
@@ -8,23 +11,19 @@ const props = withDefaults(
     hoverable?: boolean;
     dataCount?: number;
   }>(),
-  { chartHeight: 80, chartBarGradient: false, hoverable: true },
+  { chartHeight: 80, hoverable: true },
 );
 const { title, chartHeight, currency, dataCount } = toRefs(props);
 const chart = ref();
 
-const valueString = computed(() => {
-  const value = dataCount?.value;
+const { getLocale } = useAppSetting();
 
-  if (!value) {
+const valueString = computed(() => {
+  if (isNil(dataCount?.value)) {
     return "";
   }
-
-  if (currency?.value) {
-    return new Intl.NumberFormat("zh-CN", { style: "currency", currency: "CNY" }).format(value);
-  } else {
-    return new Intl.NumberFormat("zh-CN").format(value);
-  }
+  const options: Intl.NumberFormatOptions = currency?.value ? { style: "currency", currency: currency.value } : {};
+  return new Intl.NumberFormat(getLocale.value, options).format(dataCount.value);
 });
 </script>
 
