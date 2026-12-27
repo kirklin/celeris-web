@@ -1,61 +1,28 @@
 <script setup lang="ts">
-import type { VirtualListInst } from "naive-ui";
-import type { ChatMessage } from "../types";
-import { formatToDateTime } from "@celeris/core/utils";
 import { useChat } from "../useChat";
+import AnswerItem from "./AnswerItem.vue";
+import QuestionItem from "./QuestionItem.vue";
 
-const { t } = useI18n();
-const { assistant, conversation, replyingId } = useChat();
-const listRef = useTemplateRef<VirtualListInst>("list");
+const { conversation } = useChat();
 
-const isReplying = computed(() => replyingId.value !== undefined && replyingId.value === conversation.value?.id);
+const scrollRef = useTemplateRef<HTMLElement>("scroll");
+const contentRef = useTemplateRef<HTMLElement>("content");
+const { scrollToEnd } = useFollowEnd(scrollRef, contentRef);
 
-// The waiting dots are the last item, so that they scroll with the messages
-// 等待回复的提示作为最后一项，与消息一起滚动
-const items = computed<(ChatMessage & { isWaiting?: boolean })[]>(() => {
-  const messages = conversation.value?.messages ?? [];
-  return isReplying.value ? [...messages, { id: "waiting", isMine: false, text: "", date: 0, isWaiting: true }] : messages;
-});
+const messages = computed(() => conversation.value?.messages ?? []);
 
-// Always show the latest message
-// 始终显示最新的消息
-watch([() => conversation.value?.id, () => items.value.length], async () => {
-  await nextTick();
-  listRef.value?.scrollTo({ position: "bottom" });
-}, { immediate: true, flush: "post" });
+// A question of one's own always scrolls into view
+// 自己发送问题后，始终滚动到末尾
+watch(() => messages.value.length, () => nextTick(scrollToEnd));
 </script>
 
 <template>
-  <div>
-    <div v-if="!items.length" class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-      <NameAvatar :name="assistant.name" :size="48" />
-      <h2 class="text-xl font-medium">
-        {{ assistant.name }}
-      </h2>
-      <p class="max-w-md text-muted-foreground">
-        {{ assistant.description }}
-      </p>
-    </div>
-    <!-- Only the messages on the screen are rendered, so long conversations stay fast. 只渲染可见的消息，长会话也能保持流畅 -->
-    <NVirtualList v-else ref="list" class="h-full" :item-size="72" :items="items" item-resizable key-field="id">
-      <template #default="{ item }: { item: ChatMessage & { isWaiting?: boolean } }">
-        <div class="mx-auto w-full max-w-3xl px-4 py-3">
-          <div v-if="item.isMine" class="flex justify-end">
-            <p class="max-w-[80%] rounded-xl bg-primary-soft px-4 py-2.5 wrap-anywhere whitespace-pre-wrap" :title="formatToDateTime(item.date)">
-              {{ item.text }}
-            </p>
-          </div>
-          <div v-else class="flex gap-3">
-            <NameAvatar :name="assistant.name" :size="28" />
-            <span v-if="item.isWaiting" class="flex h-7 items-center gap-1" role="status" :aria-label="t('chat.replying')">
-              <span v-for="index in 3" :key="index" class="size-1.5 animate-pulse rounded-full bg-subtle-foreground" :style="{ animationDelay: `${index * 150}ms` }" />
-            </span>
-            <p v-else class="min-w-0 pt-0.5 wrap-anywhere whitespace-pre-wrap" :title="formatToDateTime(item.date)">
-              {{ item.text }}
-            </p>
-          </div>
-        </div>
+  <div ref="scroll" class="overflow-y-auto overscroll-contain">
+    <div ref="content" class="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6" role="log" :aria-label="conversation?.title">
+      <template v-for="(message, index) in messages" :key="message.id">
+        <QuestionItem v-if="message.isMine" :message="message" />
+        <AnswerItem v-else :message="message" :is-last="index === messages.length - 1" />
       </template>
-    </NVirtualList>
+    </div>
   </div>
 </template>

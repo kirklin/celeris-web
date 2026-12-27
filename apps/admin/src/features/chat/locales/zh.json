@@ -1,74 +1,169 @@
 {
   "chat": {
     "title": "AI 助手",
-    "assistants": "助手列表",
-    "info": "助手信息和历史记录",
-    "searchAssistant": "搜索助手",
-    "noAssistants": "没有搜索到助手",
-    "createAssistant": "创建助手",
-    "editAssistant": "编辑助手",
-    "newConversation": "新建会话",
-    "renameConversation": "重命名会话",
-    "deleteConversation": "确定删除该会话？",
-    "deleteConversationHint": "删除后无法恢复",
+    "greeting": "今天想完成什么？",
+    "suggestions": "为你推荐",
+    "pinned": "置顶",
+    "pin": "置顶",
+    "unpin": "取消置顶",
+    "deleteHint": "删除后无法恢复",
     "export": "导出",
-    "more": "更多",
     "me": "我",
-    "history": "历史记录",
-    "noHistory": "暂无历史记录",
+    "inputPlaceholder": "输入消息，/ 使用技能，{'@'} 添加资料",
+    "searchPlaceholder": "搜索",
+    "addContent": "添加",
+    "upload": "上传文件或图片",
+    "removeAttachment": "移除 {name}",
+    "removeSkill": "不使用技能",
+    "model": "模型",
+    "autoModel": "自动",
+    "send": "发送",
+    "stop": "停止生成",
+    "replying": "正在回复",
+    "thinking": "思考中...",
+    "thoughtFor": "已思考 {seconds} 秒",
+    "stopped": "已停止生成",
+    "regenerate": "重新生成",
     "like": "点赞",
     "dislike": "点踩",
-    "model": "模型",
-    "send": "发送",
-    "replying": "正在回复",
-    "inputPlaceholder": "请输入内容，按 Shift + Enter 换行",
-    "demoReply": "这是演示环境的固定回复，接入模型服务后会显示真实内容",
+    "thinkingSteps": {
+      "understand": "理解问题",
+      "search": "查找相关资料",
+      "organize": "整理回答"
+    },
+    "demoReply": "这是演示环境的固定回复，接入模型服务后会显示真实内容。",
+    "skill": "技能",
+    "createSkill": "创建技能",
+    "editSkill": "编辑技能",
+    "deleteSkill": "确定删除技能“{name}”？",
     "form": {
       "name": "名称",
-      "namePlaceholder": "请输入助手名称",
+      "namePlaceholder": "请输入技能名称",
       "description": "简介",
-      "descriptionPlaceholder": "请输入助手简介",
+      "descriptionPlaceholder": "请输入技能简介",
       "prompt": "设定",
-      "promptPlaceholder": "告诉助手它的身份、任务和回复方式"
+      "promptPlaceholder": "告诉助手如何处理消息，例如语气、格式和步骤",
+      "task": "任务内容",
+      "taskPlaceholder": "请输入任务内容",
+      "schedule": "执行时间",
+      "optional": "选填"
     },
-    "demo": {
-      "general": {
-        "name": "通用助手",
-        "description": "回答各类日常问题",
-        "prompt": "用简洁、准确的语言回答问题，不确定时直接说明"
+    "skills": {
+      "writing": {
+        "name": "写作",
+        "description": "撰写邮件、通知和方案"
       },
-      "product": {
-        "name": "产品经理",
-        "description": "负责产品规划和功能设计",
-        "prompt": "从用户场景出发分析需求，给出优先级和理由"
+      "summary": {
+        "name": "会议纪要",
+        "description": "整理结论和待办"
       },
-      "design": {
-        "name": "设计师",
-        "description": "负责界面和体验设计",
-        "prompt": "关注层级、留白和一致性，给出可以直接执行的建议"
+      "analysis": {
+        "name": "数据分析",
+        "description": "找出变化和原因"
       },
-      "topics": {
-        "weather": {
-          "question": "周末适合去爬山吗？",
-          "answer": "请先查看当地的天气预报，气温在 15 到 25 度之间、没有降雨时比较适合\n\n建议上午出发，并带好水和外套"
-        },
-        "translate": {
-          "question": "把“稍后见”翻译成英文",
-          "answer": "See you later"
-        },
-        "sky": {
-          "question": "为什么天空是蓝色的？",
-          "answer": "阳光进入大气层后，波长较短的蓝光更容易被空气分子散射到各个方向，所以我们看到的天空是蓝色的"
-        },
-        "plan": {
-          "question": "新功能应该先做哪一个？",
-          "answer": "先列出每个功能能解决的问题和影响的用户数，再对比开发成本\n\n影响大、成本低的功能优先完成"
-        },
-        "color": {
-          "question": "后台界面用几种颜色合适？",
-          "answer": "一种主题颜色加上黑白灰就够了\n\n红色、绿色只用来表示状态，这样重要信息会更明显"
-        }
+      "code": {
+        "name": "编程",
+        "description": "编写和解释代码"
+      },
+      "translate": {
+        "name": "翻译",
+        "description": "翻译文字和文件"
+      },
+      "plan": {
+        "name": "计划",
+        "description": "先拆分任务，再安排时间"
       }
-    }
+    },
+    "libraryTitle": "资料库",
+    "library": {
+      "standup": "站会记录.docx",
+      "metrics": "本月运营数据.xlsx",
+      "roadmap": "下季度产品规划.pdf"
+    },
+    "topics": {
+      "summary": "整理今天站会的结论和待办",
+      "launch": "制定新版本的上线计划",
+      "analysis": "分析本月用户数的变化",
+      "writing": "写一封项目延期说明邮件",
+      "code": "写一个防抖函数",
+      "priority": "新功能应该先做哪一个？",
+      "colors": "后台界面用几种颜色合适？"
+    },
+    "toggleSidebar": "收起或展开侧边栏",
+    "newTask": "新任务",
+    "searchTask": "搜索任务",
+    "recent": "最近",
+    "renameTask": "重命名任务",
+    "deleteTask": "确定删除该任务？",
+    "project": "项目",
+    "createProject": "创建项目",
+    "renameProject": "重命名项目",
+    "deleteProject": "确定删除项目“{name}”？",
+    "deleteProjectHint": "项目中的任务会保留在最近任务中",
+    "moveToProject": "移动到项目",
+    "removeFromProject": "移出项目",
+    "demoProject": "新版本上线",
+    "back": "返回上一级",
+    "selectFromLibrary": "从资料库选择",
+    "groupChats": "群组",
+    "plugin": "插件",
+    "pluginCount": "插件 {count}",
+    "pluginsAndSkills": "插件与技能",
+    "plugins": {
+      "message": {
+        "name": "消息",
+        "description": "发送消息和查找记录"
+      },
+      "calendar": {
+        "name": "日历",
+        "description": "查看和创建日程"
+      },
+      "approval": {
+        "name": "审批",
+        "description": "发起申请和查看进度"
+      },
+      "contacts": {
+        "name": "联系人",
+        "description": "查找成员和部门"
+      }
+    },
+    "permission": "权限",
+    "permissionModes": {
+      "ask": {
+        "name": "需要时询问",
+        "description": "发送或修改内容前先确认"
+      },
+      "auto": {
+        "name": "自动执行",
+        "description": "直接完成，不再确认"
+      },
+      "readonly": {
+        "name": "仅查看",
+        "description": "只回答问题，不修改内容"
+      }
+    },
+    "autoModelHint": "根据任务选择合适的模型",
+    "actions": {
+      "summary": "将 3 项待办发送给负责人",
+      "launch": "将 4 个节点添加到日历"
+    },
+    "allow": "允许",
+    "reject": "拒绝",
+    "actionDone": "已完成",
+    "actionRejected": "已拒绝",
+    "waitingForYou": "等待确认",
+    "automation": "自动任务",
+    "createAutomation": "创建自动任务",
+    "editAutomation": "编辑自动任务",
+    "deleteAutomation": "确定删除该自动任务？",
+    "noAutomations": "暂无自动任务",
+    "runNow": "立即执行",
+    "frequencies": {
+      "daily": "每天",
+      "workdays": "工作日",
+      "weekly": "每周一"
+    },
+    "useInTask": "用于新任务",
+    "noFiles": "暂无资料"
   }
 }

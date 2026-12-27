@@ -1,53 +1,58 @@
 <script setup lang="ts">
-import AssistantList from "../components/AssistantList.vue";
-import ChatInfo from "../components/ChatInfo.vue";
-import ChatInput from "../components/ChatInput.vue";
+import AutomationsView from "../components/AutomationsView.vue";
+import ChatComposer from "../components/ChatComposer.vue";
+import ChatHeader from "../components/ChatHeader.vue";
+import ChatHome from "../components/ChatHome.vue";
 import ChatMessages from "../components/ChatMessages.vue";
-import ChatToolbar from "../components/ChatToolbar.vue";
+import ChatSidebar from "../components/ChatSidebar.vue";
+import LibraryView from "../components/LibraryView.vue";
+import SkillsView from "../components/SkillsView.vue";
 import { provideChat } from "../useChat";
 
-const { assistant, conversation } = provideChat();
+const { conversation, view, startConversation } = provideChat();
 
-// Three columns need a wide screen. Below that the two outer ones open as drawers
-// 三栏需要较宽的屏幕，屏幕较窄时两侧的栏以抽屉形式打开
-const isAssistantColumnShown = useMediaQuery("(min-width: 1024px)");
-const isInfoColumnShown = useMediaQuery("(min-width: 1280px)");
-const isAssistantDrawerOpen = ref(false);
-const isInfoDrawerOpen = ref(false);
+// Below this width the sidebar opens as a drawer
+// 屏幕较窄时，侧边栏以抽屉形式打开
+const isWide = useMediaQuery("(min-width: 1024px)");
+const isSidebarOpen = ref(true);
+const isDrawerOpen = ref(false);
 
-// Choosing something in a drawer is what it was opened for
-// 在抽屉中选择后自动关闭
-watch([() => assistant.value.id, () => conversation.value?.id], () => {
-  isAssistantDrawerOpen.value = false;
-  isInfoDrawerOpen.value = false;
-});
+function toggleSidebar() {
+  const isOpen = isWide.value ? isSidebarOpen : isDrawerOpen;
+  isOpen.value = !isOpen.value;
+}
+
+// Another page may ask for a skill. This page is kept, so it looks again every time it is opened
+// 其他页面可以指定技能。本页面会被缓存，因此每次打开时都要重新读取
+function startFromLink() {
+  const { skill } = useEntryState<{ skill: string }>();
+  if (skill) {
+    startConversation({ skillId: skill });
+  }
+}
+startFromLink();
+onActivated(startFromLink);
 </script>
 
 <template>
-  <!-- Two panels: the assistants, then the conversation with everything about it on the right -->
-  <!-- 两块面板：左侧为助手列表，右侧为会话及其相关信息 -->
+  <!-- Two panels: the tasks and what belongs to them, then the one that is open -->
+  <!-- 两块面板：左侧为任务及相关内容，右侧为当前打开的内容 -->
   <div class="flex h-full gap-2 bg-frame">
-    <AssistantList v-if="isAssistantColumnShown" class="w-64 shrink-0 rounded-xl bg-panel" />
-    <NDrawer v-else v-model:show="isAssistantDrawerOpen" placement="left" :width="280">
-      <AssistantList />
+    <ChatSidebar v-if="isWide && isSidebarOpen" class="w-64 shrink-0 rounded-xl bg-panel" />
+    <NDrawer v-if="!isWide" v-model:show="isDrawerOpen" placement="left" :width="280">
+      <ChatSidebar @selected="isDrawerOpen = false" />
     </NDrawer>
 
-    <div class="flex min-w-0 flex-1 rounded-xl bg-panel">
-      <div class="flex min-w-0 flex-1 flex-col">
-        <ChatToolbar
-          :should-show-assistant-button="!isAssistantColumnShown"
-          :should-show-info-button="!isInfoColumnShown"
-          @open-assistants="isAssistantDrawerOpen = true"
-          @open-info="isInfoDrawerOpen = true"
-        />
-        <ChatMessages class="min-h-0 flex-1" />
-        <ChatInput class="shrink-0" />
-      </div>
-
-      <ChatInfo v-if="isInfoColumnShown" class="w-72 shrink-0 border-l border-border" />
-      <NDrawer v-else v-model:show="isInfoDrawerOpen" placement="right" :width="300">
-        <ChatInfo />
-      </NDrawer>
+    <div class="flex min-w-0 flex-1 flex-col rounded-xl bg-panel">
+      <ChatHeader @toggle-sidebar="toggleSidebar" />
+      <template v-if="view === 'chat'">
+        <ChatMessages v-if="conversation" :key="conversation.id" class="min-h-0 flex-1" />
+        <ChatHome v-else class="min-h-0 flex-1" />
+        <ChatComposer class="mx-auto w-full max-w-3xl shrink-0 px-4 pb-4" />
+      </template>
+      <AutomationsView v-else-if="view === 'automations'" class="min-h-0 flex-1" />
+      <SkillsView v-else-if="view === 'skills'" class="min-h-0 flex-1" />
+      <LibraryView v-else class="min-h-0 flex-1" />
     </div>
   </div>
 </template>

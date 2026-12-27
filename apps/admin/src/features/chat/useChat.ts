@@ -1,128 +1,147 @@
-import type { Assistant, ChatMessage, Conversation } from "./types";
+import type { ChatMessage, Conversation, Draft, PermissionMode, Rating } from "./types";
 import { createLocalId } from "~/shared/createLocalId";
-import { createDemoAssistants, createDemoConversations } from "./demoData";
+import { createDemoConversations } from "./demoData";
+import { isUnfinished, useReplies } from "./useReplies";
+import { useResources } from "./useResources";
 
-// How long the demo waits before it answers
-// 演示环境回复前的等待时间
-const REPLY_DELAY = 800;
+export const MODELS = ["auto", "chat-large", "chat-medium", "chat-small"];
+export const PERMISSION_MODES: PermissionMode[] = ["ask", "auto", "readonly"];
+
+export type ChatView = "chat" | "automations" | "skills" | "library";
 
 /**
- * The state of the chat page, shared by its columns. Everything stays in the browser, there is no real service behind it.
- * 会话页面的状态，由各栏共用。所有数据都在浏览器中，没有接入真实服务。
+ * The state of the assistant page, shared by its parts. Everything stays in the browser, there is no real service behind it.
+ * AI 助手页面的状态，由各部分共用。所有数据都在浏览器中，没有接入真实服务。
  */
 export const [provideChat, useInjectedChat] = createInjectionState(() => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const resources = useResources();
 
-  const assistants = ref<Assistant[]>(createDemoAssistants(t));
-  const conversations = ref<Conversation[]>(createDemoConversations(t));
+  const conversations = ref<Conversation[]>(createDemoConversations(t, locale.value));
+  const view = ref<ChatView>("chat");
+  const selectedId = ref<string>();
+  const conversation = computed(() => conversations.value.find(({ id }) => id === selectedId.value));
 
-  const selectedAssistantId = ref(assistants.value[0].id);
-  const selectedConversationId = ref<string>();
+  const model = ref(MODELS[0]);
+  const permissionMode = ref<PermissionMode>("ask");
+  const draft = ref<Draft>(createDraft());
 
-  // 选中助手的所有会话
-  // Every conversation with the selected assistant
-  const history = computed(() => conversations.value.filter(({ assistantId }) => assistantId === selectedAssistantId.value));
+  const { reply, stop } = useReplies((action) => {
+    const isPossible = permissionMode.value !== "readonly" && resources.getPlugin(action?.pluginId)?.isEnabled;
+    return action && isPossible ? { ...action, status: permissionMode.value === "auto" ? "done" : "pending" } : undefined;
+  });
+  const isReplying = computed(() => isUnfinished(conversation.value?.messages.at(-1)));
 
-  const assistant = computed(() => assistants.value.find(({ id }) => id === selectedAssistantId.value)!);
-  const conversation = computed(() => conversations.value.find(({ id }) => id === selectedConversationId.value));
+  // A new task goes where the draft says, one that has started is moved right away
+  // 新任务使用草稿中选择的项目，已开始的任务则直接移动
+  const projectId = computed({
+    get: () => conversation.value ? conversation.value.projectId : draft.value.projectId,
+    set: (id) => {
+      if (conversation.value) {
+        changeConversation(conversation.value.id, { projectId: id });
+      } else {
+        draft.value.projectId = id;
+      }
+    },
+  });
 
-  // The conversation that is still waiting for an answer
-  // 正在等待回复的会话
-  const replyingId = ref<string>();
-  let replyTimer: ReturnType<typeof setTimeout> | undefined;
+  function createDraft(): Draft {
+    return { text: "", attachments: [] };
+  }
 
-  selectAssistant(selectedAssistantId.value);
-
-  function selectAssistant(id: string) {
-    selectedAssistantId.value = id;
-    selectedConversationId.value = history.value[0]?.id;
+  function openConversation(id: string): void {
+    view.value = "chat";
+    selectedId.value = id;
   }
 
   // The conversation is only added to the history with its first message
   // 发送第一条消息后，会话才会出现在历史记录中
-  function startConversation() {
-    selectedConversationId.value = undefined;
+  function startConversation(changes: Partial<Draft> = {}): void {
+    view.value = "chat";
+    selectedId.value = undefined;
+    draft.value = { ...createDraft(), ...changes };
   }
 
-  function sendMessage(text: string) {
-    let id = selectedConversationId.value;
-    if (!id) {
-      id = createLocalId();
-      conversations.value.unshift({ id, assistantId: selectedAssistantId.value, title: text.slice(0, 40), messages: [] });
-      selectedConversationId.value = id;
+  function send({ text, skillId, projectId, attachments }: Draft): void {
+    let target = conversation.value;
+    if (!target) {
+      conversations.value.unshift({ id: createLocalId(), title: (text || attachments[0].name).slice(0, 40), isPinned: false, projectId, messages: [] });
+      target = conversations.value[0];
+      selectedId.value = target.id;
     }
-    addMessage(id, { isMine: true, text });
-    reply(id);
-  }
-
-  function reply(id: string) {
-    clearTimeout(replyTimer);
-    replyingId.value = id;
-    replyTimer = setTimeout(() => {
-      replyingId.value = undefined;
-      addMessage(id, { isMine: false, text: t("chat.demoReply") });
-    }, REPLY_DELAY);
-  }
-
-  function addMessage(id: string, message: Pick<ChatMessage, "isMine" | "text">) {
-    conversations.value.find(item => item.id === id)?.messages.push({ ...message, id: createLocalId(), date: Date.now() });
-  }
-
-  function renameConversation(id: string, title: string) {
-    conversations.value = conversations.value.map(item => item.id === id ? { ...item, title } : item);
-  }
-
-  function deleteConversation(id: string) {
-    conversations.value = conversations.value.filter(item => item.id !== id);
-    if (id === selectedConversationId.value) {
-      selectedConversationId.value = history.value[0]?.id;
-    }
+    target.messages.push({ id: createLocalId(), isMine: true, text, skillId, attachments, date: Date.now() });
+    draft.value = createDraft();
+    reply(target);
   }
 
   /**
-   * Create an assistant, or change the one with the same ID
-   * 创建助手，id 已存在时则修改该助手
+   * Throw the last answer away and ask again
+   * 丢弃最后一个回答并重新提问
    */
-  function saveAssistant({ id, ...changes }: Pick<Assistant, "name" | "description" | "prompt"> & { id?: string }) {
-    if (id) {
-      assistants.value = assistants.value.map(item => item.id === id ? { ...item, ...changes } : item);
-    } else {
-      const newId = createLocalId();
-      assistants.value.push({ ...changes, id: newId, likes: 0, dislikes: 0 });
-      selectAssistant(newId);
-    }
+  function regenerate(): void {
+    conversation.value?.messages.pop();
+    reply(conversation.value!);
   }
 
   // Rating the same way again takes the rating back
   // 再次点击相同的评价则取消
-  function rateAssistant(rating: "like" | "dislike") {
-    const { value } = assistant;
-    const previous = value.rating;
-    if (previous) {
-      value[`${previous}s`]--;
-    }
-    value.rating = previous === rating ? undefined : rating;
-    if (value.rating) {
-      value[`${rating}s`]++;
+  function rate(message: ChatMessage, rating: Rating): void {
+    message.rating = message.rating === rating ? undefined : rating;
+  }
+
+  function decideAction(message: ChatMessage, isAllowed: boolean): void {
+    message.action!.status = isAllowed ? "done" : "rejected";
+  }
+
+  function changeConversation(id: string, changes: Partial<Pick<Conversation, "title" | "isPinned" | "projectId">>): void {
+    Object.assign(conversations.value.find(item => item.id === id)!, changes);
+  }
+
+  function deleteConversation(id: string): void {
+    stop(id);
+    conversations.value = conversations.value.filter(item => item.id !== id);
+    if (id === selectedId.value) {
+      startConversation();
     }
   }
 
-  onScopeDispose(() => clearTimeout(replyTimer));
+  // Its tasks stay, they are just in no project any more
+  // 项目中的任务会保留，只是不再属于任何项目
+  function deleteProject(id: string): void {
+    resources.projects.value = resources.projects.value.filter(project => project.id !== id);
+    [...conversations.value, draft.value].filter(item => item.projectId === id).forEach((item) => {
+      item.projectId = undefined;
+    });
+  }
+
+  function deleteSkill(id: string): void {
+    resources.deleteSkill(id);
+    if (draft.value.skillId === id) {
+      draft.value.skillId = undefined;
+    }
+  }
 
   return {
-    assistants,
-    assistant,
-    history,
+    ...resources,
+    conversations,
     conversation,
-    replyingId,
-    selectAssistant,
-    selectConversation: (id: string) => selectedConversationId.value = id,
+    view,
+    model,
+    permissionMode,
+    projectId,
+    draft,
+    isReplying,
+    openConversation,
     startConversation,
-    sendMessage,
-    renameConversation,
+    send,
+    stop: () => conversation.value && stop(conversation.value.id),
+    regenerate,
+    rate,
+    decideAction,
+    changeConversation,
     deleteConversation,
-    saveAssistant,
-    rateAssistant,
+    deleteProject,
+    deleteSkill,
   };
 });
 

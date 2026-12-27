@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import type { FormInst, FormRules } from "naive-ui";
-import type { Assistant } from "../types";
+import type { Skill } from "../types";
 import { useChat } from "../useChat";
 
 const props = defineProps<{
-  // The assistant to edit. A new one is created without it
-  // 要编辑的助手，不传时创建新助手
-  assistant?: Assistant;
+  // The skill to edit. A new one is created without it
+  // 要编辑的技能，不传时创建新技能
+  skill?: Skill;
 }>();
 
 const isShown = defineModel<boolean>("show", { required: true });
 
 const { t } = useI18n();
-const { saveAssistant } = useChat();
+const { saveSkill } = useChat();
 
 const formRef = useTemplateRef<FormInst>("form");
 const model = reactive({ name: "", description: "", prompt: "" });
@@ -21,7 +21,7 @@ const rules = computed<FormRules>(() => ({
 }));
 
 watch(isShown, () => {
-  const { name = "", description = "", prompt = "" } = props.assistant ?? {};
+  const { name = "", description = "", prompt = "" } = props.skill ?? {};
   Object.assign(model, { name, description, prompt });
 });
 
@@ -33,7 +33,7 @@ async function handleSubmit() {
     // 表单已显示校验错误
     return;
   }
-  saveAssistant({ ...model, id: props.assistant?.id });
+  saveSkill({ ...model, id: props.skill?.id });
   isShown.value = false;
 }
 </script>
@@ -42,7 +42,7 @@ async function handleSubmit() {
   <NModal
     v-model:show="isShown"
     preset="card"
-    :title="t(assistant ? 'chat.editAssistant' : 'chat.createAssistant')"
+    :title="t(skill ? 'chat.editSkill' : 'chat.createSkill')"
     class="w-[min(30rem,calc(100vw-2rem))]!"
   >
     <NForm ref="form" :model="model" :rules="rules" :show-require-mark="false" @submit.prevent="handleSubmit">
