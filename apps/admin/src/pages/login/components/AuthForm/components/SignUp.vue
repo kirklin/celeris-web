@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { FormInst, FormItemRule, FormRules, FormValidationError } from "naive-ui";
+import type { FormInst, FormItemRule, FormRules } from "naive-ui";
 
 import type { SignUpFromType } from "~/pages/login/types";
 import {
@@ -12,6 +12,7 @@ import {
 } from "naive-ui";
 
 import { ref } from "vue";
+import { getLoginErrorMessage } from "~/pages/login/utils";
 import { useUserStore } from "~/store/modules/user";
 
 const { t } = useI18n();
@@ -57,32 +58,36 @@ const rules: FormRules = {
   ],
 };
 
-function signUp(e: Event) {
+async function signUp(e: Event) {
   e.preventDefault();
+  try {
+    await formRef.value?.validate();
+  } catch {
+    return;
+  }
+
   loading.value = true;
-  formRef.value?.validate(async (errors: Array<FormValidationError> | undefined) => {
-    if (!errors) {
-      // Login the user
-      const userInfo = await useUserStore().login({
-        ...{
-          username: "kirklin",
-          password: "123456",
-        },
-        remember: true,
-        errorMessageMode: "none",
+  try {
+    // There is no sign-up API in this template, so it logs in with the demo account
+    // 模板没有注册接口，这里使用演示账号登录
+    const userInfo = await useUserStore().login({
+      username: "kirklin",
+      password: "123456",
+      remember: true,
+      errorMessageMode: "none",
+    });
+    if (userInfo) {
+      notification.success({
+        title: t("page.login.notification.loginSuccessMessage"),
+        content: t("page.login.notification.welcomeBackMessage", { username: userInfo.fullName }),
+        duration: 3000,
       });
-      if (userInfo) {
-        loading.value = false;
-        notification.success({
-          title: t("page.login.notification.loginSuccessMessage"),
-          content: t("page.login.notification.welcomeBackMessage", { username: userInfo.fullName }),
-        });
-      }
-    } else {
-      loading.value = false;
-      message.error("Invalid credentials");
     }
-  });
+  } catch (error) {
+    message.error(getLoginErrorMessage(error, t("page.login.form.incorrectAccountOrPassword")));
+  } finally {
+    loading.value = false;
+  }
 }
 </script>
 

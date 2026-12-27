@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { FormInst, FormRules, FormValidationError } from "naive-ui";
+import type { FormInst, FormRules } from "naive-ui";
 
 import type { ForgotPasswordFromType } from "~/pages/login/types";
 import {
@@ -15,7 +15,7 @@ import { ref } from "vue";
 const { t } = useI18n();
 const formRef = ref<FormInst | null>(null);
 const message = useMessage();
-const loading = ref<boolean>(true);
+const loading = ref<boolean>(false);
 const model = ref<ForgotPasswordFromType>({
   phoneNumber: "",
 });
@@ -34,15 +34,18 @@ const rules: FormRules = {
   ],
 };
 
-function forgotPassword(e: Event) {
+async function forgotPassword(e: Event) {
   e.preventDefault();
   loading.value = true;
-  formRef.value?.validate((errors: Array<FormValidationError> | undefined) => {
+  try {
+    await formRef.value?.validate();
+    message.success(t("page.login.form.resetLinkSentMessage"));
+  } catch {
+    // The form already shows what is wrong
+    // 表单已显示校验错误
+  } finally {
     loading.value = false;
-    if (!errors) {
-      message.success(t("page.login.form.resetLinkSentMessage"));
-    }
-  });
+  }
 }
 </script>
 

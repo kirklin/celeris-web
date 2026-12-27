@@ -4,6 +4,7 @@ import type { FormInst, FormRules } from "naive-ui";
 import type { SignInFromType } from "~/pages/login/types";
 import { useI18n } from "@celeris/locale";
 
+import { getLoginErrorMessage } from "~/pages/login/utils";
 import { useUserStore } from "~/store/modules/user";
 
 const emit = defineEmits<{
@@ -33,27 +34,30 @@ const loginFormRef = ref<HTMLElement & FormInst>();
 async function signIn(e: Event) {
   e.preventDefault();
   try {
-    // Validate the login form
     await loginFormRef.value?.validate();
+  } catch {
+    // The form already shows what is wrong
+    // 表单已显示校验错误
+    return;
+  }
 
-    loading.value = true;
-
-    try {
-      // Login the user
-      const userInfo = await useUserStore().login({
-        ...unref(loginFormModel),
-        remember: true,
-        errorMessageMode: "none",
+  loading.value = true;
+  try {
+    // Login the user
+    const userInfo = await useUserStore().login({
+      ...unref(loginFormModel),
+      remember: true,
+      errorMessageMode: "none",
+    });
+    if (userInfo) {
+      notification.success({
+        title: t("page.login.notification.loginSuccessMessage"),
+        content: t("page.login.notification.welcomeBackMessage", { username: userInfo.fullName }),
+        duration: 3000,
       });
-      if (userInfo) {
-        notification.success({
-          title: t("page.login.notification.loginSuccessMessage"),
-          content: t("page.login.notification.welcomeBackMessage", { username: userInfo.fullName }),
-        });
-      }
-    } catch {
-      message.error(t("page.login.form.incorrectAccountOrPassword"));
     }
+  } catch (error) {
+    message.error(getLoginErrorMessage(error, t("page.login.form.incorrectAccountOrPassword")));
   } finally {
     loading.value = false;
   }
