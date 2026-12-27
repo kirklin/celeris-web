@@ -1,0 +1,102 @@
+{
+  "organization": {
+    "title": "组织设置",
+    "summary": "{members} 名成员，{departments} 个部门",
+    "enter": "请输入{label}",
+    "tabs": {
+      "profile": "组织信息",
+      "security": "安全设置",
+      "notices": "通知设置",
+      "admins": "管理员"
+    },
+    "profile": {
+      "basic": "基本信息",
+      "contact": "联系信息",
+      "name": "组织名称",
+      "id": "组织 ID",
+      "industry": "所属行业",
+      "size": "组织规模",
+      "region": "国家/地区",
+      "domain": "企业域名",
+      "contactName": "联系人",
+      "contactPhone": "联系电话",
+      "contactEmail": "联系邮箱",
+      "address": "联系地址"
+    },
+    "disband": {
+      "title": "解散组织",
+      "hint": "解散后，组织内的全部数据将被删除，且无法恢复",
+      "confirmTitle": "确定解散“{name}”？",
+      "confirmHint": "请输入“{name}”以确认解散",
+      "action": "解散",
+      "success": "解散成功"
+    },
+    "security": {
+      "login": "登录安全",
+      "data": "数据安全",
+      "twoFactor": "两步验证",
+      "twoFactorHint": "登录时需要输入动态验证码",
+      "passwordStrength": "密码强度",
+      "strengths": {
+        "low": "低",
+        "medium": "中",
+        "high": "高"
+      },
+      "strengthHints": {
+        "low": "至少 6 个字符",
+        "medium": "至少 8 个字符，包含字母和数字",
+        "high": "至少 12 个字符，包含大小写字母、数字和符号"
+      },
+      "session": "登录有效期",
+      "sessionHint": "到期后需要重新登录",
+      "days": "{count} 天",
+      "allowedIps": "IP 白名单",
+      "allowedIpsHint": "仅允许以下地址登录，为空时不限制",
+      "ipInvalid": "IP 地址“{ip}”格式不正确",
+      "watermark": "页面水印",
+      "watermarkHint": "在页面和文件中显示成员姓名",
+      "sharing": "对外分享",
+      "sharingHint": "允许将文件分享给组织外的人员"
+    },
+    "notices": {
+      "title": "通知渠道",
+      "hint": "设置各类通知的发送方式，对所有成员生效",
+      "event": "通知类型",
+      "channels": {
+        "app": "应用内",
+        "email": "邮件",
+        "sms": "短信"
+      },
+      "events": {
+        "approval": {
+          "title": "审批",
+          "hint": "收到新的申请，或申请有结果时"
+        },
+        "mention": {
+          "title": "提及",
+          "hint": "在群组中被提到时"
+        },
+        "member": {
+          "title": "成员变动",
+          "hint": "成员加入或离开组织时"
+        },
+        "security": {
+          "title": "安全提醒",
+          "hint": "在新设备上登录，或密码被修改时"
+        },
+        "report": {
+          "title": "数据周报",
+          "hint": "每周一发送上周的数据汇总"
+        }
+      }
+    },
+    "admins": {
+      "title": "管理员",
+      "hint": "管理员可以管理成员、部门和组织设置",
+      "add": "添加管理员",
+      "owner": "所有者",
+      "removeTitle": "确定移除管理员 {name}？",
+      "removeHint": "移除后，Ta 仍是组织成员，但无法再管理组织"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "organization": {
+    "title": "Organization",
+    "summary": "{members} people, {departments} departments",
+    "enter": "Enter the {label}",
+    "tabs": {
+      "profile": "Details",
+      "security": "Security",
+      "notices": "Notifications",
+      "admins": "Admins"
+    },
+    "profile": {
+      "basic": "Basics",
+      "contact": "Contact",
+      "name": "Name",
+      "id": "ID",
+      "industry": "Industry",
+      "size": "Size",
+      "region": "Region",
+      "domain": "Domain",
+      "contactName": "Person",
+      "contactPhone": "Phone",
+      "contactEmail": "Email",
+      "address": "Address"
+    },
+    "disband": {
+      "title": "Disband organization",
+      "hint": "All of its data is deleted. You can’t undo this.",
+      "confirmTitle": "Disband {name}?",
+      "confirmHint": "Type {name} to confirm.",
+      "action": "Disband",
+      "success": "Organization disbanded"
+    },
+    "security": {
+      "login": "Login",
+      "data": "Data",
+      "twoFactor": "Two-factor authentication",
+      "twoFactorHint": "Ask for a one-time code when someone logs in.",
+      "passwordStrength": "Password strength",
+      "strengths": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "strengthHints": {
+        "low": "At least 6 characters.",
+        "medium": "At least 8 characters with letters and numbers.",
+        "high": "At least 12 characters with upper and lower case, numbers and symbols."
+      },
+      "session": "Stay logged in",
+      "sessionHint": "People log in again after that.",
+      "days": "{count} days",
+      "allowedIps": "Allowed IP addresses",
+      "allowedIpsHint": "Only these can log in. Leave it empty to allow everyone.",
+      "ipInvalid": "{ip} isn’t a valid IP address",
+      "watermark": "Watermark",
+      "watermarkHint": "Show people’s names on pages and files.",
+      "sharing": "Sharing outside",
+      "sharingHint": "Let people share files with others outside the organization."
+    },
+    "notices": {
+      "title": "Channels",
+      "hint": "How everyone gets notified.",
+      "event": "Notification",
+      "channels": {
+        "app": "In app",
+        "email": "Email",
+        "sms": "Text"
+      },
+      "events": {
+        "approval": {
+          "title": "Approvals",
+          "hint": "New requests and decisions"
+        },
+        "mention": {
+          "title": "Mentions",
+          "hint": "Someone mentions you in a group"
+        },
+        "member": {
+          "title": "People",
+          "hint": "Someone joins or leaves"
+        },
+        "security": {
+          "title": "Security",
+          "hint": "A new device or a changed password"
+        },
+        "report": {
+          "title": "Weekly report",
+          "hint": "Last week’s numbers, every Monday"
+        }
+      }
+    },
+    "admins": {
+      "title": "Admins",
+      "hint": "They manage people, departments and these settings.",
+      "add": "Add admin",
+      "owner": "Owner",
+      "removeTitle": "Remove {name} as admin?",
+      "removeHint": "They stay in the organization but can’t manage it anymore."
+    }
+  }
+}
