@@ -3,6 +3,7 @@ import type { AuthFormType } from "~/pages/login/types";
 import { RouterTransitionConstants } from "@celeris/constants";
 import { NButton, NDivider } from "naive-ui";
 import { computed, onBeforeMount, ref } from "vue";
+import { useGlobSetting } from "~/composables";
 import ForgotPassword from "~/pages/login/components/AuthForm/components/ForgotPassword.vue";
 import SignIn from "~/pages/login/components/AuthForm/components/SignIn.vue";
 import SignUp from "~/pages/login/components/AuthForm/components/SignUp.vue";
@@ -17,8 +18,8 @@ const title = computed<string>(() =>
   typeRef.value === "signIn" ? t("page.login.form.welcomeBackTitle") : typeRef.value === "signUp" ? t("page.login.form.helloTitle") : t("page.login.form.forgotPasswordTitle"),
 );
 
-// 计算属性，获取应用程序名称
-const applicationName = computed(() => String(import.meta.env.VITE_GLOB_APP_TITLE));
+const { APP_TITLE: applicationName } = useGlobSetting();
+const message = useMessage();
 
 function gotoSignIn() {
   typeRef.value = "signIn";
@@ -58,15 +59,15 @@ onBeforeMount(() => {
     </div>
 
     <NDivider title-placement="center">
-      Or
+      {{ t('page.login.form.or') }}
     </NDivider>
 
     <div class="social-button-group flex flex-col gap-4 mb-12">
-      <NButton strong secondary size="large">
+      <NButton strong secondary size="large" @click="message.info(t('page.login.form.unsupported'))">
         <CAIcon icon="tabler:brand-qq" class="mr-4" />
         {{ t('page.login.form.socialButtons.signInWithQQ') }}
       </NButton>
-      <NButton strong secondary>
+      <NButton strong secondary size="large" @click="message.info(t('page.login.form.unsupported'))">
         <CAIcon icon="tabler:brand-wechat" class="mr-4" />
         {{ t('page.login.form.socialButtons.signInWithWeChat') }}
       </NButton>
