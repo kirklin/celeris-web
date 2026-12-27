@@ -30,12 +30,12 @@ export function createPWAPluginConfig(env: Partial<ViteEnvVariables>) {
         name: VITE_GLOB_APP_TITLE,
         short_name: VITE_GLOB_APP_SHORT_NAME,
         theme_color: "#165DFF",
+        // Files in the `public` folder of the app. The maskable one has no round corners, the system cuts it to shape
+        // 应用 `public` 目录中的文件。maskable 图标没有圆角，由系统裁切形状
         icons: [
-          {
-            src: "/favicon.ico",
-            sizes: "48x48",
-            type: "image/x-icon",
-          },
+          { src: "pwa-192.png", sizes: "192x192", type: "image/png" },
+          { src: "pwa-512.png", sizes: "512x512", type: "image/png" },
+          { src: "pwa-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
     });
