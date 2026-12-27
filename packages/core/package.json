@@ -14,6 +14,8 @@
   "sideEffects": false,
   "exports": {
     "./env": "./src/env/index.ts",
+    "./i18n": "./src/i18n/index.ts",
+    "./request": "./src/request/index.ts",
     "./utils": "./src/utils/index.ts",
     "./package.json": "./package.json"
   },
@@ -42,6 +44,8 @@
   "publishConfig": {
     "exports": {
       "./env": "./dist/env.mjs",
+      "./i18n": "./dist/i18n.mjs",
+      "./request": "./dist/request.mjs",
       "./utils": "./dist/utils.mjs",
       "./package.json": "./package.json"
     }
