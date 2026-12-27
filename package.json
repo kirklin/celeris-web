@@ -48,6 +48,7 @@
     "preview:admin": "pnpm --filter @celeris/admin run preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
     "test:coverage": "pnpm -r run test:coverage",
     "reinstall": "npm run clean && pnpm exec rimraf pnpm-lock.yaml && npm run bootstrap",
