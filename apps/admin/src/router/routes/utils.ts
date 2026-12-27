@@ -102,10 +102,7 @@ export function transformBackendDataToRoutes(routeList: RouteRecordRaw[]): Route
         route.children = [cloneDeep(route)];
         route.component = LAYOUT;
         route.name = `${String(route.name)}Parent`;
-        const meta = route.meta ?? {};
-        meta.shouldShallowMenu = true;
-        meta.shouldAffixToNavBar = false;
-        route.meta = meta;
+        route.meta = { title: String(route.name), ...route.meta, shouldShallowMenu: true, shouldAffixToNavBar: false };
       }
     } else {
       logger.warn(`Please configure the component property of the ${String(route.name)} route correctly.`, field(`请正确配置${String(route.name)}路由的component属性。`, ""));
