@@ -9,6 +9,9 @@
     "source.organizeImports": "never"
   },
 
+  // Tailwind CSS 的配置写在样式文件中
+  "tailwindCSS.experimental.configFile": "apps/admin/src/app/styles/index.css",
+
   // 在IDE中静默样式规则，但仍然自动修复
   "eslint.rules.customizations": [
     { "rule": "style/*", "severity": "off", "fixable": true },
