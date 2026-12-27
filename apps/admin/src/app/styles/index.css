@@ -21,7 +21,7 @@
  * Every icon of the set is included, because the server names some of them and Tailwind only finds names in the source
  * 包含图标集中的全部图标：部分图标由后端指定，而 Tailwind 只能找到源码中出现的名称
  */
-@source inline("icon-[ca--{arrow-up,chat,chat-plus,chevron-down,chevron-left,chevron-right,close,code,copy,dashboard,download,edit,enter,error,error-filled,file,globe,inbox,info-filled,language,logout,maximize,menu,minimize,moon,more,palette,pin,pin-filled,plus,qq,search,settings,shield,sidebar,sidebar-right,success,success-filled,sun,table,thumb-down,thumb-down-filled,thumb-up,thumb-up-filled,trash,trend-down,trend-up,user,users,warning-filled,wechat}]");
+@source inline("icon-[ca--{arrow-up,chat,chat-filled,chat-plus,chevron-down,chevron-left,chevron-right,close,code,code-filled,copy,dashboard,dashboard-filled,download,edit,enter,error,error-filled,file,globe,globe-filled,inbox,info-filled,language,logout,maximize,menu,minimize,moon,more,palette,palette-filled,pin,pin-filled,plus,qq,search,settings,shield,shield-filled,sidebar,sidebar-right,success,success-filled,sun,table,table-filled,thumb-down,thumb-down-filled,thumb-up,thumb-up-filled,trash,trend-down,trend-up,user,user-filled,users,warning-filled,wechat}]");
 
 /* The page never scrolls, only the panels do. 页面本身不滚动，只有面板内部滚动 */
 html,

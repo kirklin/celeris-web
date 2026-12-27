@@ -9,7 +9,7 @@ describe("icon set", () => {
   // 使用同一网格和同一线条粗细，图标才会像一套
   it.each(icons)("draws %s on the shared grid", (file, svg) => {
     expect(file).toMatch(/^[a-z]+(-[a-z]+)*\.svg$/);
-    expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1\.8" stroke-linecap="round" stroke-linejoin="round">/);
+    expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1\.6" stroke-linecap="round" stroke-linejoin="round">/);
   });
 
   // Colours come from the text around an icon. Black and white only cut shapes out in a mask
