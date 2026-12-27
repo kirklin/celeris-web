@@ -14,6 +14,7 @@
 :root {
   /* tokens:light */
   --frame: #e1e6f2;
+  --canvas: #f5f6f8;
   --panel: #ffffff;
   --sunken: #f5f6f7;
   --popover: #ffffff;
@@ -39,14 +40,15 @@
 .dark {
   /* tokens:dark */
   --frame: #101119;
-  --panel: #1b1b1c;
-  --sunken: #242425;
-  --popover: #29292a;
+  --canvas: #18181a;
+  --panel: #202021;
+  --sunken: #2a2a2b;
+  --popover: #2d2d2e;
   --foreground: #ebebeb;
   --muted-foreground: #a6a6a6;
   --subtle-foreground: #757575;
-  --border: #343435;
-  --input: #4a4a4b;
+  --border: #38383a;
+  --input: #4e4e50;
   --hover: rgba(255, 255, 255, 0.08);
   --primary: #316fff;
   --primary-hover: #69a0ff;
@@ -63,6 +65,7 @@
 
 @theme inline {
   --color-frame: var(--frame);
+  --color-canvas: var(--canvas);
   --color-panel: var(--panel);
   --color-sunken: var(--sunken);
   --color-popover: var(--popover);
@@ -109,8 +112,12 @@
     sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
 
-  /* Small for controls, medium for boxes, large for the content panel */
-  /* 控件用小圆角，方框用中圆角，内容面板用大圆角 */
+  /* Just enough to lift a block off the page */
+  /* 刚好能让区块从页面上浮起来 */
+  --shadow-block: 0 1px 2px rgb(31 35 41 / 0.04), 0 4px 12px rgb(31 35 41 / 0.03);
+
+  /* Small for controls, large for items in a list, extra large for blocks and pages */
+  /* 控件用小圆角，列表项用大圆角，区块和页面用更大的圆角 */
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;

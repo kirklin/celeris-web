@@ -33,7 +33,7 @@ describe("createThemeTokens", () => {
   it.each(modes)("keeps text readable in the %s mode", (_mode, isDark) => {
     for (const frameTone of tones) {
       const tokens = createThemeTokens({ isDark, frameTone });
-      for (const background of [tokens.frame, tokens.panel, tokens.sunken, tokens.popover]) {
+      for (const background of [tokens.frame, tokens.canvas, tokens.panel, tokens.sunken, tokens.popover]) {
         expect(contrast(tokens.foreground, background)).toBeGreaterThan(7);
         expect(contrast(tokens.mutedForeground, background)).toBeGreaterThan(4.5);
         // The selected item: link colour on the soft background
@@ -43,17 +43,18 @@ describe("createThemeTokens", () => {
     }
   });
 
-  it("keeps the frame darker than the panel", () => {
+  it("gets lighter from the frame to the page to the blocks on it", () => {
     for (const frameTone of tones) {
       for (const [, isDark] of modes) {
-        const { frame, panel } = createThemeTokens({ isDark, frameTone });
+        const { frame, canvas, panel } = createThemeTokens({ isDark, frameTone });
         // `luminance()` is rounded to two digits, which is not enough for two dark colours
         // `luminance()` 只保留两位小数，不足以区分两个深色
-        const [frameSum, panelSum] = [frame, panel].map((color) => {
+        const [frameSum, canvasSum, panelSum] = [frame, canvas, panel].map((color) => {
           const { r, g, b } = colord(color).toRgb();
           return r + g + b;
         });
-        expect(frameSum).toBeLessThan(panelSum - 10);
+        expect(frameSum).toBeLessThan(canvasSum);
+        expect(canvasSum).toBeLessThan(panelSum - 10);
       }
     }
   });

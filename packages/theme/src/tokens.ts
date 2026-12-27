@@ -18,12 +18,17 @@ export interface ThemeTokens {
    */
   frame: string;
   /**
-   * The content panel
-   * 内容面板
+   * The background of a page, below its blocks
+   * 页面背景，位于各个区块下方
+   */
+  canvas: string;
+  /**
+   * The blocks of a page, and every other surface with content on it
+   * 页面中的区块，以及其他承载内容的表面
    */
   panel: string;
   /**
-   * Secondary areas inside the panel: a second column, the head of a table
+   * Secondary areas inside a panel: a second column, the head of a table
    * 面板内的次要区域，例如第二列、表头
    */
   sunken: string;
@@ -101,6 +106,7 @@ export interface ThemeOptions {
 }
 
 const LIGHT_NEUTRALS = {
+  canvas: "#f5f6f8",
   panel: "#ffffff",
   sunken: "#f5f6f7",
   popover: "#ffffff",
@@ -113,14 +119,15 @@ const LIGHT_NEUTRALS = {
 };
 
 const DARK_NEUTRALS: typeof LIGHT_NEUTRALS = {
-  panel: "#1b1b1c",
-  sunken: "#242425",
-  popover: "#29292a",
+  canvas: "#18181a",
+  panel: "#202021",
+  sunken: "#2a2a2b",
+  popover: "#2d2d2e",
   foreground: "#ebebeb",
   mutedForeground: "#a6a6a6",
   subtleForeground: "#757575",
-  border: "#343435",
-  input: "#4a4a4b",
+  border: "#38383a",
+  input: "#4e4e50",
   hover: "rgba(255, 255, 255, 0.08)",
 };
 
