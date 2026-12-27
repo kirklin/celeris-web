@@ -18,7 +18,7 @@
   "main": "src/main.ts",
   "scripts": {
     "dev": "vite",
-    "build": "pnpm cross-env NODE_ENV=production vite build",
+    "build": "vite build",
     "clean": "pnpm rimraf node_modules && pnpm rimraf dist",
     "typecheck": "vue-tsc --noEmit --skipLibCheck",
     "preview": "vite preview"

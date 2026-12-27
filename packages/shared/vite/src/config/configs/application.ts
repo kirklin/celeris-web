@@ -1,16 +1,15 @@
-import type { UserConfig } from "vite";
+import type { Rolldown, UserConfig } from "vite";
 import { resolve } from "node:path";
-import { formatToDateTime } from "@celeris/utils";
-import { readPackageJSON } from "pkg-types";
 import { loadEnv } from "vite";
 import { configVitePlugins } from "../../plugins";
 import { configureProxy, updateEnvVariables } from "../../utils";
+
+type CodeSplittingGroup = NonNullable<Rolldown.CodeSplittingOptions["groups"]>[number];
 
 export async function createApplicationViteConfig(command: "build" | "serve", mode: string, cwd: string) {
   const root = cwd;
   const isProductionBuild = command === "build";
   const env: Recordable<string> = loadEnv(mode, root);
-  const defineData = await createDefineData(root);
   const viteEnv = updateEnvVariables(env);
   const {
     VITE_PORT,
@@ -36,36 +35,20 @@ export async function createApplicationViteConfig(command: "build" | "serve", mo
       open: true,
       proxy: configureProxy(VITE_PROXY),
     },
-    esbuild: {
-      pure: VITE_DROP_CONSOLE ? ["console.log"] : [],
-    },
-    define: defineData,
     build: {
-      target: "es2015",
-      minify: "terser",
-      cssTarget: "chrome80",
       chunkSizeWarningLimit: 1000,
-      rollupOptions: {
+      rolldownOptions: {
+        treeshake: {
+          manualPureFunctions: VITE_DROP_CONSOLE ? ["console.log"] : [],
+        },
         output: {
           chunkFileNames: "assets/js/[name]-[hash].js",
           entryFileNames: "assets/js/[name]-[hash].js",
           assetFileNames: "assets/[ext]/[name]-[hash].[ext]",
-          manualChunks: {
-            "vue": ["vue", "vue-router"],
-            "pinia": ["pinia"],
-            "echarts-core": ["echarts/core"],
-            "echarts-charts": ["echarts/charts"],
-            "echarts-components": ["echarts/components"],
-            "echarts-renderers": ["echarts/renderers"],
-            "vue-echarts": ["vue-echarts"],
-            "naive": ["naive-ui", "@celeris/ca-components"],
-            "celeris-components": ["@celeris/components"],
+          codeSplitting: {
+            groups: createChunkGroups(),
           },
         },
-      },
-    },
-    css: {
-      preprocessorOptions: {
       },
     },
     plugins,
@@ -73,19 +56,36 @@ export async function createApplicationViteConfig(command: "build" | "serve", mo
   return applicationConfig;
 }
 
-async function createDefineData(root: string) {
-  try {
-    const pkgJson = await readPackageJSON(root);
-    const { dependencies, devDependencies, name, version } = pkgJson;
-
-    const __APP_INFO__ = {
-      pkg: { dependencies, devDependencies, name, version },
-      lastBuildTime: formatToDateTime(new Date()),
-    };
-    return {
-      __APP_INFO__: JSON.stringify(__APP_INFO__),
-    };
-  } catch {
-    return {};
-  }
+/**
+ * Dependencies change far less often than the app, so they get their own files and stay cached between releases.
+ * `$initial` limits a group to what the first page needs: the rest stays with the pages that import it.
+ * 依赖的更新频率远低于业务代码，单独成文件后，发版不会使其缓存失效。
+ * `$initial` 表示只包含首屏需要的模块，其余模块跟随引用它们的页面加载。
+ */
+function createChunkGroups(): CodeSplittingGroup[] {
+  return [
+    {
+      name: "vue",
+      tags: ["$initial"],
+      test: /node_modules[\\/](?:@vue|vue|vue-router|pinia|vue-i18n|@intlify)[\\/]/,
+      priority: 40,
+    },
+    {
+      name: "naive-ui",
+      tags: ["$initial"],
+      test: /node_modules[\\/](?:naive-ui|vueuc|vooks|vdirs|css-render|@css-render|seemly|treemate|evtd|date-fns|date-fns-tz|async-validator)[\\/]/,
+      priority: 30,
+    },
+    {
+      name: "vendor",
+      tags: ["$initial"],
+      test: /node_modules[\\/]/,
+      priority: 20,
+    },
+    {
+      name: "echarts",
+      test: /node_modules[\\/](?:echarts|zrender|vue-echarts)[\\/]/,
+      priority: 10,
+    },
+  ];
 }
