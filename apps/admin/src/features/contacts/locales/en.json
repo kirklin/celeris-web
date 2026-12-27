@@ -1,0 +1,103 @@
+{
+  "contacts": {
+    "title": "Contacts",
+    "sendMessage": "Message",
+    "nameSeparator": ", ",
+    "members": {
+      "title": "People",
+      "detail": "Profile",
+      "search": "Search name, job or phone",
+      "allDepartments": "All departments",
+      "allStatuses": "Any status",
+      "add": "Add person",
+      "edit": "Edit person",
+      "added": "Added. The invite is on its way.",
+      "total": "{count} people",
+      "name": "Name",
+      "jobTitle": "Job title",
+      "department": "Department",
+      "phone": "Phone",
+      "email": "Email",
+      "city": "City",
+      "manager": "Reports to",
+      "employmentType": "Employment",
+      "joinedAt": "Start date",
+      "statusTitle": "Status",
+      "actions": "Actions",
+      "status": {
+        "active": "Active",
+        "invited": "Invited",
+        "suspended": "Suspended"
+      },
+      "employmentTypes": {
+        "fullTime": "Full-time",
+        "partTime": "Part-time",
+        "intern": "Intern",
+        "contractor": "Contractor"
+      },
+      "select": "Select {name}",
+      "selectAll": "Select everyone on this page",
+      "selected": "{count} selected",
+      "clearSelection": "Clear selection",
+      "move": "Move",
+      "moved": "Moved to {department}",
+      "suspend": "Suspend",
+      "restore": "Restore",
+      "suspended": "Suspended",
+      "restored": "Restored",
+      "removeTitle": "Remove {name}?",
+      "removeSelectedTitle": "Remove {count} people?",
+      "removeHint": "They can’t log in anymore and leave all their groups.",
+      "removed": "Removed",
+      "form": {
+        "basic": "Basics",
+        "work": "Work",
+        "name": "Enter a name",
+        "email": "Enter an email",
+        "emailInvalid": "That email doesn’t look right",
+        "phone": "Enter a phone number",
+        "jobTitle": "Enter a job title",
+        "department": "Choose a department",
+        "city": "Enter a city",
+        "phoneInvalid": "That number doesn’t look right"
+      }
+    },
+    "groups": {
+      "title": "Groups",
+      "detail": "Group",
+      "filter": "Which groups",
+      "filters": {
+        "all": "All",
+        "joined": "Joined",
+        "owned": "Owned"
+      },
+      "search": "Search groups",
+      "create": "Create group",
+      "edit": "Edit group",
+      "submit": "Create",
+      "created": "Group created",
+      "empty": "No groups",
+      "noDescription": "No description",
+      "memberCount": "{count} members",
+      "name": "Group name",
+      "description": "Description",
+      "owner": "Owner",
+      "visibility": "Visibility",
+      "public": "Public, anyone can join",
+      "private": "Private, by invite only",
+      "createdAt": "Created",
+      "join": "Join",
+      "joined": "You’re in",
+      "inviteOnly": "Invite only",
+      "isPublic": "Public group",
+      "isPublicHint": "Everyone in the organization can find and join it.",
+      "disband": "Disband group",
+      "disbandTitle": "Disband {name}?",
+      "disbandHint": "Everyone is removed from the group. You can’t undo this.",
+      "form": {
+        "name": "Enter a name",
+        "description": "What’s it about?"
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "contacts": {
+    "title": "联系人",
+    "sendMessage": "发消息",
+    "nameSeparator": "、",
+    "members": {
+      "title": "成员",
+      "detail": "成员详情",
+      "search": "搜索姓名、职务或手机号",
+      "allDepartments": "全部部门",
+      "allStatuses": "全部状态",
+      "add": "添加成员",
+      "edit": "编辑成员",
+      "added": "添加成功，邀请已发送",
+      "total": "共 {count} 名成员",
+      "name": "姓名",
+      "jobTitle": "职务",
+      "department": "部门",
+      "phone": "手机号",
+      "email": "邮箱",
+      "city": "城市",
+      "manager": "直属上级",
+      "employmentType": "用工类型",
+      "joinedAt": "入职日期",
+      "statusTitle": "状态",
+      "actions": "操作",
+      "status": {
+        "active": "正常",
+        "invited": "待激活",
+        "suspended": "已停用"
+      },
+      "employmentTypes": {
+        "fullTime": "全职",
+        "partTime": "兼职",
+        "intern": "实习",
+        "contractor": "外包"
+      },
+      "select": "选择 {name}",
+      "selectAll": "选择本页全部成员",
+      "selected": "已选择 {count} 名成员",
+      "clearSelection": "取消选择",
+      "move": "调整部门",
+      "moved": "已移至 {department}",
+      "suspend": "停用",
+      "restore": "恢复",
+      "suspended": "停用成功",
+      "restored": "恢复成功",
+      "removeTitle": "确定移除 {name}？",
+      "removeSelectedTitle": "确定移除 {count} 名成员？",
+      "removeHint": "移除后，该账号将无法登录，并退出所有群组",
+      "removed": "移除成功",
+      "form": {
+        "basic": "基本信息",
+        "work": "工作信息",
+        "name": "请输入姓名",
+        "email": "请输入邮箱",
+        "emailInvalid": "邮箱格式不正确",
+        "phone": "请输入手机号",
+        "jobTitle": "请输入职务",
+        "department": "请选择部门",
+        "city": "请输入城市",
+        "phoneInvalid": "手机号格式不正确"
+      }
+    },
+    "groups": {
+      "title": "群组",
+      "detail": "群组详情",
+      "filter": "群组范围",
+      "filters": {
+        "all": "全部",
+        "joined": "我加入的",
+        "owned": "我创建的"
+      },
+      "search": "搜索群组",
+      "create": "创建群组",
+      "edit": "编辑群组",
+      "submit": "创建",
+      "created": "创建成功",
+      "empty": "暂无群组",
+      "noDescription": "暂无描述",
+      "memberCount": "{count} 名成员",
+      "name": "群组名称",
+      "description": "群组描述",
+      "owner": "群主",
+      "visibility": "可见范围",
+      "public": "公开，成员可自行加入",
+      "private": "私有，仅可通过邀请加入",
+      "createdAt": "创建日期",
+      "join": "加入群组",
+      "joined": "加入成功",
+      "inviteOnly": "仅可通过邀请加入",
+      "isPublic": "公开群组",
+      "isPublicHint": "组织内的成员可以搜索并加入",
+      "disband": "解散群组",
+      "disbandTitle": "确定解散“{name}”？",
+      "disbandHint": "解散后，所有成员都会退出群组，且无法恢复",
+      "form": {
+        "name": "请输入群组名称",
+        "description": "请输入群组描述"
+      }
+    }
+  }
+}

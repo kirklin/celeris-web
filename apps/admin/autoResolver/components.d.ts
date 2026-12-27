@@ -53,6 +53,8 @@ declare module 'vue' {
     NSwitch: typeof import('naive-ui')['NSwitch']
     NTabPane: typeof import('naive-ui')['NTabPane']
     NTabs: typeof import('naive-ui')['NTabs']
+    NTree: typeof import('naive-ui')['NTree']
+    NTreeSelect: typeof import('naive-ui')['NTreeSelect']
     NVirtualList: typeof import('naive-ui')['NVirtualList']
     PageContainer: typeof import('./../src/shared/components/PageContainer.vue')['default']
     PageSection: typeof import('./../src/shared/components/PageSection.vue')['default']
