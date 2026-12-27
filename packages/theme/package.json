@@ -34,7 +34,6 @@
     "colord": "catalog:"
   },
   "devDependencies": {
-    "@celeris/config": "workspace:*",
     "@types/node": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",

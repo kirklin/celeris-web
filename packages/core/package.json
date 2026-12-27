@@ -38,7 +38,6 @@
     "lodash-es": "catalog:"
   },
   "devDependencies": {
-    "@celeris/config": "workspace:*",
     "@tanstack/query-core": "catalog:",
     "@types/lodash-es": "catalog:",
     "tsdown": "catalog:",

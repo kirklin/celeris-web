@@ -3,12 +3,11 @@
   "type": "module",
   "version": "0.0.3",
   "private": true,
-  "description": "Shared TypeScript and Vite configuration",
+  "description": "Shared Vite configuration",
   "author": "Kirk Lin (https://github.com/kirklin)",
   "license": "MIT",
   "homepage": "https://github.com/kirklin/celeris-web",
   "exports": {
-    "./tsconfig.base.json": "./tsconfig.base.json",
     "./vite": "./vite/index.ts"
   },
   "scripts": {

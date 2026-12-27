@@ -20,7 +20,6 @@
     "@celeris/core": "workspace:*"
   },
   "devDependencies": {
-    "@celeris/config": "workspace:*",
     "@tanstack/query-core": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

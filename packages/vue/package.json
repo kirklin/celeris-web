@@ -40,7 +40,6 @@
     "vue-echarts": "catalog:"
   },
   "devDependencies": {
-    "@celeris/config": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",
     "naive-ui": "catalog:",
     "tsdown": "catalog:",
