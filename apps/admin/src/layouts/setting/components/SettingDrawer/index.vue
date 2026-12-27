@@ -11,10 +11,10 @@ const { t } = useI18n();
 
 <template>
   <NDrawer
-    :show="getShouldShowSettingDrawer" display-directive="show" width="25%"
-    @mask-click="setShouldShowSettingDrawer(false)"
+    :show="getShouldShowSettingDrawer" display-directive="show" width="min(360px, 100%)"
+    @update:show="setShouldShowSettingDrawer"
   >
-    <NDrawerContent :title="t('layouts.header.projectSetting')" :native-scrollbar="false">
+    <NDrawerContent closable :title="t('layouts.header.projectSetting')" :native-scrollbar="false">
       <DarkMode />
       <ThemeColor />
       <ThemeBackup />
