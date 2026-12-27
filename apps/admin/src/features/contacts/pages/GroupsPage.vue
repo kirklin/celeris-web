@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import type { Group } from "@celeris/api/model";
 import { useOrganizationStore } from "~/stores/organization";
-import GroupCard from "../components/GroupCard.vue";
 import GroupDetail from "../components/GroupDetail.vue";
 import GroupFormDialog from "../components/GroupFormDialog.vue";
+import GroupItem from "../components/GroupItem.vue";
 
-type GroupFilter = "all" | "joined" | "owned";
+const FILTERS = ["all", "joined", "owned"] as const;
+type GroupFilter = typeof FILTERS[number];
 
 const { t } = useI18n();
 const organizationStore = useOrganizationStore();
 
 const keyword = ref("");
 const filter = ref<GroupFilter>("all");
-const filterOptions = computed(() => (["all", "joined", "owned"] as const).map(value => ({ value, label: t(`contacts.groups.filters.${value}`) })));
 
 const results = computed(() => {
   const text = keyword.value.trim().toLowerCase();
@@ -41,27 +41,31 @@ function openForm(group?: Group) {
 </script>
 
 <template>
-  <PageContainer>
-    <PageSection>
-      <div class="flex flex-wrap items-center gap-3">
-        <CASegmented v-model="filter" :options="filterOptions" :label="t('contacts.groups.filter')" />
-        <NInput v-model:value="keyword" :placeholder="t('contacts.groups.search')" clearable class="md:max-w-60">
-          <template #prefix>
-            <CAIcon icon="icon-[ca--search]" class="text-base! text-subtle-foreground" />
-          </template>
-        </NInput>
-        <NButton type="primary" class="max-md:w-full md:ml-auto" @click="openForm()">
-          <template #icon>
-            <CAIcon icon="icon-[ca--plus]" class="text-base!" />
-          </template>
-          {{ t("contacts.groups.create") }}
-        </NButton>
-      </div>
-    </PageSection>
+  <PagePanel :title="t('contacts.groups.title')">
+    <template #actions>
+      <NButton type="primary" @click="openForm()">
+        <template #icon>
+          <CAIcon icon="icon-[ca--plus]" class="text-base!" />
+        </template>
+        {{ t("contacts.groups.create") }}
+      </NButton>
+    </template>
+    <template #tabs>
+      <NTabs v-model:value="filter" type="line" :aria-label="t('contacts.groups.filter')" class="[&_.ca-tabs-nav]:border-0!">
+        <NTab v-for="name in FILTERS" :key="name" :name="name">
+          {{ t(`contacts.groups.filters.${name}`) }}
+        </NTab>
+      </NTabs>
+    </template>
 
-    <ul class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 2xl:grid-cols-3">
+    <NInput v-model:value="keyword" :placeholder="t('contacts.groups.search')" clearable class="md:max-w-60">
+      <template #prefix>
+        <CAIcon icon="icon-[ca--search]" class="text-base! text-subtle-foreground" />
+      </template>
+    </NInput>
+    <ul class="divide-y divide-border md:-mx-3">
       <li v-for="group in results" :key="group.id">
-        <GroupCard :group="group" @open="openDetail(group.id)" />
+        <GroupItem :group="group" @open="openDetail(group.id)" />
       </li>
     </ul>
     <NEmpty v-if="!results.length && !organizationStore.isPending" :description="t(keyword ? 'common.noResults' : 'contacts.groups.empty')" class="py-16" />
@@ -70,5 +74,5 @@ function openForm(group?: Group) {
       <GroupDetail v-if="openedId" :group-id="openedId" @edit="openForm" @closed="isDetailOpen = false" />
     </NDrawer>
     <GroupFormDialog v-model:show="isFormOpen" :group="editedGroup" />
-  </PageContainer>
+  </PagePanel>
 </template>

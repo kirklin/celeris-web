@@ -32,16 +32,16 @@ function openDetail(id: string) {
 </script>
 
 <template>
-  <div class="pt-1">
+  <div>
     <NInput v-if="requests.length" v-model:value="keyword" :placeholder="t('approval.searchRequest')" clearable class="mb-3 md:max-w-64">
       <template #prefix>
         <CAIcon icon="icon-[ca--search]" class="text-base! text-subtle-foreground" />
       </template>
     </NInput>
 
-    <ul v-if="results.length" class="divide-y divide-border border-y border-border">
+    <ul v-if="results.length" class="divide-y divide-border md:-mx-3">
       <li v-for="{ id, form, applicant, items, status, createdAt } in results" :key="id">
-        <button type="button" class="flex w-full items-center gap-3 px-1 py-3 text-left transition-colors hover:bg-hover md:px-3" @click="openDetail(id)">
+        <button type="button" class="flex w-full items-center gap-3 rounded-lg py-3 text-left transition-colors hover:bg-hover md:px-3" @click="openDetail(id)">
           <AppTile v-if="form" :icon="form.icon" :color="form.color as PresetPrimaryColor" :size="36" />
           <span class="min-w-0 flex-1">
             <span class="block truncate">{{ t("approvalRequest.title", { name: applicant, form: form?.name }) }}</span>

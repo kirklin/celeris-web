@@ -57,7 +57,7 @@ watch(forms, () => {
 
 <template>
   <div>
-    <div class="flex flex-wrap items-center gap-3 pt-1 pb-4">
+    <div class="flex flex-wrap items-center gap-3 pb-4">
       <CASegmented v-model="category" :options="categoryOptions" :label="t('approval.category')" />
       <NInput v-model:value="keyword" :placeholder="t('approval.searchForm')" clearable class="md:ml-auto md:max-w-60">
         <template #prefix>
