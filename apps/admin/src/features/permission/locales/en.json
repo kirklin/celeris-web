@@ -1,0 +1,29 @@
+{
+  "permission": {
+    "title": "Permissions",
+    "frontend": "Frontend access",
+    "backend": "Backend access",
+    "frontendHint": "Pages and buttons depend on the role. Switch roles and watch the menu on the left.",
+    "backendHint": "The server sends the pages and permission codes. Switch roles and watch the menu on the left.",
+    "pageAccess": "Pages",
+    "buttonAccess": "Buttons",
+    "adminPage": "Admin page",
+    "userPage": "User page",
+    "rolePageHint": "Other roles don’t see this page in the menu and can’t open its address.",
+    "mode": "Mode",
+    "frontendMode": "Frontend",
+    "backendMode": "Backend",
+    "role": "Role",
+    "codes": "Codes",
+    "switchTo": {
+      "frontend": "Use the frontend mode to switch roles.",
+      "backend": "Use the backend mode to switch roles."
+    },
+    "visibleTo": "Visible to {role}",
+    "visibleWith": "Visible with {code}",
+    "byComponent": "With a component",
+    "byFunction": "With a function",
+    "byDirective": "With a directive",
+    "byDirectiveHint": "Only checked when a button appears, so it doesn’t follow a new role."
+  }
+}

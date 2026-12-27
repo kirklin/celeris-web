@@ -1,0 +1,29 @@
+{
+  "permission": {
+    "title": "权限示例",
+    "frontend": "前端权限",
+    "backend": "后端权限",
+    "frontendHint": "页面和按钮根据角色显示，切换角色后左侧菜单会随之变化",
+    "backendHint": "页面和权限码由服务器返回，切换角色后左侧菜单会随之变化",
+    "pageAccess": "页面权限",
+    "buttonAccess": "按钮权限",
+    "adminPage": "管理员页面",
+    "userPage": "普通用户页面",
+    "rolePageHint": "其他角色的菜单中没有该页面，直接访问地址也无法打开",
+    "mode": "权限模式",
+    "frontendMode": "前端",
+    "backendMode": "后端",
+    "role": "当前角色",
+    "codes": "权限码",
+    "switchTo": {
+      "frontend": "切换到前端模式后，才能切换角色",
+      "backend": "切换到后端模式后，才能切换角色"
+    },
+    "visibleTo": "{role}可见",
+    "visibleWith": "拥有 {code} 可见",
+    "byComponent": "通过组件判断",
+    "byFunction": "通过函数判断",
+    "byDirective": "通过指令判断",
+    "byDirectiveHint": "只在按钮首次显示时判断，切换角色后不会更新"
+  }
+}

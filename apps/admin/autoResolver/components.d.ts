@@ -12,6 +12,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AppLogo: typeof import('./../src/shared/components/AppLogo.vue')['default']
+    CAAuthority: typeof import('@celeris/vue')['CAAuthority']
     CAChart: typeof import('@celeris/vue')['CAChart']
     CAIcon: typeof import('@celeris/vue')['CAIcon']
     CAIconButton: typeof import('@celeris/vue')['CAIconButton']
@@ -33,6 +34,8 @@ declare module 'vue' {
     NInput: typeof import('naive-ui')['NInput']
     NMenu: typeof import('naive-ui')['NMenu']
     NModal: typeof import('naive-ui')['NModal']
+    NRadioButton: typeof import('naive-ui')['NRadioButton']
+    NRadioGroup: typeof import('naive-ui')['NRadioGroup']
     NScrollbar: typeof import('naive-ui')['NScrollbar']
     NSelect: typeof import('naive-ui')['NSelect']
     NSkeleton: typeof import('naive-ui')['NSkeleton']
