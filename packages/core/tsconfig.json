@@ -1,0 +1,15 @@
+{
+  "extends": "@celeris/config/tsconfig.base.json",
+  "compilerOptions": {
+    "lib": [
+      "esnext",
+      "dom",
+      "dom.iterable"
+    ],
+    "types": [],
+    "noEmit": true
+  },
+  "include": [
+    "src"
+  ]
+}

@@ -18,6 +18,7 @@ shellEmulator: true
 
 packages:
   - packages/config
+  - packages/core
   - packages/web/*
   - apps/*
   - services/*
@@ -42,6 +43,7 @@ catalog:
   "@kirklin/logger": ^0.1.1
   "@kirklin/palette": ^0.2.1
   "@kirklin/reset-css": ^0.0.6
+  "@tanstack/query-core": ^5.108.10
   "@tanstack/query-persist-client-core": ^5.108.10
   "@tanstack/query-sync-storage-persister": ^5.108.10
   "@tanstack/vue-query": ^5.108.10
