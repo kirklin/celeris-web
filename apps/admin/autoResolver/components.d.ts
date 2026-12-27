@@ -12,6 +12,8 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AppLogo: typeof import('./../src/shared/components/AppLogo.vue')['default']
+    ApprovalStatusText: typeof import('./../src/shared/components/ApprovalStatusText.vue')['default']
+    AppTile: typeof import('./../src/shared/components/AppTile.vue')['default']
     CAAuthority: typeof import('@celeris/vue')['CAAuthority']
     CAChart: typeof import('@celeris/vue')['CAChart']
     CAIcon: typeof import('@celeris/vue')['CAIcon']
@@ -20,6 +22,7 @@ declare module 'vue' {
     CASegmented: typeof import('@celeris/vue')['CASegmented']
     CATable: typeof import('@celeris/vue')['CATable']
     InfoList: typeof import('./../src/shared/components/InfoList.vue')['default']
+    MemberSelect: typeof import('./../src/shared/components/MemberSelect.vue')['default']
     NameAvatar: typeof import('./../src/shared/components/NameAvatar.vue')['default']
     NAvatar: typeof import('naive-ui')['NAvatar']
     NBackTop: typeof import('naive-ui')['NBackTop']
@@ -47,5 +50,6 @@ declare module 'vue' {
     PageSection: typeof import('./../src/shared/components/PageSection.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    StatusText: typeof import('./../src/shared/components/StatusText.vue')['default']
   }
 }

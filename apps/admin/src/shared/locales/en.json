@@ -13,11 +13,37 @@
     "goBack": "Go back",
     "copySuccess": "Copied to clipboard",
     "copyError": "Couldn’t copy. Try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "edit": "Edit",
+    "remove": "Remove",
+    "search": "Search",
+    "all": "All",
+    "more": "More",
+    "noResults": "No results",
+    "selectMember": "Choose a person",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "justNow": "Just now",
+    "minutesAgo": "{count} min ago",
+    "total": "{count} in total",
+    "saveSuccess": "Saved"
   },
   "role": {
     "admin": "Admin",
     "user": "User",
     "guest": "Guest"
+  },
+  "approvalRequest": {
+    "title": "{form} by {name}",
+    "status": {
+      "pending": "In review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn"
+    },
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "Approved",
+    "rejected": "Rejected"
   }
 }

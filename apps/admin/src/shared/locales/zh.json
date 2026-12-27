@@ -13,11 +13,37 @@
     "goBack": "返回上一页",
     "copySuccess": "复制成功",
     "copyError": "复制失败，请重试",
-    "retry": "重试"
+    "retry": "重试",
+    "edit": "编辑",
+    "remove": "移除",
+    "search": "搜索",
+    "all": "全部",
+    "more": "更多",
+    "noResults": "没有搜索到结果",
+    "selectMember": "请选择成员",
+    "today": "今天",
+    "yesterday": "昨天",
+    "justNow": "刚刚",
+    "minutesAgo": "{count} 分钟前",
+    "total": "共 {count} 条",
+    "saveSuccess": "保存成功"
   },
   "role": {
     "admin": "管理员",
     "user": "普通用户",
     "guest": "访客"
+  },
+  "approvalRequest": {
+    "title": "{name} 的{form}申请",
+    "status": {
+      "pending": "审批中",
+      "approved": "已通过",
+      "rejected": "已拒绝",
+      "withdrawn": "已撤回"
+    },
+    "approve": "同意",
+    "reject": "拒绝",
+    "approved": "已同意",
+    "rejected": "已拒绝"
   }
 }
