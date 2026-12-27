@@ -81,6 +81,14 @@ Packages are read from their source, so changes show up right away without a bui
 
 Tests check both. Icons from [Iconify](https://icon-sets.iconify.design/) work too, `icon-[tabler--package]` for example, once `@iconify-json/tabler` is installed in `packages/theme`.
 
+## Illustrations
+
+`src/shared/illustrations` holds the pictures of cards and empty states. They are drawn in code and take their colors from the theme, so they also work in the dark. Start from `IllustrationFrame`, leave out words, and show the result in `IllustratedCard`:
+
+```vue
+<IllustratedCard :to="{ name: 'Orders' }" :title="t('orders.title')" :description="t('orders.hint')" :illustration="TableIllustration" />
+```
+
 ## Permissions
 
 `permissionMode` in `src/stores/defaultSetting.ts` decides where pages and menus come from.

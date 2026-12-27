@@ -81,6 +81,14 @@ graph LR
 
 这两步都有测试检查。也可以使用 [Iconify](https://icon-sets.iconify.design/) 的图标，例如在 `packages/theme` 中安装 `@iconify-json/tabler` 后使用 `icon-[tabler--package]`。
 
+## 设计图
+
+`src/shared/illustrations` 中是卡片和空状态使用的设计图，全部用代码绘制，颜色跟随主题，深色模式下也能正常显示。绘制时以 `IllustrationFrame` 为基础，图中不写文字，完成后放入 `IllustratedCard`：
+
+```vue
+<IllustratedCard :to="{ name: 'Orders' }" :title="t('orders.title')" :description="t('orders.hint')" :illustration="TableIllustration" />
+```
+
 ## 权限
 
 页面和菜单的来源由 `src/stores/defaultSetting.ts` 中的 `permissionMode` 决定。
