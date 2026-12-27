@@ -1,23 +1,24 @@
 <script lang="ts" setup>
-import type { UserInfo } from "@celeris/types";
 import ToolTipper from "~/component/ActionIcon/src/ToolTipper.vue";
 import PageWrapper from "~/component/PageWrapper/src/PageWrapper.vue";
+import { useRoleLabel } from "~/composables";
 import { useUserStore } from "~/store/modules/user";
 
 const ROLE_ICON = "tabler:user";
-const LOCATION_ICON = "tabler:map-pin";
 const MAIL_ICON = "tabler:mail";
 const PHONE_ICON = "tabler:phone";
 
 const tabActive = ref("settings");
 const userStore = useUserStore();
-const userInfo = toRef<UserInfo | null>(userStore.getUserInfo);
+const userInfo = computed(() => userStore.getUserInfo);
+const { t } = useI18n();
+const { getRoleLabel } = useRoleLabel();
 </script>
 
 <template>
   <PageWrapper>
     <NCard class="header flex flex-col" :content-style="{ padding: 0 }">
-      <div class="user-info flex flex-wrap gap-8 p-8 pb-6 border-b border-solid">
+      <div class="user-info flex flex-wrap gap-8 p-8 pb-6 border-b border-solid border-[var(--divider-color)]">
         <div class="avatar relative h-24">
           <NAvatar round :src="userInfo?.avatarUrl" :size="80" />
         </div>
@@ -28,25 +29,19 @@ const userInfo = toRef<UserInfo | null>(userStore.getUserInfo);
             </h1>
           </div>
           <NSpace size="large">
-            <ToolTipper tooltip-text="Roles" placement="top">
+            <ToolTipper :tooltip-text="t('page.profile.roles')" placement="top">
               <div class="tooltip-wrap flex items-center">
                 <CAIcon :name="ROLE_ICON" />
-                <span class="line-height-1 ml-2">{{ userInfo?.roles }}</span>
+                <span class="line-height-1 ml-2">{{ getRoleLabel(userInfo?.roles) }}</span>
               </div>
             </ToolTipper>
-            <ToolTipper tooltip-text="Location" placement="top">
-              <div class="tooltip-wrap flex items-center">
-                <CAIcon :name="LOCATION_ICON" />
-                <span class="line-height-1 ml-2">China</span>
-              </div>
-            </ToolTipper>
-            <ToolTipper tooltip-text="Email" placement="top">
+            <ToolTipper :tooltip-text="t('page.profile.email')" placement="top">
               <div class="tooltip-wrap flex items-center">
                 <CAIcon :name="MAIL_ICON" />
                 <span class="line-height-1 ml-2">{{ userInfo?.email }}</span>
               </div>
             </ToolTipper>
-            <ToolTipper tooltip-text="Contacts" placement="top">
+            <ToolTipper :tooltip-text="t('page.profile.phone')" placement="top">
               <div class="tooltip-wrap flex items-center">
                 <CAIcon :name="PHONE_ICON" />
                 <span class="line-height-1 ml-2">{{ userInfo?.phone }}</span>
@@ -58,7 +53,7 @@ const userInfo = toRef<UserInfo | null>(userStore.getUserInfo);
       <div class="section-selector p-5 md:p-6 pt-0">
         <NTabs v-model:value="tabActive">
           <NTab name="settings">
-            Settings
+            {{ t('page.profile.settings') }}
           </NTab>
         </NTabs>
       </div>
@@ -66,7 +61,7 @@ const userInfo = toRef<UserInfo | null>(userStore.getUserInfo);
     <div class="main mt-8">
       <NTabs v-model:value="tabActive" :tab-style="{ display: 'none' }" animated>
         <NTabPane name="settings">
-          <!-- TODO ProfileSettings -->
+          <NEmpty :description="t('page.profile.noSettings')" />
         </NTabPane>
       </NTabs>
     </div>
