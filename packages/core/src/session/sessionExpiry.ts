@@ -1,9 +1,13 @@
 interface SessionExpiryOptions {
-  // Whether somebody is logged in at the moment
-  // 当前是否已登录
+  /**
+   * Whether somebody is logged in at the moment
+   * 当前是否已登录
+   */
   isLoggedIn: () => boolean;
-  // Clears the login and goes to the login page
-  // 清除登录信息并跳转到登录页
+  /**
+   * Clears the login and goes to the login page
+   * 清除登录信息并跳转到登录页
+   */
   onExpired: () => void | Promise<void>;
 }
 

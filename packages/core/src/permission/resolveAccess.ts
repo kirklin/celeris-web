@@ -6,17 +6,25 @@ import { isHttpUrl } from "../utils/url";
 import { PermissionModeConstants } from "./constants";
 
 interface AccessOptions<T extends PageNode> {
-  // The permission mode of the app
-  // 应用的权限模式
+  /**
+   * The permission mode of the app
+   * 应用的权限模式
+   */
   mode: PermissionMode;
-  // Every page of the app, or the ones the server sent in the backend mode
-  // 应用的所有页面；后端模式下为后端返回的页面
+  /**
+   * Every page of the app, or the ones the server sent in the backend mode
+   * 应用的所有页面；后端模式下为后端返回的页面
+   */
   pages: readonly T[];
-  // Roles of the current user
-  // 当前用户的角色
+  /**
+   * Roles of the current user
+   * 当前用户的角色
+   */
   roles: readonly string[];
-  // The menu written by hand, only used by the role mode
-  // 手动编写的菜单，仅用于角色模式
+  /**
+   * The menu written by hand, only used by the role mode
+   * 手动编写的菜单，仅用于角色模式
+   */
   menus?: readonly MenuItem[];
 }
 

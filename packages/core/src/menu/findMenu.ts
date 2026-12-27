@@ -7,8 +7,10 @@ import { matchPath } from "./matchPath";
  * 可以通过搜索打开的页面，以及它所在的各级菜单
  */
 export interface FlatMenuItem extends Omit<MenuItem, "children"> {
-  // Titles of the menus above it, the outermost first
-  // 上级菜单的标题，最外层的排在最前
+  /**
+   * Titles of the menus above it, the outermost first
+   * 上级菜单的标题，最外层的排在最前
+   */
   parentTitles: string[];
 }
 

@@ -12,52 +12,80 @@ extend([a11yPlugin, mixPlugin]);
  * 界面使用的所有颜色，按用途命名
  */
 export interface ThemeTokens {
-  // Around the content panel, below the sidebar and the header
-  // 内容面板四周，位于侧边栏和顶栏下方
+  /**
+   * Around the content panel, below the sidebar and the header
+   * 内容面板四周，位于侧边栏和顶栏下方
+   */
   frame: string;
-  // The content panel
-  // 内容面板
+  /**
+   * The content panel
+   * 内容面板
+   */
   panel: string;
-  // Secondary areas inside the panel: a second column, the head of a table
-  // 面板内的次要区域，例如第二列、表头
+  /**
+   * Secondary areas inside the panel: a second column, the head of a table
+   * 面板内的次要区域，例如第二列、表头
+   */
   sunken: string;
-  // Whatever floats above the page: dialogs, menus, tooltips
-  // 浮在页面上方的内容，例如对话框、菜单、提示
+  /**
+   * Whatever floats above the page: dialogs, menus, tooltips
+   * 浮在页面上方的内容，例如对话框、菜单、提示
+   */
   popover: string;
 
-  // Titles and body text
-  // 标题和正文
+  /**
+   * Titles and body text
+   * 标题和正文
+   */
   foreground: string;
-  // Descriptions and labels
-  // 说明和标签
+  /**
+   * Descriptions and labels
+   * 说明和标签
+   */
   mutedForeground: string;
-  // Placeholders and disabled text, too light for anything that has to be read
-  // 占位符和禁用文字，颜色较浅，不能用于必须阅读的内容
+  /**
+   * Placeholders and disabled text, too light for anything that has to be read
+   * 占位符和禁用文字，颜色较浅，不能用于必须阅读的内容
+   */
   subtleForeground: string;
 
-  // Lines between areas
-  // 区域之间的分隔线
+  /**
+   * Lines between areas
+   * 区域之间的分隔线
+   */
   border: string;
-  // Outlines of controls
-  // 控件的边框
+  /**
+   * Outlines of controls
+   * 控件的边框
+   */
   input: string;
-  // Below the pointer
-  // 指针悬停时的背景
+  /**
+   * Below the pointer
+   * 指针悬停时的背景
+   */
   hover: string;
 
-  // Filled buttons and everything that is switched on
-  // 实心按钮和所有开启状态
+  /**
+   * Filled buttons and everything that is switched on
+   * 实心按钮和所有开启状态
+   */
   primary: string;
   primaryHover: string;
   primaryPressed: string;
-  // Text on `primary`
-  // `primary` 上的文字
+  /**
+   * Text on `primary`
+   * `primary` 上的文字
+   */
   primaryForeground: string;
-  // Background of the selected item
-  // 选中项的背景
+  /**
+   * Background of the selected item
+   * 选中项的背景
+   */
   primarySoft: string;
-  // Links and the text of the selected item
-  // 链接和选中项的文字
+  /**
+   * Links and the text of the selected item
+   * 链接和选中项的文字
+   */
   link: string;
 
   success: string;

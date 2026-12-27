@@ -2,14 +2,20 @@ import type { PermissionMode } from "./constants";
 import { PermissionModeConstants } from "./constants";
 
 export interface PermissionContext {
-  // The permission mode of the app
-  // 应用的权限模式
+  /**
+   * The permission mode of the app
+   * 应用的权限模式
+   */
   mode: PermissionMode;
-  // Roles of the current user, used by the two frontend modes
-  // 当前用户的角色，用于两种前端模式
+  /**
+   * Roles of the current user, used by the two frontend modes
+   * 当前用户的角色，用于两种前端模式
+   */
   roles: readonly string[];
-  // Permission codes of the current user, used by the backend mode
-  // 当前用户的权限码，用于后端模式
+  /**
+   * Permission codes of the current user, used by the backend mode
+   * 当前用户的权限码，用于后端模式
+   */
   codes: readonly string[];
 }
 

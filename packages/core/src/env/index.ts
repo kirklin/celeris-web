@@ -12,70 +12,104 @@ export interface GlobEnvConfig {
   PROD: boolean;
   SSR: boolean;
 
-  // Site title
-  // 网站标题
+  /**
+   * Site title
+   * 网站标题
+   */
   VITE_GLOB_APP_TITLE: string;
-  // Service interface url
-  // 接口地址
+  /**
+   * Service interface url
+   * 接口地址
+   */
   VITE_GLOB_API_URL: string;
-  // Basic interface address SSR
-  // 服务端渲染时使用的接口地址
+  /**
+   * Basic interface address SSR
+   * 服务端渲染时使用的接口地址
+   */
   VITE_GLOB_API_URL_SSR: string;
-  // Basic interface address prefix
-  // 接口路径前缀
+  /**
+   * Basic interface address prefix
+   * 接口路径前缀
+   */
   VITE_GLOB_API_URL_PREFIX: string;
-  // Project abbreviation
-  // 项目简称
+  /**
+   * Project abbreviation
+   * 项目简称
+   */
   VITE_GLOB_APP_SHORT_NAME: string;
 
-  // Whether to generate a configuration file
-  // 是否生成配置文件
+  /**
+   * Whether to generate a configuration file
+   * 是否生成配置文件
+   */
   VITE_GLOB_BUILD_GENERATE_CONFIG: boolean;
 }
 
 // App environment variables, the ones without `GLOB` are only read by the build
 // 应用程序环境变量，不带 `GLOB` 的只在构建时使用
 export interface ViteEnvVariables extends GlobEnvConfig {
-  // Port of the dev server
-  // 开发服务器端口号
+  /**
+   * Port of the dev server
+   * 开发服务器端口号
+   */
   VITE_PORT: number;
 
-  // Whether to analyze build
-  // 是否分析构建
+  /**
+   * Whether to analyze build
+   * 是否分析构建
+   */
   VITE_USE_BUILD_ANALYZER: boolean;
 
-  // Whether to enable PWA
-  // 是否开启 PWA
+  /**
+   * Whether to enable PWA
+   * 是否开启 PWA
+   */
   VITE_USE_PWA: boolean;
 
-  // The public path when deployed
-  // 部署时的公共路径
+  /**
+   * The public path when deployed
+   * 部署时的公共路径
+   */
   VITE_PUBLIC_PATH: string;
 
-  // Proxy configuration
-  // 代理配置
+  /**
+   * Proxy configuration
+   * 代理配置
+   */
   VITE_PROXY: [string, string][];
 
-  // Whether to remove console in production environment
-  // 是否在生产环境中去除 console
+  /**
+   * Whether to remove console in production environment
+   * 是否在生产环境中去除 console
+   */
   VITE_DROP_CONSOLE: boolean;
 }
 
 export interface GlobConfig {
-  // Site title
-  // 网站标题
+  /**
+   * Site title
+   * 网站标题
+   */
   APP_TITLE: string;
-  // Service interface url
-  // 接口地址
+  /**
+   * Service interface url
+   * 接口地址
+   */
   API_URL: string;
-  // Basic interface address SSR
-  // 服务端渲染时使用的接口地址
+  /**
+   * Basic interface address SSR
+   * 服务端渲染时使用的接口地址
+   */
   API_URL_SSR: string;
-  // Basic interface address prefix
-  // 接口路径前缀
+  /**
+   * Basic interface address prefix
+   * 接口路径前缀
+   */
   API_URL_PREFIX: string;
-  // Project abbreviation
-  // 项目简称
+  /**
+   * Project abbreviation
+   * 项目简称
+   */
   APP_SHORT_NAME: string;
 }
 
