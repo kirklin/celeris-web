@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref } from "vue";
-import VCharts from "./vueEchartsChunk";
+import { defineAsyncComponent } from "vue";
 
 defineProps({
   options: {
@@ -22,16 +21,14 @@ defineProps({
     default: "100%",
   },
 });
-const renderChart = ref(false);
-// wait container expand
-nextTick(() => {
-  renderChart.value = true;
-});
+
+// ECharts is by far the largest dependency, so it is only downloaded by the pages that show a chart
+// ECharts 是体积最大的依赖，只有展示图表的页面才会下载
+const VCharts = defineAsyncComponent(() => import("./vueEchartsChunk"));
 </script>
 
 <template>
   <VCharts
-    v-if="renderChart"
     v-bind="$attrs"
     :option="options"
     :autoresize="autoResize"
