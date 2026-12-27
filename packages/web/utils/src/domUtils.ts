@@ -74,7 +74,7 @@ export function parseCSS(cssStr: string): Record<string, string> {
 export function serializeCSS(cssObj: Record<string, string>): string {
   const cssArr: string[] = [];
   for (const prop in cssObj) {
-    if (Object.prototype.hasOwnProperty.call(cssObj, prop)) {
+    if (Object.hasOwn(cssObj, prop)) {
       cssArr.push(`${prop}: ${cssObj[prop]};`);
     }
   }

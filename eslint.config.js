@@ -8,6 +8,11 @@ export default kirklin({
     a11y: false,
   },
 }, {
+  rules: {
+    // Everything here is compiled by a bundler, and enums are part of the public API
+    "erasable-syntax-only/enums": "off",
+  },
+}, {
   // The preset also enforces `trustPolicy: no-downgrade`, which is switched off for now in pnpm-workspace.yaml.
   // Remove this block to enforce it again
   files: ["pnpm-workspace.yaml"],

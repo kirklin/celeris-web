@@ -29,16 +29,21 @@ export function deepMerge<T extends object | null | undefined, U extends object 
   return mergeWith({}, source, target, (sourceValue, targetValue) => {
     if (isArray(targetValue) && isArray(sourceValue)) {
       switch (mergeArrays) {
-        case "union":
+        case "union": {
           return unionWith(sourceValue, targetValue, isEqual);
-        case "intersection":
+        }
+        case "intersection": {
           return intersectionWith(sourceValue, targetValue, isEqual);
-        case "concat":
+        }
+        case "concat": {
           return sourceValue.concat(targetValue);
-        case "replace":
+        }
+        case "replace": {
           return targetValue;
-        default:
+        }
+        default: {
           throw new Error(`Unknown merge array strategy: ${mergeArrays as string}`);
+        }
       }
     }
     if (isObject(targetValue) && isObject(sourceValue)) {

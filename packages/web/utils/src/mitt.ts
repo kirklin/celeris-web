@@ -9,7 +9,7 @@ export type EventType = string | symbol;
 export type Handler<T = unknown> = (event: T) => void;
 export type WildcardHandler<T = Record<string, unknown>> = (
   type: keyof T,
-  event: T[keyof T]
+  event: T[keyof T],
 ) => void;
 
 // An array of all currently registered event handlers for a type
@@ -40,9 +40,9 @@ export interface Emitter<Events extends Record<EventType, unknown>> {
 export function mitt<Events extends Record<EventType, unknown>>(
   all?: EventHandlerMap<Events>,
 ): Emitter<Events> {
-  type GenericEventHandler =
-    | Handler<Events[keyof Events]>
-    | WildcardHandler<Events>;
+  type GenericEventHandler
+    = | Handler<Events[keyof Events]>
+      | WildcardHandler<Events>;
   all = all || new Map();
 
   return {

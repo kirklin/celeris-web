@@ -9,14 +9,17 @@ export default eventHandler((event) => {
     const { id } = fakeUserInfo;
     let menus;
     switch (id) {
-      case "1":
+      case "1": {
         menus = [dashboardRoute, permissionRoute];
         break;
-      case "2":
+      }
+      case "2": {
         menus = [permissionRoute];
         break;
-      default:
+      }
+      default: {
         menus = [];
+      }
     }
     return createSuccessResponse(menus);
   } catch (error) {

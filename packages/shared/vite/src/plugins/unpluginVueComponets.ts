@@ -24,10 +24,10 @@ export function CelerisAdminResolver(): ComponentResolver {
     resolve: (name: string) => {
       // Resolver for Naive UI
       // @link https://www.naiveui.com/
-      if (name.match(/^(N[A-Z]|n-[a-z])/)) {
+      if (/^(?:N[A-Z]|n-[a-z])/.test(name)) {
         return { name, from: "@celeris/ca-components" };
       }
-      if (name.match(/^(CA[A-Z]|ca-[a-z])/)) {
+      if (/^(?:CA[A-Z]|ca-[a-z])/.test(name)) {
         return { name, from: "@celeris/components" };
       }
     },

@@ -104,7 +104,7 @@ function addToSecondaryRoute(
       continue;
     }
     routeModule.children = routeModule.children || [];
-    if (!routeModule.children.find(c => c.name === route.name)) {
+    if (!routeModule.children.some(c => c.name === route.name)) {
       routeModule.children?.push(route as unknown as RouteRecordRaw);
     }
     if (child.children?.length) {
