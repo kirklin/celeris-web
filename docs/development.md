@@ -67,13 +67,16 @@ Packages are read from their source, so changes show up right away without a bui
    export default pages;
    ```
 
-3. Put the texts in `locales/en.json` and `locales/zh.json`. A test fails when a text is missing in one of them.
+   Set `activeIcon` as well to show another icon while the page is open. The built-in menus use the filled version, such as `icon-[ca--user-filled]`.
+
+3. Build the page from blocks: `PageContainer` holds the page, and each `PageSection` in it is one block.
+4. Put the texts in `locales/en.json` and `locales/zh.json`. A test fails when a text is missing in one of them.
 
 ## Icons
 
 `packages/theme/icons` holds one SVG per icon, and `user.svg` becomes the class `icon-[ca--user]`. To add one:
 
-1. Draw it on a 24 × 24 grid with 1.8 wide lines and round ends, and copy the `<svg>` tag from any other icon.
+1. Draw it on a 24 × 24 grid with 1.6 wide lines and round ends, and copy the `<svg>` tag from any other icon.
 2. Add its name to the list in `src/app/styles/index.css`, then restart the dev server.
 
 Tests check both. Icons from [Iconify](https://icon-sets.iconify.design/) work too, `icon-[tabler--package]` for example, once `@iconify-json/tabler` is installed in `packages/theme`.
@@ -104,7 +107,7 @@ const { data, isPending } = useQuery(api.queries.dataOverview());
 
 Defaults are in `src/stores/defaultSetting.ts`. Change them in the settings panel, select **Copy theme** and paste the result.
 
-Colors are CSS variables, available as Tailwind classes such as `bg-panel`, `text-muted-foreground` and `border-border`. They follow light and dark mode by themselves.
+Colors are CSS variables, available as Tailwind classes. Surfaces go from `bg-frame` (behind the menu) to `bg-canvas` (the page) to `bg-panel` (a block, together with `shadow-block`). Text and lines use `text-muted-foreground`, `border-border` and so on. They follow light and dark mode by themselves.
 
 ## Release
 

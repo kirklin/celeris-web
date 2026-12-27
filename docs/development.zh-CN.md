@@ -67,13 +67,16 @@ graph LR
    export default pages;
    ```
 
-3. 文案写在 `locales/en.json` 和 `locales/zh.json` 中，任意一种语言缺少文案时测试不会通过。
+   还可以设置 `activeIcon`，页面打开时菜单会换成该图标。内置菜单使用的是实心版本，例如 `icon-[ca--user-filled]`。
+
+3. 页面由区块组成：最外层使用 `PageContainer`，其中每个 `PageSection` 是一个区块。
+4. 文案写在 `locales/en.json` 和 `locales/zh.json` 中，任意一种语言缺少文案时测试不会通过。
 
 ## 图标
 
 `packages/theme/icons` 中每个 SVG 文件是一个图标，`user.svg` 对应类名 `icon-[ca--user]`。新增图标：
 
-1. 在 24 × 24 的网格上绘制，线条粗 1.8，端点为圆角，`<svg>` 标签从其他图标复制。
+1. 在 24 × 24 的网格上绘制，线条粗 1.6，端点为圆角，`<svg>` 标签从其他图标复制。
 2. 将名称加入 `src/app/styles/index.css` 中的列表，然后重启开发服务器。
 
 这两步都有测试检查。也可以使用 [Iconify](https://icon-sets.iconify.design/) 的图标，例如在 `packages/theme` 中安装 `@iconify-json/tabler` 后使用 `icon-[tabler--package]`。
@@ -104,7 +107,7 @@ const { data, isPending } = useQuery(api.queries.dataOverview());
 
 默认值在 `src/stores/defaultSetting.ts` 中。可以先在设置面板中调整，点击“复制主题配置”，再粘贴到该文件。
 
-颜色都是 CSS 变量，可以直接使用 `bg-panel`、`text-muted-foreground`、`border-border` 等 Tailwind 类名，浅色和深色模式会自动切换。
+颜色都是 CSS 变量，可以直接使用对应的 Tailwind 类名。背景从外到内依次是 `bg-frame`（菜单所在的底框）、`bg-canvas`（页面）和 `bg-panel`（区块，配合 `shadow-block` 使用），文字和线条使用 `text-muted-foreground`、`border-border` 等。浅色和深色模式会自动切换。
 
 ## 发布
 
