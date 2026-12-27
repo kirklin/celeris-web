@@ -13,6 +13,7 @@ Celeris Web is an open-source admin template built with Vue 3, Vite and TypeScri
 - **Layout** with nested menus, tabs, page search and a drawer menu on phones
 - **Two languages**, English and Chinese, both in the interface and in the comments of the code
 - **Framework-free core**: the rules for login, permissions, menus and tabs are plain TypeScript, tested without Vue
+- **Example pages**: workplace, messages, members, groups, approvals and organization settings
 - **Mock API**, so everything works right after cloning
 
 ## Quick start
