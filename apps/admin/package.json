@@ -18,6 +18,7 @@
   "main": "src/main.ts",
   "scripts": {
     "dev": "vite",
+    "test": "vitest run",
     "build": "vite build",
     "clean": "pnpm rimraf node_modules && pnpm rimraf dist",
     "typecheck": "vue-tsc --noEmit --skipLibCheck",
