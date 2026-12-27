@@ -1,0 +1,23 @@
+{
+  "common": {
+    "success": "成功",
+    "error": "错误",
+    "cancel": "取消",
+    "confirm": "确定",
+    "close": "关闭",
+    "copy": "复制",
+    "delete": "删除",
+    "rename": "重命名",
+    "save": "保存",
+    "backHome": "返回首页",
+    "goBack": "返回上一页",
+    "copySuccess": "复制成功",
+    "copyError": "复制失败，请重试",
+    "retry": "重试"
+  },
+  "role": {
+    "admin": "管理员",
+    "user": "普通用户",
+    "guest": "访客"
+  }
+}

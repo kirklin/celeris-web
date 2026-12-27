@@ -1,0 +1,77 @@
+{
+  "layout": {
+    "toggleMenu": "Toggle menu",
+    "toggleFullScreen": "Toggle full screen",
+    "switchLanguage": "Switch language",
+    "breadcrumb": "You are here",
+    "pinTab": "Pin tab",
+    "unpinTab": "Unpin tab",
+    "account": "Account",
+    "logout": "Log out",
+    "logoutConfirmation": {
+      "title": "Log out?",
+      "content": "You can always log back in at any time.",
+      "success": "You’re logged out"
+    },
+    "pageNotFound": "This page doesn’t exist",
+    "pageNotFoundHint": "It may have been deleted, or you don’t have access to it.",
+    "cannotEmbed": "This page can’t be embedded"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search pages and actions",
+    "noResults": "No results",
+    "pages": "Pages",
+    "actions": "Actions",
+    "useDark": "Switch to dark mode",
+    "useLight": "Switch to light mode"
+  },
+  "setting": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "themeColor": "Theme color",
+    "customColor": "Custom color",
+    "frameTone": "Frame color",
+    "grayMode": "Grayscale",
+    "colorWeak": "Color-blind mode",
+    "transition": "Animation",
+    "enableTransition": "Animate page changes",
+    "showProgress": "Show progress bar",
+    "showPageLoading": "Show page loading",
+    "routeTransition": "Page transition",
+    "copy": "Copy theme",
+    "reset": "Reset",
+    "resetSuccess": "Settings reset",
+    "colors": {
+      "celerisBlue": "Default blue",
+      "blue": "Blue",
+      "purple": "Purple",
+      "pinkpurple": "Pink purple",
+      "magenta": "Magenta",
+      "red": "Red",
+      "orangered": "Orange red",
+      "orange": "Orange",
+      "gold": "Gold",
+      "lime": "Lime",
+      "green": "Green",
+      "gray": "Gray"
+    },
+    "tones": {
+      "gray": "Gray",
+      "air": "Air",
+      "blue": "Blue",
+      "slate": "Slate"
+    },
+    "transitions": {
+      "fade": "Fade",
+      "fade-slide": "Slide",
+      "fade-bottom": "Slide up",
+      "fade-scale": "Scale",
+      "zoom-fade": "Zoom in",
+      "zoom-out": "Zoom out"
+    }
+  }
+}

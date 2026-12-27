@@ -1,0 +1,26 @@
+{
+  "dashboard": {
+    "title": "仪表盘",
+    "overview": "数据总览",
+    "last30Days": "最近 30 天，与上一个 30 天相比",
+    "comparedToPrevious": "与上一个 30 天相比",
+    "users": "用户分析",
+    "models": "模型调用",
+    "model": "模型",
+    "calls": "调用次数",
+    "responseTime": "响应时间",
+    "errorRate": "错误率",
+    "balance": "API 余额",
+    "errorsToday": "今日错误",
+    "metrics": {
+      "users": "用户数",
+      "conversations": "会话数",
+      "copied": "复制次数",
+      "likes": "点赞数",
+      "satisfaction": "满意度",
+      "spending": "用户消费",
+      "sharing": "分享次数",
+      "growth": "新增用户"
+    }
+  }
+}

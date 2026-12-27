@@ -1,0 +1,23 @@
+{
+  "common": {
+    "success": "Success",
+    "error": "Error",
+    "cancel": "Cancel",
+    "confirm": "OK",
+    "close": "Close",
+    "copy": "Copy",
+    "delete": "Delete",
+    "rename": "Rename",
+    "save": "Save",
+    "backHome": "Go to home",
+    "goBack": "Go back",
+    "copySuccess": "Copied to clipboard",
+    "copyError": "Couldn’t copy. Try again.",
+    "retry": "Try again"
+  },
+  "role": {
+    "admin": "Admin",
+    "user": "User",
+    "guest": "Guest"
+  }
+}

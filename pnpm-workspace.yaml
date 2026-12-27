@@ -40,15 +40,16 @@ catalog:
   "@changesets/cli": ^3.2.0
   "@commitlint/cli": ^21.3.0
   "@commitlint/config-conventional": ^21.3.0
+  "@iconify-json/tabler": ^1.2.54
   "@iconify/json": ^2.2.573
+  "@iconify/tailwind4": ^1.2.3
   "@iconify/vue": ^5.0.6
   "@kirklin/eslint-config": ^9.1.0
   "@kirklin/logger": ^0.1.1
   "@kirklin/palette": ^0.2.1
   "@kirklin/reset-css": ^0.0.6
+  "@tailwindcss/vite": ^4.3.5
   "@tanstack/query-core": ^5.108.10
-  "@tanstack/query-persist-client-core": ^5.108.10
-  "@tanstack/query-sync-storage-persister": ^5.108.10
   "@tanstack/vue-query": ^5.108.10
   "@tanstack/vue-table": ^9.3.8
   "@types/crypto-js": ^4.2.2
@@ -60,7 +61,6 @@ catalog:
   "@vitejs/plugin-vue": ^6.1.2
   "@vitejs/plugin-vue-jsx": ^5.1.8
   "@vitest/coverage-v8": ^5.1.2
-  "@vue/devtools-api": ^8.2.1
   "@vueuse/core": ^15.1.0
   axios: ^1.23.0
   bumpp: ^12.3.0
@@ -68,7 +68,6 @@ catalog:
   consola: ^3.4.2
   crypto-js: ^4.2.0
   dayjs: ^1.11.23
-  destr: ^2.0.5
   detect-mobile: ^0.0.0
   directory-tree: ^4.4.0
   echarts: ^6.1.0
@@ -84,13 +83,13 @@ catalog:
   lodash-es: ^4.18.1
   naive-ui: ^2.45.3
   nitropack: ^2.14.0
-  nprogress: ^0.2.0
   path-to-regexp: ^9.0.1
   pinia: ^4.1.1
   pinia-plugin-persistedstate: ^4.7.1
   prompts: ^2.4.2
   rimraf: ^6.1.6
   rollup-plugin-visualizer: ^7.3.0
+  tailwindcss: ^4.3.5
   taze: ^21.4.0
   treeify: ^1.1.0
   tsdown: ^0.23.13

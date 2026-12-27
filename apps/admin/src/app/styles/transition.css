@@ -1,0 +1,72 @@
+/*
+ * The animations between pages, see `RouterTransitionConstants`
+ * 页面切换动画，见 `RouterTransitionConstants`
+ */
+.fade-enter-active,
+.fade-leave-active,
+.fade-slide-enter-active,
+.fade-slide-leave-active,
+.fade-bottom-enter-active,
+.fade-bottom-leave-active,
+.fade-scale-enter-active,
+.fade-scale-leave-active,
+.zoom-fade-enter-active,
+.zoom-fade-leave-active,
+.zoom-out-enter-active,
+.zoom-out-leave-active {
+  transition:
+    opacity 0.15s ease-out,
+    transform 0.15s ease-out;
+}
+
+.fade-enter-from,
+.fade-leave-to,
+.fade-slide-enter-from,
+.fade-slide-leave-to,
+.fade-bottom-enter-from,
+.fade-bottom-leave-to,
+.fade-scale-enter-from,
+.fade-scale-leave-to,
+.zoom-fade-enter-from,
+.zoom-fade-leave-to,
+.zoom-out-enter-from,
+.zoom-out-leave-to {
+  opacity: 0;
+}
+
+.fade-slide-enter-from {
+  transform: translateX(1rem);
+}
+
+.fade-slide-leave-to {
+  transform: translateX(-1rem);
+}
+
+.fade-bottom-enter-from {
+  transform: translateY(1rem);
+}
+
+.fade-bottom-leave-to {
+  transform: translateY(-1rem);
+}
+
+.fade-scale-enter-from,
+.fade-scale-leave-to,
+.zoom-fade-enter-from,
+.zoom-out-leave-to {
+  transform: scale(0.98);
+}
+
+.zoom-fade-leave-to,
+.zoom-out-enter-from {
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

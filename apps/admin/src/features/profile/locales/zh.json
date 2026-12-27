@@ -1,0 +1,9 @@
+{
+  "profile": {
+    "title": "个人资料",
+    "username": "用户名",
+    "role": "角色",
+    "email": "邮箱",
+    "phone": "手机号码"
+  }
+}

@@ -9,10 +9,9 @@
     "preview": "PORT=8899 node .output/server/index.mjs"
   },
   "devDependencies": {
-    "@celeris/constants": "workspace:*",
-    "@celeris/types": "workspace:*",
+    "@celeris/api": "workspace:*",
+    "@celeris/core": "workspace:*",
     "consola": "catalog:",
-    "nitropack": "catalog:",
-    "vue-router": "catalog:"
+    "nitropack": "catalog:"
   }
 }

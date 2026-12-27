@@ -1,0 +1,26 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "overview": "Overview",
+    "last30Days": "Last 30 days, compared to the 30 days before",
+    "comparedToPrevious": "Compared to the 30 days before",
+    "users": "Users",
+    "models": "Model usage",
+    "model": "Model",
+    "calls": "Calls",
+    "responseTime": "Response time",
+    "errorRate": "Error rate",
+    "balance": "API balance",
+    "errorsToday": "Errors today",
+    "metrics": {
+      "users": "Users",
+      "conversations": "Conversations",
+      "copied": "Copies",
+      "likes": "Likes",
+      "satisfaction": "Satisfaction",
+      "spending": "Spending",
+      "sharing": "Shares",
+      "growth": "New users"
+    }
+  }
+}

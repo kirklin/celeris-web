@@ -1,19 +1,13 @@
+import type { LoginParams, LoginResult } from "@celeris/api/model";
 import { fakeUserList } from "../../data/auth/fakeUserList";
 
 export default eventHandler(async (event) => {
-  const { username, password } = await readBody(event);
+  const { username, password } = await readBody<LoginParams>(event);
 
   // Find a user in the fake user list that matches the username and password
-  const matchedUser = fakeUserList.find(
-    user =>
-      user.username === username && password === user.extraInfo?.password,
-  );
-  // If no user is found, return an error response
-  if (!matchedUser) {
-    return createErrorResponse("Incorrect account or password！");
-  }
-  // If a user is found, extract the user object without the extra info
-  const { extraInfo: _extraInfo, ...user } = matchedUser;
-  // Return a success response with the user object
-  return createSuccessResponse(user);
+  // 在模拟用户列表中查找用户名和密码都匹配的用户
+  const matchedUser = fakeUserList.find(user => user.username === username && user.password === password);
+  return matchedUser
+    ? createSuccessResponse<LoginResult>({ token: matchedUser.token })
+    : createErrorResponse("Incorrect username or password.");
 });

@@ -1,4 +1,4 @@
-import { ResultConstants } from "@celeris/constants";
+import { ResultConstants } from "@celeris/core/request";
 
 /**
  * API调用的请求数据格式。

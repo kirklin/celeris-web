@@ -1,5 +1,5 @@
 import type { FakeUserInfo } from "../../models/auth/FakeUserInfo";
-import { RoleConstants } from "@celeris/constants";
+import { RoleConstants } from "@celeris/api/model";
 
 export const fakeUserList: FakeUserInfo[] = [
   {
@@ -10,13 +10,9 @@ export const fakeUserList: FakeUserInfo[] = [
     phone: "15912345678",
     avatarUrl: "https://avatars.githubusercontent.com/u/17453452",
     homePageUrl: "/dashboard/index",
-    roles: [
-      RoleConstants.ADMIN,
-    ],
+    roles: [RoleConstants.ADMIN],
     token: "adminFakeToken",
-    extraInfo: {
-      password: "123456",
-    },
+    password: "123456",
   },
   {
     id: "2",
@@ -25,24 +21,16 @@ export const fakeUserList: FakeUserInfo[] = [
     email: "guest@kirklin.cn",
     phone: "13887654321",
     avatarUrl: "https://avatars.githubusercontent.com/u/17453452",
-    roles: [
-      RoleConstants.USER,
-    ],
+    roles: [RoleConstants.USER],
     token: "userFakeToken",
-    extraInfo: {
-      password: "123456",
-    },
+    password: "123456",
   },
   {
     id: "3",
     username: "guest",
     fullName: "Guest",
-    roles: [
-      RoleConstants.GUEST,
-    ],
+    roles: [RoleConstants.GUEST],
     token: "guestFakeToken",
-    extraInfo: {
-      password: "123456",
-    },
+    password: "123456",
   },
 ];

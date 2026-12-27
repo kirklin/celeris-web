@@ -1,8 +1,6 @@
-import type { UserInfo } from "@celeris/types";
+import type { UserInfo } from "@celeris/api/model";
 
 export interface FakeUserInfo extends UserInfo {
   token: string;
-  extraInfo: {
-    password: string;
-  };
+  password: string;
 }

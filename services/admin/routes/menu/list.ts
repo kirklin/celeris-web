@@ -1,27 +1,11 @@
-import { dashboardRoute } from "../../data/menu/dashboardRoute";
-import { permissionRoute } from "../../data/menu/permissionRoute";
+import type { ServerPage } from "@celeris/api/model";
+import { fakePages } from "../../data/menu/pages";
 import { getFakeUserByToken } from "../../utils/user";
 
 export default eventHandler((event) => {
   try {
-    const authorizationToken = extractAuthorizationToken(event);
-    const fakeUserInfo = getFakeUserByToken(authorizationToken);
-    const { id } = fakeUserInfo;
-    let menus;
-    switch (id) {
-      case "1": {
-        menus = [dashboardRoute, permissionRoute];
-        break;
-      }
-      case "2": {
-        menus = [permissionRoute];
-        break;
-      }
-      default: {
-        menus = [];
-      }
-    }
-    return createSuccessResponse(menus);
+    const { id } = getFakeUserByToken(extractAuthorizationToken(event));
+    return createSuccessResponse<ServerPage[]>(fakePages[id] ?? []);
   } catch (error) {
     return createUnauthorizedResponse(event, error);
   }

@@ -1,5 +1,6 @@
 import type { ViteEnvVariables } from "@celeris/core/env";
 import type { PluginOption } from "vite";
+import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
 import vueJsx from "@vitejs/plugin-vue-jsx";
 
@@ -9,7 +10,6 @@ import { createVueDevToolsPluginConfig } from "./devTools.ts";
 import { createConfigPluginConfig } from "./generateConfig.ts";
 import { createInspectPluginConfig } from "./inspect.ts";
 import { createPWAPluginConfig } from "./pwa.ts";
-import { createUnoCSSPluginConfig } from "./unocss.ts";
 import { createVisualizerPluginConfig } from "./visualizer.ts";
 
 /**
@@ -44,9 +44,9 @@ export function configVitePlugins(
   // https://github.com/antfu/unplugin-vue-components
   vitePlugins.push(createVueComponentsPluginConfig());
 
-  // Add the UnoCSS plugin.
-  // 添加 UnoCSS 插件
-  vitePlugins.push(createUnoCSSPluginConfig());
+  // Add the Tailwind CSS plugin. Its options live in the stylesheet of the app
+  // 添加 Tailwind CSS 插件，其配置写在应用的样式文件中
+  vitePlugins.push(tailwindcss());
 
   // Add the GenerateConfig plugin.
   // 添加 生成配置 插件

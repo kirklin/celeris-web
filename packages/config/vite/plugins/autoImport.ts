@@ -10,26 +10,22 @@ export function createAutoImportPluginConfig(): PluginOption {
       "vue-i18n",
       "@vueuse/core",
       {
-        "@celeris/ca-components": [
+        "pinia": [
+          "storeToRefs",
+        ],
+        "naive-ui": [
           "useDialog",
           "useMessage",
           "useNotification",
-          "useLoadingBar",
         ],
-      },
-      {
-        "@celeris/hooks": [
-          "useComponentRef",
-          "useMergeState",
+        "@celeris/vue": [
           "useScreen",
-          "useState",
         ],
       },
     ],
     dts: "autoResolver/auto-imports.d.ts",
     dirs: [
-      "src/composables",
-      "src/store",
+      "src/shared/composables",
     ],
     vueTemplate: true,
   });

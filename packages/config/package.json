@@ -16,10 +16,10 @@
   },
   "dependencies": {
     "@celeris/core": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "@vitejs/plugin-vue-jsx": "catalog:",
     "rollup-plugin-visualizer": "catalog:",
-    "unocss": "catalog:",
     "unplugin-auto-import": "catalog:",
     "unplugin-vue-components": "catalog:",
     "vite": "catalog:",

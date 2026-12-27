@@ -16,13 +16,13 @@
     ],
     "allowImportingTsExtensions": true,
     "declaration": false,
-    "declarationMap": false
+    "declarationMap": false,
+    "noEmit": true
   },
   "include": [
     "autoResolver",
     "src",
     "vite.config.mts",
-    "uno.config.ts",
     "types"
   ]
 }

@@ -1,11 +1,10 @@
+import type { UserInfo } from "@celeris/api/model";
 import { getFakeUserByToken } from "../../utils/user";
 
 export default eventHandler((event) => {
   try {
-    const authorizationToken = extractAuthorizationToken(event);
-    const checkUser = getFakeUserByToken(authorizationToken);
-    const { extraInfo: _extraInfo, token: _token, ...user } = checkUser;
-    return createSuccessResponse({ ...user, extraInfo: undefined });
+    const { token: _token, password: _password, ...user } = getFakeUserByToken(extractAuthorizationToken(event));
+    return createSuccessResponse<UserInfo>(user);
   } catch (error) {
     return createUnauthorizedResponse(event, error);
   }

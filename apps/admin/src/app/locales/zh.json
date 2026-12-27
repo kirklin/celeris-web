@@ -1,0 +1,77 @@
+{
+  "layout": {
+    "toggleMenu": "收起或展开菜单",
+    "toggleFullScreen": "切换全屏",
+    "switchLanguage": "切换语言",
+    "breadcrumb": "当前位置",
+    "pinTab": "固定标签页",
+    "unpinTab": "取消固定",
+    "account": "账号信息",
+    "logout": "退出登录",
+    "logoutConfirmation": {
+      "title": "确定退出登录？",
+      "content": "退出后，你可以随时重新登录",
+      "success": "退出成功"
+    },
+    "pageNotFound": "页面不存在",
+    "pageNotFoundHint": "该页面可能已被删除，或你没有访问权限",
+    "cannotEmbed": "暂不支持嵌入网页"
+  },
+  "search": {
+    "title": "搜索",
+    "placeholder": "搜索页面或操作",
+    "noResults": "没有搜索到结果",
+    "pages": "页面",
+    "actions": "操作",
+    "useDark": "切换到深色模式",
+    "useLight": "切换到浅色模式"
+  },
+  "setting": {
+    "title": "设置",
+    "appearance": "外观",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统",
+    "themeColor": "主题颜色",
+    "customColor": "自定义颜色",
+    "frameTone": "底框颜色",
+    "grayMode": "灰色模式",
+    "colorWeak": "色弱模式",
+    "transition": "动画",
+    "enableTransition": "开启动画",
+    "showProgress": "显示进度条",
+    "showPageLoading": "显示页面加载状态",
+    "routeTransition": "页面切换方式",
+    "copy": "复制主题配置",
+    "reset": "恢复默认",
+    "resetSuccess": "恢复成功",
+    "colors": {
+      "celerisBlue": "默认蓝",
+      "blue": "蓝色",
+      "purple": "紫色",
+      "pinkpurple": "粉紫色",
+      "magenta": "品红色",
+      "red": "红色",
+      "orangered": "橙红色",
+      "orange": "橙色",
+      "gold": "金色",
+      "lime": "青柠色",
+      "green": "绿色",
+      "gray": "灰色"
+    },
+    "tones": {
+      "gray": "中性灰",
+      "air": "浅蓝灰",
+      "blue": "蓝色",
+      "slate": "冷灰色"
+    },
+    "transitions": {
+      "fade": "淡入淡出",
+      "fade-slide": "左右滑动",
+      "fade-bottom": "上下滑动",
+      "fade-scale": "缩放",
+      "zoom-fade": "放大淡出",
+      "zoom-out": "缩小淡出"
+    }
+  }
+}

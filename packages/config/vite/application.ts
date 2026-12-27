@@ -31,6 +31,11 @@ export async function createApplicationViteConfig(command: "build" | "serve", mo
         "~/": `${pathResolve("src")}/`,
       },
     },
+    optimizeDeps: {
+      // The auto import plugin asks for this one, but a bundled copy next to the source would be a second instance of it
+      // 自动导入插件会将其加入预构建，但预构建的副本与源码同时存在时会产生两个实例
+      exclude: ["@celeris/vue"],
+    },
     server: {
       port: VITE_PORT,
       open: true,

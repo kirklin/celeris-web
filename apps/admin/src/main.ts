@@ -1,60 +1,48 @@
-import { setupDirectives } from "@celeris/directives";
-
-import { setupI18n } from "@celeris/locale";
+import { setupDirectives } from "@celeris/vue";
+import { logger } from "@kirklin/logger";
 import { createApp } from "vue";
-import { setupVueQuery } from "~/apis";
-import App from "~/App.vue";
-import { initializeConfiguration } from "~/AppConfiguration";
-import { setupPermissionDirective } from "~/directives/permission";
-import { setupRouterGuard } from "~/router/guard";
-import { router, setupRouter } from "./router";
+import App from "~/app/App.vue";
+import { setupRouter } from "~/app/router";
+import { setupErrorReload } from "~/app/setup/errorReload";
+import { setupHttp } from "~/app/setup/http";
+import { i18n } from "~/app/setup/i18n";
+import { setupPermission } from "~/app/setup/permission";
+import { setupQuery } from "~/app/setup/query";
+import { setupTheme } from "~/app/setup/theme";
+import { createStore } from "~/stores";
 
-import { setupStore } from "./store";
+import "~/app/styles/index.css";
 
-import "@celeris/styles";
-import "uno.css";
-
-// After a new deployment the old chunks are gone. Reload once to pick up the new ones
-// 重新部署后旧的分块文件已不存在，刷新一次以加载新文件
-window.addEventListener("vite:preloadError", (event) => {
-  const RELOADED_AT_KEY = "PRELOAD_ERROR__RELOADED_AT";
-  if (Date.now() - Number(sessionStorage.getItem(RELOADED_AT_KEY)) > 10_000) {
-    event.preventDefault();
-    sessionStorage.setItem(RELOADED_AT_KEY, String(Date.now()));
-    location.reload();
-  }
-});
+setupErrorReload();
 
 const app = createApp(App);
 
-// Configure vue-query
-// 配置 vue-query
-setupVueQuery(app);
+// Configure store, everything below reads it
+// 配置 store，下面的步骤都依赖它
+app.use(createStore());
 
-// Configure store
-// 配置 store
-setupStore(app);
+// Configure i18n
+// 配置国际化
+app.use(i18n);
 
-// Configure routing
-// 配置路由
+// Configure theme
+// 配置主题
+setupTheme(app);
+
+// Configure requests and vue-query
+// 配置请求和 vue-query
+setupHttp();
+setupQuery(app);
+
+// Register directives and permission checks
+// 注册指令和权限判断
+setupDirectives(app);
+setupPermission(app);
+
+// Configure routing and its guards
+// 配置路由及路由守卫
 setupRouter(app);
 
-// Configure router guard
-// 配置路由守卫
-setupRouterGuard(router);
+app.mount("#app");
 
-// Register global directive
-// 注册全局指令
-setupDirectives(app);
-setupPermissionDirective(app);
-
-void Promise.all([
-  // Initialize internal system configuration
-  // 初始化内部系统配置
-  initializeConfiguration(),
-  // Configure i18n
-  // 配置国际化
-  setupI18n(app),
-]).finally(() => {
-  app.mount("#app");
-});
+logger.info("I'm ready!  ⸜(๑'ᵕ'๑)⸝⋆*");

@@ -1,0 +1,14 @@
+/*
+ * Naive UI expects the browser default for these two, while Tailwind sets everything to border-box
+ * 这两个组件依赖浏览器默认的盒模型，而 Tailwind 将所有元素设为 border-box
+ */
+.ca-slider,
+.ca-calendar * {
+  box-sizing: content-box;
+}
+
+/* Dialogs and drawers never get wider than the screen. 弹窗和抽屉的宽度不超过屏幕 */
+.ca-dialog,
+.ca-drawer {
+  max-width: calc(100vw - 2rem);
+}

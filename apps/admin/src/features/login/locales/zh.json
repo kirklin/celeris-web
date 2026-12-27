@@ -1,0 +1,43 @@
+{
+  "login": {
+    "title": "登录",
+    "username": "用户名",
+    "usernamePlaceholder": "请输入用户名",
+    "password": "密码",
+    "passwordPlaceholder": "请输入密码",
+    "confirmPassword": "确认密码",
+    "confirmPasswordPlaceholder": "请再次输入密码",
+    "passwordMismatch": "两次输入的密码不一致",
+    "remember": "记住我",
+    "forgotPasswordLink": "忘记密码？",
+    "phone": "手机号码",
+    "phonePlaceholder": "示例：13800138000",
+    "phoneRequired": "请输入手机号码",
+    "phoneInvalid": "请输入有效的手机号码",
+    "resetLinkSent": "发送成功",
+    "or": "或",
+    "signInWithQQ": "QQ",
+    "signInWithWeChat": "微信",
+    "unsupported": "暂不支持该登录方式",
+    "incorrectAccount": "用户名或密码错误",
+    "welcomeBack": "欢迎回来，{name}",
+    "signIn": {
+      "title": "欢迎回来",
+      "submit": "登录",
+      "switchHint": "还没有账号？",
+      "switch": "注册"
+    },
+    "signUp": {
+      "title": "创建账号",
+      "submit": "注册",
+      "switchHint": "已有账号？",
+      "switch": "登录"
+    },
+    "forgotPassword": {
+      "title": "忘记密码",
+      "submit": "发送重置链接",
+      "switchHint": "",
+      "switch": "返回登录"
+    }
+  }
+}

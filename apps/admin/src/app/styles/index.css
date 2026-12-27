@@ -1,0 +1,26 @@
+/*
+ * Utilities stay outside of any layer, so that they win over the styles Naive UI adds at runtime
+ * 工具类不放入任何层，这样才能覆盖 Naive UI 在运行时插入的样式
+ */
+@layer theme, base;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@celeris/theme/theme.css";
+@import "tailwindcss/utilities.css" source("../../");
+@import "./naive.css";
+@import "./transition.css";
+
+/* The components of the packages use the same classes. packages 中的组件也使用同一套类名 */
+@source "../../../../../packages/vue/src";
+
+/* Icons as classes: icon-[tabler--user]. 以类名使用图标：icon-[tabler--user] */
+@plugin "@iconify/tailwind4";
+
+/* The page never scrolls, only the panels do. 页面本身不滚动，只有面板内部滚动 */
+html,
+body,
+#app {
+  height: 100%;
+  overflow: hidden;
+}

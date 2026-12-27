@@ -1,0 +1,43 @@
+{
+  "login": {
+    "title": "Log in",
+    "username": "Username",
+    "usernamePlaceholder": "Enter your username",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "confirmPassword": "Confirm password",
+    "confirmPasswordPlaceholder": "Enter your password again",
+    "passwordMismatch": "Passwords don’t match",
+    "remember": "Remember me",
+    "forgotPasswordLink": "Forgot password?",
+    "phone": "Phone number",
+    "phonePlaceholder": "Example: 13800138000",
+    "phoneRequired": "Enter your phone number",
+    "phoneInvalid": "Enter a valid phone number",
+    "resetLinkSent": "Reset link sent",
+    "or": "Or",
+    "signInWithQQ": "QQ",
+    "signInWithWeChat": "WeChat",
+    "unsupported": "This way to log in isn’t available yet",
+    "incorrectAccount": "Wrong username or password",
+    "welcomeBack": "Welcome back, {name}",
+    "signIn": {
+      "title": "Welcome back",
+      "submit": "Log in",
+      "switchHint": "Don’t have an account?",
+      "switch": "Sign up"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "submit": "Sign up",
+      "switchHint": "Already have an account?",
+      "switch": "Log in"
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "submit": "Send reset link",
+      "switchHint": "",
+      "switch": "Back to log in"
+    }
+  }
+}

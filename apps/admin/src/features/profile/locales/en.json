@@ -1,0 +1,9 @@
+{
+  "profile": {
+    "title": "Profile",
+    "username": "Username",
+    "role": "Role",
+    "email": "Email",
+    "phone": "Phone"
+  }
+}
