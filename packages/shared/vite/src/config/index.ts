@@ -12,7 +12,7 @@ export async function createViteConfig(applicationViteConfigOptions: Application
   const { overrides = {} } = applicationViteConfigOptions;
   const root = process.cwd();
   return defineConfig(async ({ command, mode }) => {
-    return mergeConfigs([overrides, await createApplicationViteConfig(command, mode, root)]);
+    return mergeConfigs([await createApplicationViteConfig(command, mode, root), overrides]);
   });
 }
 
