@@ -71,8 +71,6 @@ export function createNaiveTheme(tokens: ThemeTokens): GlobalThemeOverrides {
     Form: { feedbackHeightSmall: "28px", feedbackHeightMedium: "30px", feedbackHeightLarge: "32px" },
     DataTable: { thTextColor: tokens.mutedForeground, thFontWeight: "400" },
     Alert: { borderRadius: "8px" },
-    // Lines get thicker as an icon grows, this size keeps them light
-    // 图标越大线条越粗，这个尺寸可以保持线条轻盈
     // Outlined page numbers are easier to hit and to see on a white block
     // 带边框的页码在白色区块上更清晰，也更容易点击
     Pagination: {
@@ -84,6 +82,8 @@ export function createNaiveTheme(tokens: ThemeTokens): GlobalThemeOverrides {
       itemTextColorHover: link,
       itemTextColorActive: link,
     },
+    // Lines get thicker as an icon grows, this size keeps them light
+    // 图标越大线条越粗，这个尺寸可以保持线条轻盈
     Empty: { iconSizeMedium: "30px", iconColor: tokens.subtleForeground },
     Tabs: { tabTextColorActiveLine: link, tabTextColorHoverLine: tokens.foreground, barColor: primary },
     Menu: {
