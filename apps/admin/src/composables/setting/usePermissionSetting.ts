@@ -3,7 +3,6 @@ import type { RouteRecordRaw } from "vue-router";
 import { PermissionModeConstants } from "@celeris/constants";
 import { intersection, isArray } from "@celeris/utils";
 import { resetRouter, router } from "~/router";
-import { DEFAULT_PROJECT_SETTING } from "~/setting/projectSetting";
 import { useAppStoreWithOut } from "~/store/modules/app";
 import { usePermissionStoreWithOut } from "~/store/modules/permission";
 import { useUserStoreWithOut } from "~/store/modules/user";
@@ -66,7 +65,7 @@ export function useAppPermission() {
       return defaultValue;
     }
 
-    const permMode = DEFAULT_PROJECT_SETTING.permissionMode;
+    const permMode = getPermissionMode.value;
 
     if ([PermissionModeConstants.ROUTE_MAPPING, PermissionModeConstants.ROLE].includes(permMode)) {
       if (!isArray(permission)) {
@@ -92,7 +91,7 @@ export function useAppPermission() {
    * @returns Promise<void>
    */
   async function changeRole(roles: RoleConstants | RoleConstants[]): Promise<void> {
-    if (DEFAULT_PROJECT_SETTING.permissionMode !== PermissionModeConstants.ROUTE_MAPPING) {
+    if (getPermissionMode.value !== PermissionModeConstants.ROUTE_MAPPING) {
       throw new Error(
         "Please switch to ROUTE_MAPPING mode in the configuration before performing this operation.",
       );
