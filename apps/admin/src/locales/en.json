@@ -1,4 +1,24 @@
 {
+  "common": {
+    "info": "Info",
+    "success": "Success",
+    "error": "Error",
+    "export": "Export",
+    "rename": "Rename",
+    "delete": "Delete",
+    "archive": "Archive",
+    "share": "Share",
+    "clear": "Clear",
+    "send": "Send",
+    "maximize": "Maximize",
+    "backHome": "Go to home",
+    "goBack": "Go back"
+  },
+  "role": {
+    "admin": "Admin",
+    "user": "User",
+    "guest": "Guest"
+  },
   "routes": {
     "components": {
       "components": "Component Example",
@@ -36,8 +56,8 @@
     },
     "permission": {
       "permission": "Permission Test",
-      "authPageA": "Test Page A",
-      "authPageB": "Test Page B",
+      "authPageA": "Test page A",
+      "authPageB": "Test page B",
       "frontend": "Frontend-based",
       "backend": "Backend-based",
       "pageAuth": "Page Permissions",
@@ -53,124 +73,132 @@
   },
   "layouts": {
     "header": {
-      "toggleCollapsed": "Toggle Menu",
-      "toggleFullScreen": "Toggle Fullscreen",
-      "switchLocale": "Switch Language",
-      "settingDrawer": "Settings Drawer",
-      "openSettingDrawer": "Open Settings Drawer",
-      "projectSetting": "Project Settings",
-      "darkMode": "Dark Mode",
-      "followSystem": "Follow System",
-      "systemDefault": "System Default",
-      "systemTheme": "System Theme",
-      "themeMode": "Theme Mode",
-      "lightMode": "Light Mode",
-      "colorWeak": "Color Weak Mode",
+      "toggleCollapsed": "Toggle menu",
+      "toggleFullScreen": "Toggle fullscreen",
+      "switchLocale": "Switch language",
+      "settingDrawer": "Settings",
+      "openSettingDrawer": "Open settings",
+      "projectSetting": "Settings",
+      "darkMode": "Dark mode",
+      "followSystem": "Follow system",
+      "systemDefault": "System default",
+      "systemTheme": "Theme color",
+      "themeMode": "Appearance",
+      "lightMode": "Light mode",
+      "colorWeak": "Color-blind mode",
       "themeConfig": {
-        "title": "Theme Configuration",
-        "copyConfigButton": "Copy Current Configuration",
-        "resetConfigButton": "Reset Current Configuration",
+        "title": "Theme configuration",
+        "copyConfigButton": "Copy configuration",
+        "resetConfigButton": "Reset configuration",
         "message": {
-          "copyConfigSuccess": "Configuration copied successfully!",
-          "resetConfigSuccess": "Configuration reset successfully!"
+          "copyConfigSuccess": "Copied to clipboard",
+          "resetConfigSuccess": "Configuration reset",
+          "copyConfigError": "Couldn’t copy. Try again."
         }
       },
       "transitionSetting": {
-        "title": "Animation Settings",
-        "enableTransition": "Enable Animation",
-        "enableProgressBar": "Enable Progress Bar",
-        "enablePageLoadingTransition": "Enable Page Loading Animation",
-        "routeTransition": "Route Transition"
-      }
+        "title": "Animation",
+        "enableTransition": "Animate page changes",
+        "enableProgressBar": "Show progress bar",
+        "enablePageLoadingTransition": "Show page loading",
+        "routeTransition": "Page transition"
+      },
+      "grayMode": "Grayscale",
+      "pinTab": "Pin tab"
     },
     "userInfo": {
-      "userInformation": "User Information",
+      "userInformation": "Account",
       "greeting": "Hello",
-      "rolesList": "Role List: {roles}",
-      "logoutButton": "Logout"
+      "rolesList": "Role: {roles}",
+      "logoutButton": "Log out"
     },
     "logoutConfirmation": {
-      "title": "Warning",
-      "content": "Are you sure you want to log out?",
-      "positiveText": "Logout",
+      "title": "Log out?",
+      "content": "You can always log back in at any time.",
+      "positiveText": "Log out",
       "negativeText": "Cancel",
-      "onNegativeClickMessage": "Logout canceled",
-      "onPositiveClickMessage": "Logout successful"
+      "onPositiveClickMessage": "You’re logged out"
     }
   },
   "searchDialog": {
     "searchPlaceholder": "Search",
-    "noResultsFound": "Sorry, no results found for { search }",
+    "noResultsFound": "No results for “{ search }”",
     "toSelectTooltip": "to select",
     "toNavigateTooltip": "to navigate",
-    "applications": "Applications",
-    "chatBot": "ChatBot",
+    "applications": "Pages",
+    "chatBot": "Assistants",
     "action": "Action",
     "actions": "Actions",
-    "shortcut": "Shortcut",
-    "go": "Go to "
+    "shortcut": "Page",
+    "go": "Go to ",
+    "assistant": {
+      "title": "Product manager",
+      "description": "Plans the product and its features"
+    }
   },
   "page": {
     "login": {
-      "title": "Login",
+      "title": "Log in",
       "form": {
         "username": {
           "label": "Username",
           "placeholder": "Enter your username",
-          "error": "Username cannot be empty"
+          "error": "Enter your username"
         },
         "password": {
           "label": "Password",
           "placeholder": "Enter your password",
-          "error": "Password cannot be empty"
+          "error": "Enter your password"
         },
         "confirmPassword": {
-          "label": "Confirm Password",
-          "placeholder": "Enter your password",
-          "error": "Confirm password cannot be empty",
-          "validator": "Password is not same!"
+          "label": "Confirm password",
+          "placeholder": "Enter your password again",
+          "error": "Enter your password again",
+          "validator": "Passwords don’t match"
         },
         "forgotPassword": {
-          "label": "Phone Number",
-          "placeholder": "Example: 13812345678",
-          "requiredError": "Phone number is required",
-          "invalidFormatError": "Invalid phone number format"
+          "label": "Phone number",
+          "placeholder": "Example: 13800138000",
+          "requiredError": "Enter your phone number",
+          "invalidFormatError": "Enter a valid phone number"
         },
         "socialButtons": {
           "signInWithQQ": "Sign in with QQ",
           "signInWithWeChat": "Sign in with WeChat"
         },
         "signText": {
-          "signIn": "Don't you have an account?",
-          "forgotPassword": "Back to Sign in",
-          "signUp": "Do you have an account?"
+          "signIn": "Don’t have an account?",
+          "forgotPassword": "Back to log in",
+          "signUp": "Already have an account?"
         },
-        "welcomeBackTitle": "Welcome Back",
+        "welcomeBackTitle": "Welcome back",
         "helloTitle": "Hello",
-        "forgotPasswordTitle": "Forgot Password",
-        "greetingText": "Celeris Web is a highly performant and customizable front-end development template built with Vue 3, Vite, and TypeScript.",
-        "sendResetLinkButton": "Send Reset Link",
-        "resetLinkSentMessage": "Reset Link sent",
+        "forgotPasswordTitle": "Forgot password",
+        "greetingText": "A fast, customizable admin template built with Vue 3, Vite and TypeScript.",
+        "sendResetLinkButton": "Send reset link",
+        "resetLinkSentMessage": "Reset link sent",
         "signUp": "Sign up",
-        "backToSignIn": "Back to Sign in",
-        "signIn": "Sign in",
+        "backToSignIn": "Back to log in",
+        "signIn": "Log in",
         "remember": "Remember me",
-        "loginButton": "Sign in",
-        "registerButton": "Create an account",
-        "forgetPassword": "Forgot password",
-        "incorrectAccountOrPassword": "Incorrect account or password!"
+        "loginButton": "Log in",
+        "registerButton": "Create account",
+        "forgetPassword": "Forgot password?",
+        "incorrectAccountOrPassword": "Wrong username or password",
+        "or": "Or",
+        "unsupported": "This sign-in method isn’t available yet"
       },
       "notification": {
-        "loginSuccessMessage": "Login successful",
-        "welcomeBackMessage": "Welcome back, {username}!"
+        "loginSuccessMessage": "You’re logged in",
+        "welcomeBackMessage": "Welcome back, {username}"
       }
     },
     "copyDirective": {
       "copy": "Copy",
       "copyDirective": "Copy Directive Example",
-      "copyPlaceholder": "Please enter the content to copy",
-      "copySuccess": "Copy successful",
-      "copyError": "Copy failed"
+      "copyPlaceholder": "Text to copy",
+      "copySuccess": "Copied to clipboard",
+      "copyError": "Couldn’t copy. Try again."
     },
     "rippleDirective": {
       "ripple": "Ripple",
@@ -180,33 +208,39 @@
     },
     "permission": {
       "permissionMode": {
-        "currentMode": "Current Permission Mode",
-        "backendMode": "Backend Permission Mode",
-        "frontendMode": "Frontend Role Permission Mode",
-        "toggleMode": "Toggle Permission Mode"
+        "currentMode": "Current permission mode",
+        "backendMode": "Backend",
+        "frontendMode": "Frontend roles",
+        "toggleMode": "Switch mode"
       },
       "pageTitles": {
         "frontend": "Frontend Permission Example",
         "backend": "Backend Permission Example",
         "button": "Button Permission Control"
       },
-      "roleButtonText": "Visible with {role} Role",
-      "codeButtonText": "Visible with [{code}] Code",
+      "roleButtonText": "Visible to: { role }",
+      "codeButtonText": "Visible with code { code }",
       "currentPermissionMode": "Current Permission Mode",
-      "currentRole": "Current Role",
-      "currentCode": "Current Code",
-      "clickToSeeButtonChange": "Click to see button changes",
-      "clickToSeeLeftMenuChange": "Click to see left menu changes",
-      "frontendPermissionSwitchTitle": "Permission Switching (Please switch permission mode to Frontend Role mode first)",
-      "backendPermissionSwitchTitle": "Permission Switching (Please switch permission mode to Backend Role mode first)",
-      "componentWayTitle": "Component-based Permission Check (You can register it globally if needed)",
-      "functionWayTitle": "Function-based Permission Check (Suitable for filtering within functions)",
-      "directiveWayTitle": "Directive-based Permission Check (This method cannot dynamically modify permissions)",
-      "backendLeftMenuChangeTitle": "Click to see left menu changes (Must be in Backend Role mode to test the functionality displayed on this page)"
+      "currentRole": "Current role",
+      "currentCode": "Current permission codes",
+      "clickToSeeButtonChange": "Switch roles and watch the buttons below",
+      "clickToSeeLeftMenuChange": "Switch roles and watch the menu on the left",
+      "frontendPermissionSwitchTitle": "Switch role (frontend mode only)",
+      "backendPermissionSwitchTitle": "Switch role (backend mode only)",
+      "componentWayTitle": "With a component",
+      "functionWayTitle": "With a function",
+      "directiveWayTitle": "With a directive (not updated when roles change)",
+      "backendLeftMenuChangeTitle": "Switch roles and watch the menu on the left (backend mode only)"
     },
     "headlessTable": {
       "pageTitles": {
-        "basic": "Basic Table"
+        "basic": "Basic Table",
+        "pagination": "Pagination table"
+      },
+      "columns": {
+        "userInput": "User input",
+        "expectedReply": "Expected reply",
+        "passed": "Passed"
       }
     },
     "result": {
@@ -215,17 +249,17 @@
         "success": "Success"
       },
       "failPage": {
-        "title": "Error Sending Content",
-        "subTitle": "Sorry, there was a problem sending the content.",
+        "title": "Couldn’t send",
+        "subTitle": "Something went wrong. Try again.",
         "buttons": {
           "home": "Return to Home",
           "back": "Go Back"
         },
-        "errorHeader": "There might be the following issues when sending content:",
-        "networkIssue": "Network connection problem",
-        "checkNetwork": "Check network >",
-        "messageTooLong": "Message is too long, please simplify",
-        "viewHelp": "View help >"
+        "errorHeader": "This may be because",
+        "networkIssue": "You’re offline",
+        "checkNetwork": "Check your connection",
+        "messageTooLong": "The message is too long",
+        "viewHelp": "Get help"
       },
       "successPage": {
         "title": "Operation Successful",
@@ -245,6 +279,52 @@
         "step3Content": "Generated content is under review and will be approved shortly.",
         "step4": "Completed"
       }
+    },
+    "profile": {
+      "roles": "Role",
+      "email": "Email",
+      "phone": "Phone",
+      "settings": "Settings",
+      "noSettings": "Nothing here yet"
+    },
+    "palette": {
+      "copySuccess": "Copied { color }",
+      "copyError": "Couldn’t copy { color }. Try again."
+    },
+    "dashboard": {
+      "overview": "Overview",
+      "users": "Users",
+      "conversations": "Conversations",
+      "copied": "Copied",
+      "likes": "Likes",
+      "satisfaction": "Satisfaction",
+      "spending": "Spending",
+      "sharing": "Shares",
+      "growth": "User growth",
+      "balance": "API balance",
+      "errors": "API errors",
+      "performance": "Performance",
+      "metrics": {
+        "calls": "API calls",
+        "responseTime": "Response time",
+        "errorRate": "Error rate",
+        "load": "Server load",
+        "satisfaction": "Satisfaction",
+        "speed": "Throughput"
+      }
+    },
+    "chat": {
+      "exportSession": "Export conversation",
+      "history": "History",
+      "assistantInfo": "Assistant",
+      "editAssistant": "Edit assistant",
+      "createAssistant": "Create assistant",
+      "searchAssistant": "Search assistants",
+      "defaultList": "Default",
+      "like": "Like",
+      "dislike": "Dislike",
+      "model": "Model",
+      "inputPlaceholder": "Send a message"
     }
   }
 }
