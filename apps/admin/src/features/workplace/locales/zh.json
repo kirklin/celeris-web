@@ -3,6 +3,24 @@
     "title": "工作台",
     "favorites": "常用应用",
     "noFavorites": "在下方点击星标，可将应用添加到这里",
+    "recommendations": {
+      "summary": {
+        "title": "整理会议纪要",
+        "description": "自动列出结论和待办"
+      },
+      "expense": {
+        "title": "发起报销",
+        "description": "提交后可随时查看进度"
+      },
+      "discussion": {
+        "title": "加入群组",
+        "description": "与同事同步项目进展"
+      },
+      "report": {
+        "title": "查看业务数据",
+        "description": "了解用户和消费的变化"
+      }
+    },
     "allApps": "全部应用",
     "searchApp": "搜索应用",
     "addFavorite": "添加到常用",

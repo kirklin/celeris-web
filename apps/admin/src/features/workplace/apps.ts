@@ -19,7 +19,7 @@ export interface WorkplaceApp {
  * Open the approval page with a form
  * 打开审批页面并显示指定表单
  */
-function createFormLink(form: string): WorkplaceApp["to"] {
+export function createFormLink(form: string): WorkplaceApp["to"] {
   return { name: "Approval", state: createEntryState({ form }) };
 }
 

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { AppCategory } from "../apps";
-import { APP_CATEGORIES } from "../apps";
+import { APP_CATEGORIES, workplaceApps } from "../apps";
+import { useAvailable } from "../useAvailable";
 import { useFavoriteApps } from "../useFavoriteApps";
-import { useWorkplaceApps } from "../useWorkplaceApps";
 
 const { t } = useI18n();
 const { isFavorite, toggleFavorite } = useFavoriteApps();
-const availableApps = useWorkplaceApps();
+const availableApps = useAvailable(workplaceApps);
 
 const keyword = ref("");
 const category = ref<AppCategory | "all">("all");

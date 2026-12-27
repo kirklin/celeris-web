@@ -3,6 +3,24 @@
     "title": "Workplace",
     "favorites": "Favorites",
     "noFavorites": "Star an app below to keep it here.",
+    "recommendations": {
+      "summary": {
+        "title": "Sum up a meeting",
+        "description": "Decisions and to-dos, sorted out"
+      },
+      "expense": {
+        "title": "Claim expenses",
+        "description": "Send it in and follow along"
+      },
+      "discussion": {
+        "title": "Join a group",
+        "description": "Keep up with your projects"
+      },
+      "report": {
+        "title": "Check the numbers",
+        "description": "See how users and spending change"
+      }
+    },
     "allApps": "All apps",
     "searchApp": "Search apps",
     "addFavorite": "Add to favorites",

@@ -1,4 +1,5 @@
-import { useWorkplaceApps } from "./useWorkplaceApps";
+import { workplaceApps } from "./apps";
+import { useAvailable } from "./useAvailable";
 
 const DEFAULT_FAVORITES = ["message", "approval", "members", "leave", "expense", "dashboard"];
 
@@ -7,7 +8,7 @@ const DEFAULT_FAVORITES = ["message", "approval", "members", "leave", "expense",
  * 固定在顶部的应用，保存在当前浏览器中
  */
 export function useFavoriteApps() {
-  const apps = useWorkplaceApps();
+  const apps = useAvailable(workplaceApps);
   const favoriteIds = useLocalStorage<string[]>("celeris-workplace-favorites", DEFAULT_FAVORITES);
 
   // In the order they were added
