@@ -1,0 +1,22 @@
+[build]
+command = "pnpm run build"
+publish = "apps/admin/dist"
+
+[build.environment]
+NODE_VERSION = "24"
+
+[[redirects]]
+from = "/api/*"
+to = "https://celeris-web-api.vercel.app/:splat"
+status = 200
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+
+[[headers]]
+for = "/assets/*"
+
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
