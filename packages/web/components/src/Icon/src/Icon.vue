@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { IconifyIcon } from "@iconify/vue";
+import { NIcon, NIconWrapper } from "@celeris/ca-components";
 import { isNil } from "@celeris/utils";
 import { Icon, loadIcon } from "@iconify/vue";
-import { NIcon, NIconWrapper } from "naive-ui";
 import { computed, ref, watchEffect } from "vue";
 import { normalizeIconName } from "./utils";
 
