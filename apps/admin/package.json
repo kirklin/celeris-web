@@ -21,8 +21,7 @@
     "build": "pnpm cross-env NODE_ENV=production vite build",
     "clean": "pnpm rimraf node_modules && pnpm rimraf dist",
     "typecheck": "vue-tsc --noEmit --skipLibCheck",
-    "preview": "npm run build && vite preview",
-    "preview:dist": "vite preview"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@celeris/constants": "workspace:*",

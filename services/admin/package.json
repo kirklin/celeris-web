@@ -4,9 +4,9 @@
   "version": "0.0.3",
   "private": true,
   "scripts": {
-    "dev": "cross-env PORT=8899 nitro dev",
+    "dev": "nitro dev --port 8899",
     "build": "nitro build",
-    "preview": "node .output/server/index.mjs"
+    "preview": "PORT=8899 node .output/server/index.mjs"
   },
   "devDependencies": {
     "@celeris/constants": "workspace:*",
