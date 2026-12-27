@@ -2,6 +2,7 @@
 import AppearanceSetting from "./AppearanceSetting.vue";
 import ColorSetting from "./ColorSetting.vue";
 import ConfigSetting from "./ConfigSetting.vue";
+import TabSetting from "./TabSetting.vue";
 import TransitionSetting from "./TransitionSetting.vue";
 
 const { t } = useI18n();
@@ -16,6 +17,7 @@ const isOpen = ref(false);
         <AppearanceSetting />
         <ColorSetting />
         <NDivider class="my-0!" />
+        <TabSetting />
         <TransitionSetting />
       </div>
       <template #footer>

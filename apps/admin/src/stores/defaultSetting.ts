@@ -1,7 +1,9 @@
 import type { PermissionMode } from "@celeris/core/permission";
+import type { TabStyle } from "@celeris/core/tabs";
 import type { FrameTone } from "@celeris/theme";
 import type { RouterTransition } from "~/shared/constants";
 import { PermissionModeConstants } from "@celeris/core/permission";
+import { TabStyleConstants } from "@celeris/core/tabs";
 import { presetPrimaryColors } from "@celeris/theme";
 import { RouterTransitionConstants } from "~/shared/constants";
 
@@ -14,6 +16,7 @@ export interface ProjectSetting {
   shouldShowFullScreen: boolean;
   shouldShowSearch: boolean;
   shouldShowTabs: boolean;
+  tabStyle: TabStyle;
   shouldShowBreadcrumb: boolean;
   shouldShowBreadcrumbIcon: boolean;
   shouldOpenKeepAlive: boolean;
@@ -59,6 +62,10 @@ export const DEFAULT_PROJECT_SETTING: ProjectSetting = {
   // 是否显示标签页
   // Whether to display the tabs
   shouldShowTabs: true,
+
+  // 标签页的样式，页面可以通过 `meta.tabStyle` 单独设置
+  // How the tabs look, a page can have a style of its own with `meta.tabStyle`
+  tabStyle: TabStyleConstants.CONNECTED,
 
   // 是否显示面包屑
   // Whether to display the breadcrumb

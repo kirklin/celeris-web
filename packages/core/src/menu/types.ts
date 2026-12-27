@@ -1,3 +1,5 @@
+import type { TabStyle } from "../tabs";
+
 /**
  * What a page tells about itself. A router keeps it as the metadata of a route.
  * 页面的描述信息，路由库将其保存为路由的元信息。
@@ -110,6 +112,12 @@ export interface PageMeta {
    * 是否在标签页中隐藏页面
    */
   shouldHideInTabs?: boolean;
+
+  /**
+   * How the tabs look while the page is open, the setting of the app when it is missing.
+   * 页面打开时标签页的样式，不填时使用应用的全局设置
+   */
+  tabStyle?: TabStyle;
 }
 
 /**

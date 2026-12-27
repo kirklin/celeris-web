@@ -37,6 +37,11 @@
     "frameTone": "Frame color",
     "grayMode": "Grayscale",
     "colorWeak": "Color-blind mode",
+    "tabStyle": "Tabs",
+    "tabStyles": {
+      "connected": "Joined to the page",
+      "floating": "Floating"
+    },
     "transition": "Animation",
     "enableTransition": "Animate page changes",
     "showProgress": "Show progress bar",

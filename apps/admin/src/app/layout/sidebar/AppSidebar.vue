@@ -2,13 +2,16 @@
 import SearchButton from "~/app/layout/search/SearchButton.vue";
 import { useSettingStore } from "~/stores/setting";
 import SidebarMenu from "./SidebarMenu.vue";
+import { useSidebar } from "./useSidebar";
 
 defineProps<{
   isCollapsed?: boolean;
 }>();
 
+const { t } = useI18n();
 const { projectSetting } = useSettingStore();
 const { isMobile } = useScreen();
+const { toggleMenu } = useSidebar();
 </script>
 
 <template>
@@ -23,5 +26,9 @@ const { isMobile } = useScreen();
     <NScrollbar class="min-h-0 flex-1">
       <SidebarMenu :is-collapsed="isCollapsed" />
     </NScrollbar>
+    <!-- In the same place whether the menu is collapsed or not. 菜单展开和收起时，按钮位置不变 -->
+    <div v-if="!isMobile" class="shrink-0 px-3 py-2">
+      <CAIconButton :label="t('layout.toggleMenu')" icon="icon-[ca--sidebar]" placement="right" @click="toggleMenu" />
+    </div>
   </aside>
 </template>

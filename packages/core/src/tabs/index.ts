@@ -1,4 +1,20 @@
 /**
+ * How the tabs look
+ * 标签页的样式
+ */
+export const TabStyleConstants = {
+  // The active tab is one piece with the page below it
+  // 选中的标签页与下方的页面连成一体
+  CONNECTED: "connected",
+
+  // The active tab is a block of its own above the page
+  // 选中的标签页是页面上方的独立区块
+  FLOATING: "floating",
+} as const;
+
+export type TabStyle = typeof TabStyleConstants[keyof typeof TabStyleConstants];
+
+/**
  * An open page. Pages with different parameters are different tabs.
  * 一个已打开的页面，参数不同的页面属于不同的标签页。
  */

@@ -37,6 +37,11 @@
     "frameTone": "底框颜色",
     "grayMode": "灰色模式",
     "colorWeak": "色弱模式",
+    "tabStyle": "标签页样式",
+    "tabStyles": {
+      "connected": "与页面相连",
+      "floating": "悬浮"
+    },
     "transition": "动画",
     "enableTransition": "开启动画",
     "showProgress": "显示进度条",

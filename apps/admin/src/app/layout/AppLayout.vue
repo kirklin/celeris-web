@@ -2,14 +2,17 @@
 import { useSettingStore } from "~/stores/setting";
 import AppContent from "./AppContent.vue";
 import AppHeader from "./header/AppHeader.vue";
+import { useTabStyle } from "./header/useTabStyle";
 import SearchDialog from "./search/SearchDialog.vue";
 import AppSidebar from "./sidebar/AppSidebar.vue";
 import { useSidebar } from "./sidebar/useSidebar";
 
 const { projectSetting } = useSettingStore();
-const { isMobile } = useScreen();
+const { isMobile, isDesktop } = useScreen();
 const { isMobileMenuOpen } = useSidebar();
 const route = useRoute();
+const tabStyle = useTabStyle();
+const shouldShowTabs = computed(() => projectSetting.shouldShowTabs && isDesktop.value && !projectSetting.shouldShowFullContent);
 
 watch(() => route.fullPath, () => {
   isMobileMenuOpen.value = false;
@@ -17,8 +20,8 @@ watch(() => route.fullPath, () => {
 </script>
 
 <template>
-  <!-- The menu and the header lie on the frame, the page is set into it -->
-  <!-- 菜单和顶栏直接放在底框上，页面嵌在其中 -->
+  <!-- The menu lies on the frame, the page is set into it. Connected tabs are set in with the page, floating ones lie on the frame -->
+  <!-- 菜单直接放在底框上，页面嵌在其中。相连的标签页与页面嵌在一起，悬浮的标签页放在底框上 -->
   <div class="flex h-full bg-frame">
     <template v-if="!projectSetting.shouldShowFullContent">
       <NDrawer v-if="isMobile" v-model:show="isMobileMenuOpen" placement="left" :width="240">
@@ -27,10 +30,15 @@ watch(() => route.fullPath, () => {
       <AppSidebar v-else :is-collapsed="projectSetting.isMenuCollapsed" />
     </template>
 
-    <div class="flex min-w-0 flex-1 flex-col" :class="{ 'pt-2 md:pl-2': projectSetting.shouldShowFullContent }">
-      <AppHeader v-if="!projectSetting.shouldShowFullContent" />
+    <!-- A page that is one surface says so with data-surface, and a connected tab takes on its colour -->
+    <!-- 铺满的页面以 data-surface 标明，相连的标签页会使用与其相同的颜色 -->
+    <div
+      class="flex min-w-0 flex-1 flex-col [--page:var(--canvas)] has-data-[surface=panel]:[--page:var(--panel)]"
+      :class="{ 'pt-2': shouldShowTabs, 'pt-2 md:pl-2': projectSetting.shouldShowFullContent }"
+    >
+      <AppHeader v-if="!projectSetting.shouldShowFullContent" :has-tabs="shouldShowTabs" />
       <main class="min-h-0 flex-1 px-2 pb-2 md:pl-0">
-        <div class="h-full overflow-hidden rounded-xl bg-canvas">
+        <div class="h-full overflow-hidden bg-(--page)" :class="shouldShowTabs && tabStyle === 'connected' ? 'rounded-b-xl' : 'rounded-xl'">
           <AppContent />
         </div>
       </main>
