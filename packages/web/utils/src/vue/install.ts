@@ -1,5 +1,5 @@
 import type { App, AppContext, Directive, Plugin } from "vue";
-import { NOOP } from "@vue/shared";
+import { NOOP } from "../util";
 
 export type SFCWithInstall<T> = T & Plugin;
 

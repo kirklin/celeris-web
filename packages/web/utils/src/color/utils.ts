@@ -1,4 +1,4 @@
-import type { RgbaColor } from "colord/types";
+import type { RgbaColor } from "colord";
 import { colord } from "colord";
 
 export function isWhiteColor(color: string) {
