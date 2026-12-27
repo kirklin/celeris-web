@@ -12,6 +12,9 @@ export function createProgressGuard(router: Router): void {
   // Pages that were opened before are shown at once
   // 打开过的页面会立即显示，无需加载
   const loadedPages = new Set<string>();
+  // Remembered on its own, because another guard may lead from a new page to one that was opened before
+  // 单独记录，因为其他守卫可能会从新页面跳转到已打开过的页面
+  let isProgressShown = false;
   const { projectSetting } = useSettingStore();
   const { startPageLoading, finishPageLoading } = usePageLoading();
   // Created here and not in a guard: guards run in the context of the app, where Naive UI would look for its providers
@@ -23,13 +26,17 @@ export function createProgressGuard(router: Router): void {
     if (!shouldEnable || loadedPages.has(to.path)) {
       return true;
     }
-    shouldOpenProgress && loadingBar.start();
+    if (shouldOpenProgress) {
+      loadingBar.start();
+      isProgressShown = true;
+    }
     shouldOpenPageLoading && startPageLoading();
     return true;
   });
 
   router.afterEach((to, _from, failure) => {
-    projectSetting.transitionSetting.shouldOpenProgress && !loadedPages.has(to.path) && loadingBar.finish();
+    isProgressShown && loadingBar.finish();
+    isProgressShown = false;
     finishPageLoading();
     if (!failure) {
       loadedPages.add(to.path);
@@ -37,7 +44,8 @@ export function createProgressGuard(router: Router): void {
   });
 
   router.onError(() => {
-    loadingBar.error();
+    isProgressShown && loadingBar.error();
+    isProgressShown = false;
     finishPageLoading();
   });
 }
