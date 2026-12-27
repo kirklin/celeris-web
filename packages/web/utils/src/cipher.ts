@@ -1,6 +1,13 @@
-import CryptoJS from "crypto-js";
-
-const { AES, enc, pad, mode, MD5, SHA256, SHA512 } = CryptoJS;
+// Only the algorithms in use, the package entry would bring in all of them
+// 只引入用到的算法，直接引入包入口会带上全部算法
+import AES from "crypto-js/aes.js";
+import Base64 from "crypto-js/enc-base64.js";
+import Utf8 from "crypto-js/enc-utf8.js";
+import MD5 from "crypto-js/md5.js";
+import CTR from "crypto-js/mode-ctr.js";
+import Pkcs7 from "crypto-js/pad-pkcs7.js";
+import SHA256 from "crypto-js/sha256.js";
+import SHA512 from "crypto-js/sha512.js";
 
 // Define an interface for encryption
 // 定义一个加密器的接口
@@ -25,14 +32,14 @@ class AesEncryption implements Encryption {
   private readonly iv;
 
   constructor({ key, iv }: EncryptionParams) {
-    this.key = enc.Utf8.parse(key);
-    this.iv = enc.Utf8.parse(iv);
+    this.key = Utf8.parse(key);
+    this.iv = Utf8.parse(iv);
   }
 
   get getOptions() {
     return {
-      mode: mode.CTR,
-      padding: pad.Pkcs7,
+      mode: CTR,
+      padding: Pkcs7,
       iv: this.iv,
     };
   }
@@ -42,7 +49,7 @@ class AesEncryption implements Encryption {
   }
 
   decrypt(cipherText: string) {
-    return AES.decrypt(cipherText, this.key, this.getOptions).toString(enc.Utf8);
+    return AES.decrypt(cipherText, this.key, this.getOptions).toString(Utf8);
   }
 }
 
@@ -62,11 +69,11 @@ class Base64Encryption implements Encryption {
   }
 
   encrypt(plainText: string) {
-    return enc.Utf8.parse(plainText).toString(enc.Base64);
+    return Utf8.parse(plainText).toString(Base64);
   }
 
   decrypt(cipherText: string) {
-    return enc.Base64.parse(cipherText).toString(enc.Utf8);
+    return Base64.parse(cipherText).toString(Utf8);
   }
 }
 
