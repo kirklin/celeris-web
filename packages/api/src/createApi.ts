@@ -1,6 +1,10 @@
 import type { HttpClient, MessageMode } from "@celeris/core/request";
 import type {
   ApiUsage,
+  ApprovalDecision,
+  ApprovalForm,
+  ApprovalRequest,
+  ApprovalSubmission,
   DataOverview,
   Department,
   Group,
@@ -33,6 +37,9 @@ const API = {
   RemoveGroup: "/organization/groups/remove",
   OrganizationSettings: "/organization/settings",
   DisbandOrganization: "/organization/disband",
+  ApprovalForms: "/approval/forms",
+  ApprovalRequests: "/approval/requests",
+  ApprovalDecisions: "/approval/decisions",
 } as const;
 
 export type Api = ReturnType<typeof createApi>;
@@ -113,6 +120,18 @@ export function createApi(client: HttpClient) {
      */
     disbandOrganization: () => client.post<void>(API.DisbandOrganization),
 
+    /**
+     * Hand in a request for approval
+     * 提交审批申请
+     */
+    submitApproval: (submission: ApprovalSubmission) => client.post<ApprovalRequest>(API.ApprovalRequests, submission),
+
+    /**
+     * Approve or reject a request
+     * 同意或拒绝审批申请
+     */
+    decideApproval: (decision: ApprovalDecision) => client.post<ApprovalDecision>(API.ApprovalDecisions, decision),
+
     queries: createQueries(client),
   };
 }
@@ -141,5 +160,7 @@ function createQueries(client: HttpClient) {
     members: () => ({ queryKey: ["organization", "members"], queryFn: get<Member[]>(API.Members) }),
     groups: () => ({ queryKey: ["organization", "groups"], queryFn: get<Group[]>(API.Groups) }),
     organizationSettings: () => ({ queryKey: ["organization", "settings"], queryFn: get<OrganizationSettings>(API.OrganizationSettings) }),
+    approvalForms: () => ({ queryKey: ["approval", "forms"], queryFn: get<ApprovalForm[]>(API.ApprovalForms) }),
+    approvalRequests: () => ({ queryKey: ["approval", "requests"], queryFn: get<ApprovalRequest[]>(API.ApprovalRequests) }),
   };
 }
