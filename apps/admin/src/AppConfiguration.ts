@@ -1,5 +1,5 @@
 import { createDiscreteApi } from "@celeris/ca-components";
-import { LocalesEngine } from "@celeris/locale";
+import { i18n, LocalesEngine } from "@celeris/locale";
 import { HttpRequestEngine } from "@celeris/request";
 import { field, logger } from "@celeris/utils";
 import { useAppSetting, useNaiveUIConfigProvider } from "~/composables";
@@ -29,9 +29,9 @@ function initializeHttpRequest() {
     if (mode === "message") {
       _message.info(message);
     } else if (mode === "dialog") {
-      dialog.info({ title: "Information", content: message });
+      dialog.info({ title: i18n.global.t("common.info"), content: message });
     } else if (mode === "notification") {
-      notification.info({ title: "Information", content: message });
+      notification.info({ title: i18n.global.t("common.info"), content: message });
     } else if (mode === undefined || mode === "none") {
       logger.info(`HttpRequestEngine MessageHandler: ${message}`);
     }
@@ -40,9 +40,9 @@ function initializeHttpRequest() {
     if (mode === "message") {
       _message.success(message);
     } else if (mode === "dialog") {
-      dialog.success({ title: "Success", content: message });
+      dialog.success({ title: i18n.global.t("common.success"), content: message });
     } else if (mode === "notification") {
-      notification.success({ title: "Success", content: message });
+      notification.success({ title: i18n.global.t("common.success"), content: message });
     } else if (mode === undefined || mode === "none") {
       logger.info(`HttpRequestEngine SuccessHandler: ${message}`);
     }
@@ -51,9 +51,9 @@ function initializeHttpRequest() {
     if (mode === "message") {
       _message.error(message);
     } else if (mode === "dialog") {
-      dialog.error({ title: "Error", content: message });
+      dialog.error({ title: i18n.global.t("common.error"), content: message });
     } else if (mode === "notification") {
-      notification.error({ title: "Error", content: message });
+      notification.error({ title: i18n.global.t("common.error"), content: message });
     } else if (mode === undefined || mode === "none") {
       logger.error("HttpRequestEngine ErrorHandler", field("content:", message));
     }
