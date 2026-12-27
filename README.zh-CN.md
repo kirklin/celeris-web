@@ -1,20 +1,52 @@
 <div align="center">
-<img src="docs/README.assets/logo.svg" alt="Celeris Web" width="256" />
+<img src="docs/README.assets/logo.svg" alt="" width="96" />
 <h1>Celeris Web</h1>
-<a href="README.md">English</a> | <b>简体中文</b>
+<p>Celeris Web 是一个开源的后台管理模板，基于 Vue 3、Vite 和 TypeScript。</p>
+<p><a href="README.md">English</a> | <b>简体中文</b></p>
 </div>
 
-Celeris Web 是一个开源的后台管理模板，基于 Vue 3、Vite 和 TypeScript。
+<img src="docs/README.assets/hero.svg" alt="工作台，前方是消息、主题颜色和 AI 助手" width="100%" />
 
 ## 特点
 
-- **权限控制**：支持角色和权限码，菜单和路由可以写在应用中，也可以由服务器返回
-- **主题**：浅色和深色模式、任意主题颜色，内容区四周的底框也可以调整颜色
-- **布局**：多级菜单、标签页、页面搜索，手机上使用抽屉菜单
-- **中英双语**：界面支持中文和英文，代码注释同样是双语
-- **核心规则不依赖框架**：登录、权限、菜单和标签页的规则都是纯 TypeScript，可以脱离 Vue 单独测试
-- **常用页面示例**：工作台、消息、成员、群组、审批、AI 助手和组织设置
-- **自带 mock 接口**：克隆后即可使用全部功能
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/README.assets/permissions.svg" alt="" />
+      <b>权限控制</b><br />
+      支持角色和权限码，菜单和路由来自应用或服务器
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/README.assets/themes.svg" alt="" />
+      <b>主题</b><br />
+      浅色和深色模式、任意主题颜色，底框颜色也可以调整
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/README.assets/layout.svg" alt="" />
+      <b>布局</b><br />
+      多级菜单、标签页、页面搜索，手机上使用抽屉菜单
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/README.assets/languages.svg" alt="" />
+      <b>中英双语</b><br />
+      界面支持中文和英文，代码注释同样是双语
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/README.assets/core.svg" alt="" />
+      <b>核心规则不依赖框架</b><br />
+      登录、权限、菜单和标签页都是纯 TypeScript，可以脱离 Vue 测试
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/README.assets/mock-api.svg" alt="" />
+      <b>自带 mock 接口</b><br />
+      克隆后即可使用全部功能
+    </td>
+  </tr>
+</table>
 
 ## 快速开始
 
@@ -27,7 +59,7 @@ pnpm install
 pnpm run dev
 ```
 
-打开 http://localhost:8888，使用 `kirklin`（管理员）或 `user` 登录，密码都是 `123456`。
+打开 http://localhost:8888，使用 `kirklin`（管理员）或 `user` 登录，密码都是 `123456`。示例页面包括工作台、消息、成员、群组、审批、AI 助手和组织设置。
 
 也可以[使用此模板创建仓库](https://github.com/kirklin/celeris-web/generate)。
 
