@@ -106,6 +106,15 @@ describe("failures", () => {
 });
 
 describe("request options", () => {
+  it("asks for the language of the app, also after it changed", async () => {
+    let locale = "zh";
+    const { client, sent } = createClient([ok], { getLocale: () => locale });
+    await client.get("/list");
+    locale = "en";
+    await client.get("/list");
+    expect(sent.map(({ headers }) => headers["Accept-Language"])).toEqual(["zh", "en"]);
+  });
+
   it("lets a single request leave out the token", async () => {
     const { client, sent } = createClient([ok]);
     await client.get("/a");

@@ -3,6 +3,7 @@ import { HttpRequestError, REQUEST_QUERY_DEFAULTS } from "@celeris/core/request"
 import { getErrorMessage } from "@celeris/core/utils";
 import { QueryCache, QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
 import { useFeedback } from "~/app/setup/feedback";
+import { i18n } from "~/app/setup/i18n";
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -27,4 +28,8 @@ export const queryClient = new QueryClient({
 
 export function setupQuery(app: App): void {
   app.use(VueQueryPlugin, { queryClient });
+
+  // The server answers in the language of the app, so everything on the screen is asked for again
+  // 服务器按应用的语言返回内容，因此切换语言后重新请求正在显示的数据
+  watch(i18n.global.locale, () => queryClient.invalidateQueries());
 }

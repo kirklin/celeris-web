@@ -75,6 +75,9 @@ export function createHttpClient(clientOptions: HttpClientOptions = {}) {
       url: `${typeof apiUrl === "function" ? apiUrl() : apiUrl}${urlPrefix}${config.url ?? ""}`,
       params: isGet && shouldJoinTime ? { ...params, _t: Date.now() } : params,
       headers: {
+        // The server answers in the language of the app, not in the one of the browser
+        // 服务器按应用的语言返回内容，而不是浏览器的语言
+        "Accept-Language": getLocale(),
         ...(token ? { Authorization: authenticationScheme ? `${authenticationScheme} ${token}` : token } : {}),
         ...headers,
       },
