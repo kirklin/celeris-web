@@ -21,13 +21,13 @@ Celeris Web is a free and open-source admin template built with Vue 3, Vite and 
 - 💪 [Strongly typed](https://www.typescriptlang.org/): Uses TypeScript 💻
 - 📂 [Monorepo approach](https://en.wikipedia.org/wiki/Monorepo): Makes it easy to manage dependencies and collaborate on multiple projects 🤝
 - 🔥 [Latest syntax](https://github.com/vuejs/rfcs/pull/227): Uses the new <script setup> syntax 🆕
-- 📦 [Components auto importing](https://github.com/kirklin/celeris-web/blob/master/packages/shared/vite/src/plugins/unpluginVueComponets.ts): Automatically imports components 🚚
-- 📥 [APIs auto importing](https://github.com/kirklin/celeris-web/blob/master/packages/shared/vite/src/plugins/unpluginAutoImport.ts): Uses unplugin-auto-import to directly import Composition API and others 📨
+- 📦 [Components auto importing](https://github.com/kirklin/celeris-web/blob/main/packages/shared/vite/src/plugins/unpluginVueComponets.ts): Automatically imports components 🚚
+- 📥 [APIs auto importing](https://github.com/kirklin/celeris-web/blob/main/packages/shared/vite/src/plugins/unpluginAutoImport.ts): Uses unplugin-auto-import to directly import Composition API and others 📨
 - 💡 [Official router](https://router.vuejs.org/): Uses Vue Router v5 🛣️
 - 🎉 [Loading feedback](https://github.com/rstacruz/nprogress): Uses NProgress to provide page loading progress feedback 🔄
 - 🍍 [State management](https://pinia.vuejs.org/): Uses Pinia for state management 🗃️
 - 📜 [Chinese font preset](https://github.com/kirklin/unocss-preset-chinese): Includes a preset for Chinese fonts 🇨🇳
-- 🌍 [I18n ready](https://github.com/kirklin/celeris-web/tree/master/packages/web/locale): Ready for internationalization with locales 🌎
+- 🌍 [I18n ready](https://github.com/kirklin/celeris-web/tree/main/packages/web/locale): Ready for internationalization with locales 🌎
 - ☁️ [Netlify ready](https://www.netlify.com/): Zero-config deployment on Netlify ☁️
 
 ### Coding Style

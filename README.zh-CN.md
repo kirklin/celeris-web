@@ -21,13 +21,13 @@ Celeris Web 是一个免费开源的后台管理模板，基于 Vue 3、Vite 和
 - 💪 [强类型](https://www.typescriptlang.org/)：使用TypeScript 💻
 - 📂 [单库存储](https://en.wikipedia.org/wiki/Monorepo)：易于管理依赖项和协作多个项目 🤝
 - 🔥 [最新语法](https://github.com/vuejs/rfcs/pull/227)：使用新的< script setup >语法 🆕
-- 📦 [自动导入组件](https://github.com/kirklin/celeris-web/blob/master/packages/shared/vite/src/plugins/unpluginVueComponets.ts)：自动导入组件 🚚
-- 📥 [自动导入API](https://github.com/kirklin/celeris-web/blob/master/packages/shared/vite/src/plugins/unpluginAutoImport.ts)：使用unplugin-auto-import直接导入Composition API和其他API 📨
+- 📦 [自动导入组件](https://github.com/kirklin/celeris-web/blob/main/packages/shared/vite/src/plugins/unpluginVueComponets.ts)：自动导入组件 🚚
+- 📥 [自动导入API](https://github.com/kirklin/celeris-web/blob/main/packages/shared/vite/src/plugins/unpluginAutoImport.ts)：使用unplugin-auto-import直接导入Composition API和其他API 📨
 - 💡 [官方路由器](https://router.vuejs.org/)：使用Vue Router v5 🛣️
 - 🎉 [加载反馈](https://github.com/rstacruz/nprogress)：使用NProgress提供页面加载进度反馈 🔄
 - 🍍 [状态管理](https://pinia.vuejs.org/)：使用Pinia进行状态管理 🗃️
 - 📜 [中文字体预设](https://github.com/kirklin/unocss-preset-chinese)：包含中文字体预设 🇨🇳
-- 🌍 [国际化就绪](https://github.com/kirklin/celeris-web/tree/master/packages/web/locale)：具备使用本地化的国际化功能 🌎
+- 🌍 [国际化就绪](https://github.com/kirklin/celeris-web/tree/main/packages/web/locale)：具备使用本地化的国际化功能 🌎
 - ☁️ [Netlify准备就绪](https://www.netlify.com/)：在Netlify上零配置部署 ☁️
 
 ### 编码风格
