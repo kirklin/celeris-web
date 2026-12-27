@@ -1,10 +1,20 @@
 <script lang="ts" setup>
-import { useThemeSetting } from "~/composables";
+import { useAppSetting, useThemeSetting } from "~/composables";
 import { SettingMenu } from "~/layouts/setting/components/SettingDrawer/components";
 
 defineOptions({ name: "DarkMode" });
 
-const { getDarkMode, setDarkMode, getFollowSystemTheme, setFollowSystemTheme } = useThemeSetting();
+const {
+  getDarkMode,
+  setDarkMode,
+  getFollowSystemTheme,
+  setFollowSystemTheme,
+  getGrayMode,
+  setGrayMode,
+  getColorWeakMode,
+  setColorWeakMode,
+} = useThemeSetting();
+const { getShouldShowDarkModeToggle } = useAppSetting();
 const { t } = useI18n();
 </script>
 
@@ -13,7 +23,7 @@ const { t } = useI18n();
     {{ t('layouts.header.themeMode') }}
   </NDivider>
   <NSpace vertical size="large">
-    <SettingMenu :label="t('layouts.header.darkMode')">
+    <SettingMenu v-if="getShouldShowDarkModeToggle" :label="t('layouts.header.darkMode')">
       <NSwitch :value="getDarkMode" @update:value="setDarkMode">
         <template #checked-icon>
           <span class="i-line-md-moon-rising-twotone-alt-loop" />
@@ -32,6 +42,12 @@ const { t } = useI18n();
           <span class="i-material-symbols:brightness-empty-outline-rounded" />
         </template>
       </NSwitch>
+    </SettingMenu>
+    <SettingMenu :label="t('layouts.header.grayMode')">
+      <NSwitch :value="getGrayMode" @update:value="setGrayMode" />
+    </SettingMenu>
+    <SettingMenu :label="t('layouts.header.colorWeak')">
+      <NSwitch :value="getColorWeakMode" @update:value="setColorWeakMode" />
     </SettingMenu>
   </NSpace>
 </template>
