@@ -7,6 +7,7 @@ const dashboardPage: ServerPage = {
   meta: {
     shouldHideSubMenuInMenu: true,
     icon: "ca:dashboard",
+    activeIcon: "ca:dashboard-filled",
     title: "dashboard.title",
   },
   children: [
@@ -17,6 +18,7 @@ const dashboardPage: ServerPage = {
       meta: {
         title: "dashboard.title",
         icon: "ca:dashboard",
+        activeIcon: "ca:dashboard-filled",
       },
     },
   ],
@@ -29,6 +31,7 @@ const permissionPage: ServerPage = {
   meta: {
     title: "permission.title",
     icon: "ca:shield",
+    activeIcon: "ca:shield-filled",
     orderNumber: 15,
   },
   children: [

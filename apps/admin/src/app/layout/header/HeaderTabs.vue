@@ -23,7 +23,7 @@ async function handleClose(tab: Tab) {
 </script>
 
 <template>
-  <div class="flex items-center overflow-x-auto [scrollbar-width:none]">
+  <div class="flex h-full items-center gap-1 overflow-x-auto px-1 [scrollbar-width:none]">
     <TransitionGroup name="fade">
       <HeaderTab
         v-for="tab of recentTabs"

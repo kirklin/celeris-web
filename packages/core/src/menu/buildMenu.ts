@@ -18,7 +18,7 @@ export function buildMenu(pages: readonly PageNode[], parentPath = ""): MenuItem
 function createMenuItem(page: PageNode, parentPath: string): MenuItem {
   const { meta, redirect } = page;
   const path = joinPath(parentPath, page.path);
-  const item: MenuItem = { path, title: meta!.title, icon: meta!.icon, orderNumber: meta!.orderNumber };
+  const item: MenuItem = { path, title: meta!.title, icon: meta!.icon, activeIcon: meta!.activeIcon, orderNumber: meta!.orderNumber };
 
   if (meta!.shouldHideSubMenuInMenu) {
     // Without a submenu the item stands for the page it leads to, so that it can be highlighted there

@@ -9,6 +9,7 @@ const pages: AppPage[] = [
     meta: {
       title: "examples.table.title",
       icon: "icon-[ca--table]",
+      activeIcon: "icon-[ca--table-filled]",
     },
     children: [
       {
@@ -36,6 +37,7 @@ const pages: AppPage[] = [
     meta: {
       title: "examples.palette.title",
       icon: "icon-[ca--palette]",
+      activeIcon: "icon-[ca--palette-filled]",
       shouldHideSubMenuInMenu: true,
     },
     children: [
@@ -46,6 +48,7 @@ const pages: AppPage[] = [
         meta: {
           title: "examples.palette.title",
           icon: "icon-[ca--palette]",
+          activeIcon: "icon-[ca--palette-filled]",
         },
       },
     ],
@@ -57,6 +60,7 @@ const pages: AppPage[] = [
     meta: {
       title: "examples.directive.title",
       icon: "icon-[ca--code]",
+      activeIcon: "icon-[ca--code-filled]",
     },
     children: [
       {
@@ -84,6 +88,7 @@ const pages: AppPage[] = [
     meta: {
       title: "examples.result.title",
       icon: "icon-[ca--success]",
+      activeIcon: "icon-[ca--success-filled]",
     },
     children: [
       {
@@ -111,6 +116,7 @@ const pages: AppPage[] = [
     meta: {
       title: "examples.frame.title",
       icon: "icon-[ca--globe]",
+      activeIcon: "icon-[ca--globe-filled]",
     },
     children: [
       {

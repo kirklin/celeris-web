@@ -27,3 +27,18 @@
   content: "";
   @apply icon-[ca--chevron-down];
 }
+
+/* The selected item of the menu, a small block on the frame. 菜单的选中项，是底框上的一个小区块 */
+.ca-menu .ca-menu-item-content.ca-menu-item-content--selected::before {
+  box-shadow: var(--shadow-block);
+}
+
+/* Once collapsed, a group stands for the page inside it. 收起后，分组图标代表其中打开的页面 */
+.ca-menu.ca-menu--collapsed .ca-menu-item-content.ca-menu-item-content--child-active::before {
+  background-color: var(--panel);
+  box-shadow: var(--shadow-block);
+}
+
+.ca-menu .ca-menu-item-content.ca-menu-item-content--selected {
+  font-weight: var(--font-weight-medium);
+}

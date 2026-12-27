@@ -26,6 +26,11 @@ describe("buildMenu", () => {
     ]);
   });
 
+  it("takes over both icons of a page", () => {
+    const icons = { icon: "user", activeIcon: "user-filled" };
+    expect(buildMenu([{ path: "/profile", meta: { title: "profile", ...icons } }])).toMatchObject([icons]);
+  });
+
   it("keeps the order of items without a number", () => {
     const menus = buildMenu(["b", "a", "c"].map(title => ({ path: `/${title}`, meta: { title } })));
     expect(menus.map(({ title }) => title)).toEqual(["b", "a", "c"]);

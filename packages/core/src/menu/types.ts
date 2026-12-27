@@ -16,6 +16,12 @@ export interface PageMeta {
   icon?: string;
 
   /**
+   * The icon to show while the page is open, a filled version of `icon` for example.
+   * 页面打开时显示的图标，例如 `icon` 的实心版本
+   */
+  activeIcon?: string;
+
+  /**
    * Order number for sorting the menu, smaller numbers come first.
    * 菜单的排序号，数字小的排在前面
    */
@@ -140,6 +146,12 @@ export interface MenuItem {
    * 菜单项图标
    */
   icon?: string;
+
+  /**
+   * The icon to show while the page is open, a filled version of `icon` for example.
+   * 页面打开时显示的图标，例如 `icon` 的实心版本
+   */
+  activeIcon?: string;
 
   /**
    * Order of the menu item, smaller numbers come first

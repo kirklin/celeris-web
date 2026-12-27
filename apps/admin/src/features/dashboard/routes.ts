@@ -8,6 +8,7 @@ const pages: AppPage[] = [
     meta: {
       title: "dashboard.title",
       icon: "icon-[ca--dashboard]",
+      activeIcon: "icon-[ca--dashboard-filled]",
       shouldHideSubMenuInMenu: true,
       orderNumber: -9000,
     },
@@ -19,6 +20,7 @@ const pages: AppPage[] = [
         meta: {
           title: "dashboard.title",
           icon: "icon-[ca--dashboard]",
+          activeIcon: "icon-[ca--dashboard-filled]",
         },
       },
     ],

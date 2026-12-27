@@ -9,6 +9,7 @@ const pages: AppPage[] = [
     meta: {
       title: "permission.title",
       icon: "icon-[ca--shield]",
+      activeIcon: "icon-[ca--shield-filled]",
       orderNumber: 15,
     },
     children: [

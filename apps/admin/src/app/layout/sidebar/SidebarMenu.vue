@@ -2,7 +2,7 @@
 import type { MenuItem } from "@celeris/core/menu";
 import type { MenuOption } from "naive-ui";
 import { findMenuPath } from "@celeris/core/menu";
-import { renderIcon } from "@celeris/vue";
+import { CAIcon, useThemeTokens } from "@celeris/vue";
 import { RouterLink } from "vue-router";
 import { useAccessStore } from "~/stores/access";
 
@@ -13,6 +13,27 @@ defineProps<{
 const { t } = useI18n();
 const route = useRoute();
 const accessStore = useAccessStore();
+const tokens = useThemeTokens();
+
+// The menu lies on the frame, so the selected item looks like a piece of the page
+// 菜单位于底框上，因此选中项使用与页面区块相同的外观
+const themeOverrides = computed(() => {
+  const { panel, foreground, subtleForeground, link } = tokens.value;
+  return {
+    borderRadius: "8px",
+    itemColorActive: panel,
+    itemColorActiveHover: panel,
+    itemColorActiveCollapsed: panel,
+    itemTextColorActive: foreground,
+    itemTextColorActiveHover: foreground,
+    itemTextColorChildActive: foreground,
+    itemTextColorChildActiveHover: foreground,
+    itemIconColorActive: link,
+    itemIconColorActiveHover: link,
+    arrowColorChildActive: subtleForeground,
+    arrowColorChildActiveHover: subtleForeground,
+  };
+});
 
 // A page that is not in the menu can name the item to highlight instead
 // 不在菜单中的页面可以指定需要高亮的菜单项
@@ -27,15 +48,24 @@ watch(activePath, (path) => {
   expandedKeys.value = [...new Set([...expandedKeys.value, ...path.slice(0, -1).map(menu => menu.path)])];
 }, { immediate: true });
 
-function createOption({ path, title, icon, children }: MenuItem): MenuOption {
+function createOption(menu: MenuItem): MenuOption {
+  const { path, title, icon, children } = menu;
   return {
     key: path,
-    icon: renderIcon(icon),
+    icon: icon ? () => h(CAIcon, { icon: getIcon(menu), class: "text-[1em]!" }) : undefined,
     children: children?.map(createOption),
     // A real link, so that it can be opened in a new browser tab
     // 使用真实链接，可以在浏览器新标签页中打开
     label: () => children ? t(title) : h(RouterLink, { to: path }, () => t(title)),
   };
+}
+
+/**
+ * The icon changes along the whole way to the current page, so that a closed group shows where it is
+ * 通往当前页面的各级菜单都会更换图标，这样分组收起时也能看出当前位置
+ */
+function getIcon({ path, icon, activeIcon }: MenuItem): string | undefined {
+  return activePath.value.some(menu => menu.path === path) ? activeIcon ?? icon : icon;
 }
 </script>
 
@@ -44,6 +74,7 @@ function createOption({ path, title, icon, children }: MenuItem): MenuOption {
     v-model:expanded-keys="expandedKeys"
     :value="activeKey"
     :options="options"
+    :theme-overrides="themeOverrides"
     :collapsed="isCollapsed"
     :collapsed-width="56"
     :collapsed-icon-size="18"
