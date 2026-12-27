@@ -69,7 +69,11 @@ Packages are read from their source, so changes show up right away without a bui
 
    Set `activeIcon` as well to show another icon while the page is open. The built-in menus use the filled version, such as `icon-[ca--user-filled]`.
 
-3. Build the page from blocks: `PageContainer` holds the page, and each `PageSection` in it is one block.
+   Set `tabStyle` to `connected` or `floating` to give the page tabs of its own style, whatever the settings say. Messages, the AI assistant and the member list use `floating`, because they are made of two panels.
+
+3. Choose how the page is laid out:
+   - `PagePanel` for a page about a single thing, such as a list, a table or a form. It fills the page and has places for a title, buttons and tabs.
+   - `PageContainer` for a page that shows several things at once, such as a dashboard. Each `PageSection` in it is one block.
 4. Put the texts in `locales/en.json` and `locales/zh.json`. A test fails when a text is missing in one of them.
 
 ## Icons

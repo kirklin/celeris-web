@@ -69,7 +69,11 @@ graph LR
 
    还可以设置 `activeIcon`，页面打开时菜单会换成该图标。内置菜单使用的是实心版本，例如 `icon-[ca--user-filled]`。
 
-3. 页面由区块组成：最外层使用 `PageContainer`，其中每个 `PageSection` 是一个区块。
+   将 `tabStyle` 设为 `connected`（与页面相连）或 `floating`（悬浮），可以单独指定该页面的标签页样式，不受全局设置影响。消息、AI 助手和成员页由两块面板组成，因此使用 `floating`。
+
+3. 选择页面布局：
+   - 只展示一项内容的页面（例如列表、表格、表单）使用 `PagePanel`。内容铺满整个页面，并提供标题、按钮和标签的位置。
+   - 同时展示多项内容的页面（例如仪表盘）使用 `PageContainer`，其中每个 `PageSection` 是一个区块。
 4. 文案写在 `locales/en.json` 和 `locales/zh.json` 中，任意一种语言缺少文案时测试不会通过。
 
 ## 图标
