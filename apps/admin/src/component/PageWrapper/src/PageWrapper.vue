@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useAppSetting } from "~/composables";
+
 interface PageWrapperProps {
   useScrollbar?: boolean;
 }
@@ -6,12 +8,15 @@ interface PageWrapperProps {
 withDefaults(defineProps<PageWrapperProps>(), {
   useScrollbar: true,
 });
+
+const { getShouldUseOpenBackTop } = useAppSetting();
 </script>
 
 <template>
   <div class="page-wrapper" :class="[{ 'scrollbar-enabled': useScrollbar }]">
     <NScrollbar v-if="useScrollbar" class="rounded-2xl">
       <slot />
+      <NBackTop v-if="getShouldUseOpenBackTop" :right="24" :bottom="64" />
     </NScrollbar>
     <slot v-else />
   </div>

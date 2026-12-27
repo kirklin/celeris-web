@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { useAppSetting, useGlobSetting } from "~/composables";
+
 defineOptions({
   name: "SidebarHeader",
 });
@@ -8,12 +10,12 @@ const props = defineProps<{
 }>();
 const { collapsed } = toRefs(props);
 
-// 计算属性，获取应用程序名称
-const applicationName = computed(() => String(import.meta.env.VITE_GLOB_APP_TITLE));
+const { getShouldShowLogo } = useAppSetting();
+const { APP_TITLE: applicationName } = useGlobSetting();
 </script>
 
 <template>
-  <div class="my-auto flex h-16">
+  <div v-if="getShouldShowLogo" class="my-auto flex h-16">
     <CAAppLogo :display-title="!collapsed" :application-name="applicationName" />
   </div>
 </template>

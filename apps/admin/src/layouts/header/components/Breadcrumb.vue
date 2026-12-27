@@ -2,6 +2,7 @@
 import { renderIcon } from "@celeris/components";
 import { isNil } from "@celeris/utils";
 import { useI18n } from "vue-i18n";
+import { useAppSetting } from "~/composables";
 import { getCurrentParent } from "~/router/menus";
 
 defineOptions({
@@ -9,6 +10,7 @@ defineOptions({
 });
 
 const { t, te } = useI18n();
+const { getShouldShowBreadCrumbIcon } = useAppSetting();
 const router = useRouter();
 const route = useRoute();
 const { currentRoute } = useRouter();
@@ -58,12 +60,12 @@ function selectDropdown(key) {
         <NBreadcrumbItem>
           <NDropdown v-if="breadcrumb.children" :options="breadcrumb.options" @select="selectDropdown">
             <span>
-              <CAIcon v-if="breadcrumb.icon" :icon="breadcrumb.icon" :size="16" class="inline-block align-text-bottom mr-4px text-16px" />
+              <CAIcon v-if="getShouldShowBreadCrumbIcon && breadcrumb.icon" :icon="breadcrumb.icon" :size="16" class="inline-block align-text-bottom mr-4px text-16px" />
               <span>{{ localize(breadcrumb.name) }}</span>
             </span>
           </NDropdown>
           <template v-else>
-            <CAIcon v-if="breadcrumb.icon" :icon="breadcrumb.icon" :size="16" class="inline-block align-text-bottom mr-2" />
+            <CAIcon v-if="getShouldShowBreadCrumbIcon && breadcrumb.icon" :icon="breadcrumb.icon" :size="16" class="inline-block align-text-bottom mr-2" />
             <span>{{ localize(breadcrumb.name) }}</span>
           </template>
         </NBreadcrumbItem>
