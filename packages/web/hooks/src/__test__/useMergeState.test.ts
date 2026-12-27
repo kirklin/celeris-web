@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ref } from "vue";
+import { reactive, ref } from "vue";
 import { useMergeState } from "../useMergeState";
 
 describe("useMergeState", () => {
@@ -15,20 +15,19 @@ describe("useMergeState", () => {
     expect(mergeValue.value).toBe(propsValue);
   });
 
-  it("should update mergeValue when props.value changes", () => {
-    const defaultValue = "default";
-    const propsValue1 = "propsValue1";
-    const propsValue2 = "propsValue2";
-    const props = ref(propsValue1);
-    const [mergeValue] = useMergeState(defaultValue, { value: props });
+  it("should update mergeValue when a ref passed as props.value changes", () => {
+    const value = ref("propsValue1");
+    const [mergeValue] = useMergeState("default", { value });
+    expect(mergeValue.value).toBe("propsValue1");
+    value.value = "propsValue2";
+    expect(mergeValue.value).toBe("propsValue2");
+  });
 
-    expect(mergeValue.value).toBe(propsValue1);
-    // Update props.value
-    props.value = propsValue2;
-    // Wait for reactivity
-    setTimeout(() => {
-      expect(mergeValue.value).toBe(propsValue2);
-    }, 0);
+  it("should update mergeValue when reactive props change", () => {
+    const props = reactive({ value: "propsValue1" });
+    const [mergeValue] = useMergeState("default", props);
+    props.value = "propsValue2";
+    expect(mergeValue.value).toBe("propsValue2");
   });
 
   it("should set localValue and mergeValue to undefined when props.value is undefined and _setLocalValue is called with undefined", () => {
