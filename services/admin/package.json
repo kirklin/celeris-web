@@ -6,12 +6,16 @@
   "scripts": {
     "dev": "nitro dev --port 8899",
     "build": "nitro build",
-    "preview": "PORT=8899 node .output/server/index.mjs"
+    "preview": "PORT=8899 node .output/server/index.mjs",
+    "typecheck": "nitro prepare && tsc --noEmit",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@celeris/api": "workspace:*",
     "@celeris/core": "workspace:*",
     "consola": "catalog:",
-    "nitropack": "catalog:"
+    "nitropack": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }
