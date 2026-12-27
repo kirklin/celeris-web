@@ -15,7 +15,6 @@ export async function createApplicationViteConfig(command: "build" | "serve", mo
   const {
     VITE_PORT,
     VITE_PROXY,
-    VITE_USE_HTTPS,
     VITE_PUBLIC_PATH,
     VITE_DROP_CONSOLE,
   } = viteEnv;
@@ -33,11 +32,9 @@ export async function createApplicationViteConfig(command: "build" | "serve", mo
       },
     },
     server: {
-      // Listening on all local IPs
-      host: VITE_USE_HTTPS,
       port: VITE_PORT,
       open: true,
-      proxy: !VITE_USE_HTTPS ? configureProxy(VITE_PROXY) : {},
+      proxy: configureProxy(VITE_PROXY),
     },
     esbuild: {
       pure: VITE_DROP_CONSOLE ? ["console.log"] : [],

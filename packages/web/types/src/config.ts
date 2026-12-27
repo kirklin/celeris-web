@@ -211,10 +211,6 @@ export interface ViteEnvVariables extends GlobEnvConfig {
   // Vite配置端口号
   VITE_PORT: number;
 
-  // Whether to use mock data
-  // 是否使用模拟数据
-  VITE_USE_MOCK: boolean;
-
   // Whether to analyze build
   // 是否分析构建
   VITE_USE_BUILD_ANALYZER: boolean;
@@ -239,33 +235,9 @@ export interface ViteEnvVariables extends GlobEnvConfig {
   // 网站短名称
   VITE_GLOB_APP_SHORT_NAME: string;
 
-  // Whether to use CDN acceleration
-  // 是否使用 CDN 加速
-  VITE_USE_CDN: boolean;
-
   // Whether to remove console in production environment
   // 是否在生产环境中去除 console
   VITE_DROP_CONSOLE: boolean;
-
-  // Whether to enable https
-  // 是否启用 https
-  VITE_USE_HTTPS: boolean;
-
-  // Whether to compress build products
-  // 是否压缩构建产物
-  VITE_BUILD_COMPRESS: "gzip" | "brotli" | "none";
-
-  // Whether to delete the original file after compression
-  // 是否删除原始文件
-  VITE_BUILD_COMPRESS_DELETE_ORIGIN_FILE: boolean;
-
-  // Whether to support legacy browsers
-  // 是否兼容老版本浏览器
-  VITE_LEGACY: boolean;
-
-  // Whether to enable image compression
-  // 是否启用图片压缩
-  VITE_USE_IMAGEMIN: boolean;
 
   // Whether to generate a configuration file
   // 是否生成配置文件
