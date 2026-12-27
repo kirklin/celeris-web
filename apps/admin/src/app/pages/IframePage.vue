@@ -10,7 +10,7 @@ const isLoading = ref(true);
 </script>
 
 <template>
-  <div class="h-full">
+  <div class="h-full bg-panel" data-surface="panel">
     <NEmpty v-if="!iframeLink || !projectSetting.canEmbedIFramePage" :description="t('layout.cannotEmbed')" class="h-full justify-center" />
     <NSpin v-else :show="isLoading" class="h-full" content-class="h-full">
       <iframe :src="iframeLink" :title="t(title)" class="size-full bg-white" @load="isLoading = false" />

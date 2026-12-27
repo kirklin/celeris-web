@@ -49,7 +49,7 @@ const pagination = computed(() => table.atoms.pagination.get());
         </template>
       </NInput>
     </template>
-    <CATable :table="table" />
+    <CATable :table="table" class="-mx-3" />
     <NPagination
       :page="pagination.pageIndex + 1"
       :page-size="pagination.pageSize"

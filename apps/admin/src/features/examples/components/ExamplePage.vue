@@ -11,15 +11,9 @@ const { title = "" } = useRoute().meta;
 </script>
 
 <template>
-  <PageContainer>
-    <header class="flex items-center gap-1">
-      <RouterLink :to="{ name: backTo }" class="flex size-8 items-center justify-center rounded-lg transition-colors hover:bg-hover" :aria-label="t('examples.title')">
-        <CAIcon icon="icon-[ca--chevron-left]" />
-      </RouterLink>
-      <h1 class="text-lg font-medium">
-        {{ t(title) }}
-      </h1>
-    </header>
-    <slot />
-  </PageContainer>
+  <PagePanel :title="t(title)" :back-to="backTo">
+    <div class="flex flex-col gap-8">
+      <slot />
+    </div>
+  </PagePanel>
 </template>

@@ -23,5 +23,7 @@ const table = useTable({
 </script>
 
 <template>
-  <CATable :table="table" />
+  <!-- Wider by the padding of its cells, so that the texts line up with the title -->
+  <!-- 向两侧加宽一个单元格内边距，使文字与标题对齐 -->
+  <CATable :table="table" class="-mx-3" />
 </template>
