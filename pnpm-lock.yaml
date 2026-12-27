@@ -369,6 +369,9 @@ catalogs:
     unplugin-auto-import:
       specifier: ^21.1.0
       version: 21.1.0
+    unplugin-vue:
+      specifier: ^8.1.0
+      version: 8.1.0
     unplugin-vue-components:
       specifier: ^32.1.0
       version: 32.1.0
@@ -700,6 +703,61 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+
+  packages/vue:
+    dependencies:
+      '@celeris/core':
+        specifier: workspace:*
+        version: link:../core
+      '@celeris/theme':
+        specifier: workspace:*
+        version: link:../theme
+      '@iconify/vue':
+        specifier: 'catalog:'
+        version: 5.0.6(vue@3.5.48(typescript@6.0.3))
+      '@tanstack/vue-table':
+        specifier: 'catalog:'
+        version: 9.3.8(vue@3.5.48(typescript@6.0.3))
+      '@vueuse/core':
+        specifier: 'catalog:'
+        version: 15.1.0(vue@3.5.48(typescript@6.0.3))
+      echarts:
+        specifier: 'catalog:'
+        version: 6.1.0
+      vue-echarts:
+        specifier: 'catalog:'
+        version: 8.4.0(echarts@6.1.0)(vue@3.5.48(typescript@6.0.3))
+    devDependencies:
+      '@celeris/config':
+        specifier: workspace:*
+        version: link:../config
+      '@vitejs/plugin-vue':
+        specifier: 'catalog:'
+        version: 6.1.2(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
+      naive-ui:
+        specifier: 'catalog:'
+        version: 2.45.3(vue@3.5.48(typescript@6.0.3))
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.13(@vue/language-core@3.4.5)(tsx@4.23.16)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))
+      typescript:
+        specifier: catalog:js-api
+        version: 6.0.3
+      unplugin-vue:
+        specifier: 'catalog:'
+        version: 8.1.0(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.6.0)(rollup@4.71.1)(terser@5.51.4)(tsx@4.23.16)(vue@3.5.48(typescript@6.0.3))(yaml@2.9.1)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+      vue:
+        specifier: 'catalog:'
+        version: 3.5.48(typescript@6.0.3)
+      vue-i18n:
+        specifier: 'catalog:'
+        version: 11.7.0(vue@3.5.48(typescript@6.0.3))
+      vue-tsc:
+        specifier: 'catalog:'
+        version: 3.4.5(typescript@6.0.3)
 
   packages/web/CAComponents:
     devDependencies:
@@ -6297,6 +6355,12 @@ packages:
     peerDependenciesMeta:
       '@nuxt/kit':
         optional: true
+
+  unplugin-vue@8.1.0:
+    resolution: {integrity: sha512-j8Vj6VLAGp6UyRH8+O5bmLTzj9vITu6rtnbj9bO8TP2IJvDHNT+r1YY0FcEnhm2FUUPwnNI9VbG/xiTdr5AEow==}
+    engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
+    peerDependencies:
+      vue: ^3.2.25 || ^3.6.0-rc.15
 
   unplugin@2.3.11:
     resolution: {integrity: sha512-5uKD0nqiYVzlmCRs01Fhs2BdkEgBS3SAVP6ndrBsuK42iC2+JHyxM05Rm9G8+5mkmRtzMZGY8Ct5+mliZxU/Ww==}
@@ -11935,6 +11999,19 @@ snapshots:
       glob: 15.0.15
       package-json-from-dist: 1.0.1
 
+  rolldown-plugin-dts@0.31.3(@vue/language-core@3.4.5)(rolldown@1.6.0)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3)):
+    dependencies:
+      get-tsconfig: 5.0.0-beta.7
+      obug: 3.0.0
+      rolldown: 1.6.0
+      yuku: 0.30.2
+    optionalDependencies:
+      '@vue/language-core': 3.4.5
+      typescript: 6.0.3
+      vue-tsc: 3.4.5(typescript@6.0.3)
+    transitivePeerDependencies:
+      - '@yuku-toolchain/wasm'
+
   rolldown-plugin-dts@0.31.3(@vue/language-core@3.4.5)(rolldown@1.6.0)(typescript@7.1.2)(vue-tsc@3.4.5(typescript@7.1.2)):
     dependencies:
       get-tsconfig: 5.0.0-beta.7
@@ -12295,6 +12372,32 @@ snapshots:
     dependencies:
       typescript: 6.0.3
 
+  tsdown@0.23.13(@vue/language-core@3.4.5)(tsx@4.23.16)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3)):
+    dependencies:
+      cac: 7.1.1
+      defu: 6.1.7
+      empathic: 2.1.0
+      hookable: 6.1.2
+      import-without-cache: 0.4.1
+      obug: 3.0.0
+      picomatch: 4.0.7
+      rolldown: 1.6.0
+      rolldown-plugin-dts: 0.31.3(@vue/language-core@3.4.5)(rolldown@1.6.0)(typescript@6.0.3)(vue-tsc@3.4.5(typescript@6.0.3))
+      tinyexec: 1.6.0
+      tinyglobby: 0.2.17
+      tinyps: 0.5.2
+      unconfig-core: 7.5.0
+      verkit: 0.5.0
+    optionalDependencies:
+      tsx: 4.23.16
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - '@volar/typescript'
+      - '@vue/language-core'
+      - '@yuku-toolchain/wasm'
+      - tsrs
+      - vue-tsc
+
   tsdown@0.23.13(@vue/language-core@3.4.5)(tsx@4.23.16)(typescript@7.1.2)(vue-tsc@3.4.5(typescript@7.1.2)):
     dependencies:
       cac: 7.1.1
@@ -12592,6 +12695,37 @@ snapshots:
       - unloader
       - vite
       - webpack
+
+  unplugin-vue@8.1.0(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(rolldown@1.6.0)(rollup@4.71.1)(terser@5.51.4)(tsx@4.23.16)(vue@3.5.48(typescript@6.0.3))(yaml@2.9.1):
+    dependencies:
+      '@jridgewell/gen-mapping': 0.3.13
+      '@jridgewell/trace-mapping': 0.3.31
+      '@vue/reactivity': 3.5.48
+      obug: 3.0.0
+      unplugin: 3.8.0(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.71.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+      vite: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
+      vue: 3.5.48(typescript@6.0.3)
+    transitivePeerDependencies:
+      - '@farmfe/core'
+      - '@rsbuild/core'
+      - '@rspack/core'
+      - '@types/node'
+      - '@vitejs/devtools'
+      - bun-types-no-globals
+      - esbuild
+      - jiti
+      - less
+      - rolldown
+      - rollup
+      - sass
+      - sass-embedded
+      - stylus
+      - sugarss
+      - terser
+      - tsx
+      - unloader
+      - webpack
+      - yaml
 
   unplugin@2.3.11:
     dependencies:
