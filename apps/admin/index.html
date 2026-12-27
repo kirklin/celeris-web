@@ -22,14 +22,22 @@
         background-color: #e1e6f2;
       }
 
-      .app-loading::after {
-        width: 24px;
-        height: 24px;
-        border: 2px solid #165dff;
-        border-right-color: transparent;
-        border-radius: 50%;
-        content: "";
-        animation: app-loading-spin 0.8s linear infinite;
+      .app-loading svg {
+        width: 72px;
+        fill: #165dff;
+      }
+
+      /* The rows of the logo glide to and fro, one after the other */
+      .app-loading path {
+        animation: app-loading-glide 0.6s ease-in-out infinite alternate;
+      }
+
+      .app-loading path:nth-child(2) {
+        animation-delay: -0.45s;
+      }
+
+      .app-loading path:nth-child(3) {
+        animation-delay: -0.3s;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -38,16 +46,38 @@
         }
       }
 
-      @keyframes app-loading-spin {
+      @keyframes app-loading-glide {
+        from {
+          transform: translateX(-4px);
+        }
+
         to {
-          transform: rotate(1turn);
+          transform: translateX(4px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .app-loading path {
+          animation: none;
         }
       }
     </style>
   </head>
   <body>
     <div id="app">
-      <div class="app-loading"></div>
+      <div class="app-loading">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path
+            d="M26.38 16.51A2.6 2.6 0 0 1 28.87 14.66L49.28 14.66A2.6 2.6 0 0 1 51.77 18.01L50.47 22.33A2.6 2.6 0 0 1 47.98 24.18L27.57 24.18A2.6 2.6 0 0 1 25.08 20.83Z"
+          />
+          <path
+            d="M15.13 29.09A2.6 2.6 0 0 1 17.62 27.24L29.19 27.24A2.6 2.6 0 0 1 31.68 30.59L30.38 34.91A2.6 2.6 0 0 1 27.89 36.76L16.32 36.76A2.6 2.6 0 0 1 13.83 33.41Z"
+          />
+          <path
+            d="M18.83 41.67A2.6 2.6 0 0 1 21.32 39.82L35.61 39.82A2.6 2.6 0 0 1 38.1 43.17L36.81 47.49A2.6 2.6 0 0 1 34.32 49.34L20.03 49.34A2.6 2.6 0 0 1 17.54 45.99Z"
+          />
+        </svg>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
