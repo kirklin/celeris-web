@@ -1,5 +1,5 @@
-import type { GlobEnvConfig } from "@celeris/types";
-import { getAppGlobalConfig } from "@celeris/utils";
+import type { GlobEnvConfig } from "@celeris/core/env";
+import { getAppGlobalConfig } from "@celeris/core/env";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createConfigSource } from "../plugins/generateConfig.ts";
 

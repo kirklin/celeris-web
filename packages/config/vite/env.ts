@@ -1,4 +1,4 @@
-import type { ViteEnvVariables } from "@celeris/types";
+import type { ViteEnvVariables } from "@celeris/core/env";
 import process from "node:process";
 
 /**

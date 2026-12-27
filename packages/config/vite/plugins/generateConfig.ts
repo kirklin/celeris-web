@@ -1,6 +1,6 @@
-import type { GlobEnvConfig } from "@celeris/types";
+import type { GlobEnvConfig } from "@celeris/core/env";
 import type { PluginOption, ResolvedConfig } from "vite";
-import { getAppConfigFileName } from "@celeris/utils";
+import { getAppConfigFileName } from "@celeris/core/env";
 import { GLOB_CONFIG_FILE_NAME, GLOB_ENV_PREFIX } from "../constants.ts";
 
 /**

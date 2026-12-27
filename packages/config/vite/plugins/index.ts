@@ -1,4 +1,4 @@
-import type { ViteEnvVariables } from "@celeris/types";
+import type { ViteEnvVariables } from "@celeris/core/env";
 import type { PluginOption } from "vite";
 import vue from "@vitejs/plugin-vue";
 import vueJsx from "@vitejs/plugin-vue-jsx";

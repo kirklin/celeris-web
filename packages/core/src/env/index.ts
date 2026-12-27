@@ -158,9 +158,8 @@ export function createStorageName(env: GlobEnvConfig, version: string): string {
  * 生产环境优先使用 `_app.config.js`，文件缺失时使用构建时写入的值
  */
 function getRuntimeEnv(env: GlobEnvConfig): GlobEnvConfig {
-  if (env.DEV || typeof window === "undefined") {
-    return env;
-  }
-  const runtimeConfig = (window as unknown as Record<string, Partial<GlobEnvConfig> | undefined>)[getAppConfigFileName(env)];
-  return { ...env, ...runtimeConfig };
+  // Build tools run this file too, and they have no window
+  // 构建工具也会执行本文件，此时没有 window
+  const { window: browserWindow } = globalThis as unknown as { window?: Record<string, Partial<GlobEnvConfig> | undefined> };
+  return env.DEV ? env : { ...env, ...browserWindow?.[getAppConfigFileName(env)] };
 }

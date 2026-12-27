@@ -16,8 +16,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@celeris/types": "workspace:*",
-    "@celeris/utils": "workspace:*",
+    "@celeris/core": "workspace:*",
     "@vitejs/plugin-vue": "catalog:",
     "@vitejs/plugin-vue-jsx": "catalog:",
     "rollup-plugin-visualizer": "catalog:",
