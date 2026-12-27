@@ -2,10 +2,6 @@
   "rewrites": [
     {
       "source": "/api",
-      "destination": "https://celeris-web-api.vercel.app"
-    },
-    {
-      "source": "/api/",
       "destination": "https://celeris-web-api.vercel.app/"
     },
     {
@@ -13,22 +9,13 @@
       "destination": "https://celeris-web-api.vercel.app/:match*"
     },
     {
-      "source": "/:path*",
+      "source": "/((?!api/|assets/).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/(.*).(png|jpg|jpeg|gif|webp|svg|ico)$",
+      "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
