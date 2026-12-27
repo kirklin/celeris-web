@@ -24,7 +24,10 @@ export function openWindow(url: string, { target = "_blank", features = "noopene
 export function copyToClipboard(text: string, onSuccess?: (text?: any) => void, onError?: (error?: any) => void) {
   // Try to use the navigator.clipboard.writeText method
   // 尝试使用navigator.clipboard.writeText方法
-  void navigator.clipboard.writeText(text).then(() => {
+  // `navigator.clipboard` 只存在于安全上下文（https 或 localhost）
+  // `navigator.clipboard` only exists in secure contexts (https or localhost)
+  const write = navigator.clipboard?.writeText(text) ?? Promise.reject(new Error("The Clipboard API is not available"));
+  void write.then(() => {
     // Log the success message with the copied content
     // 记录成功信息和复制的内容
     logger.info("Copy Success", field("Content:", text));

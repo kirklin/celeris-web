@@ -26,16 +26,17 @@ defineProps({
 extend([a11yPlugin]);
 
 const message = useMessage();
+const { t } = useI18n();
 
 // Copy color value to clipboard
 function copyColorValue(hex: string) {
   copyToClipboard(
     hex,
     () => {
-      message.success(`Color value ${hex} has been copied to clipboard`);
+      message.success(t("page.palette.copySuccess", { color: hex }));
     },
-    (error) => {
-      message.error(`Failed to copy color value ${hex} to clipboard: ${error}`);
+    () => {
+      message.error(t("page.palette.copyError", { color: hex }));
     },
   );
 }

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { copyToClipboard } from "@celeris/utils";
 import PageWrapper from "~/component/PageWrapper/src/PageWrapper.vue";
 
 defineOptions({
@@ -8,7 +9,11 @@ const { t } = useI18n();
 const message = useMessage();
 const source = ref("");
 function handleCopy() {
-  message.success(t("page.copyDirective.copySuccess"));
+  copyToClipboard(
+    source.value,
+    () => message.success(t("page.copyDirective.copySuccess")),
+    () => message.error(t("page.copyDirective.copyError")),
+  );
 }
 </script>
 
@@ -17,7 +22,7 @@ function handleCopy() {
     <NCard :title="t('page.copyDirective.copyDirective')">
       <NInputGroup>
         <NInput v-model:value="source" :placeholder="t('page.copyDirective.copyPlaceholder')" />
-        <NButton v-copy="source" type="primary" @click="handleCopy">
+        <NButton type="primary" :disabled="!source" @click="handleCopy">
           {{ t("page.copyDirective.copy") }}
         </NButton>
       </NInputGroup>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { copyToClipboard } from "@celeris/utils";
 import { useDesignStore } from "~/store/modules/design";
 
 defineOptions({
@@ -8,18 +9,16 @@ const { t } = useI18n();
 const message = useMessage();
 const designStore = useDesignStore();
 
-const dataClipboardText = ref(getSettingJson());
-
-function getSettingJson() {
-  return JSON.stringify(designStore.$state);
-}
-
 function handleResetSetting() {
   designStore.resetDesignState();
   message.success(t("layouts.header.themeConfig.message.resetConfigSuccess"));
 }
 function handleCopySetting() {
-  message.success(t("layouts.header.themeConfig.message.copyConfigSuccess"));
+  copyToClipboard(
+    JSON.stringify(designStore.$state),
+    () => message.success(t("layouts.header.themeConfig.message.copyConfigSuccess")),
+    () => message.error(t("layouts.header.themeConfig.message.copyConfigError")),
+  );
 }
 </script>
 
@@ -28,11 +27,9 @@ function handleCopySetting() {
     {{ t('layouts.header.themeConfig.title') }}
   </NDivider>
   <NSpace vertical>
-    <div v-copy="dataClipboardText">
-      <NButton type="primary" :block="true" @click="handleCopySetting">
-        {{ t('layouts.header.themeConfig.copyConfigButton') }}
-      </NButton>
-    </div>
+    <NButton type="primary" :block="true" @click="handleCopySetting">
+      {{ t('layouts.header.themeConfig.copyConfigButton') }}
+    </NButton>
     <NButton type="warning" :block="true" @click="handleResetSetting">
       {{ t('layouts.header.themeConfig.resetConfigButton') }}
     </NButton>
