@@ -27,10 +27,13 @@ export function listenToRouteChange(
   callback: (route: RouteLocationNormalized) => void,
   immediate = true,
 ) {
-  // 注册回调函数
+  // 注册回调函数，组件卸载时自动移除
   emitter.on(key, callback);
+  const stop = () => emitter.off(key, callback);
+  getCurrentScope() && onScopeDispose(stop);
   // 如果立即执行，则调用回调函数并传入最近一次切换的标签页
   immediate && lastTab && callback(lastTab);
+  return stop;
 }
 
 // 移除监听器
