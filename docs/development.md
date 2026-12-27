@@ -8,7 +8,7 @@
 apps/admin/          the admin app
   src/app/           startup, routes, guards and the layout
   src/features/      one folder per feature, with its pages, routes and texts
-  src/stores/        login, access, settings and tabs
+  src/stores/        login, access, settings, tabs and the data several features share
   src/shared/        what every feature uses
 services/admin/      the mock API
 packages/
@@ -102,6 +102,10 @@ Add an endpoint to `packages/api` together with its types. Pages load data with 
 ```ts
 const { data, isPending } = useQuery(api.queries.dataOverview());
 ```
+
+Data that several features share, such as members, messages and approvals, belongs in `src/stores/` and is loaded with `useSharedQuery`. A change made in one place then shows up on every page and in the menu counts.
+
+The mock API stores nothing, so a reload brings the original data back. Texts in its data are written as `text("中文", "English")`, and `createLocalizedResponse` returns the one for the current language. `CURRENT_USER_ID` and `CURRENT_USER_NAME` stand for the account that is logged in.
 
 ## Theme
 

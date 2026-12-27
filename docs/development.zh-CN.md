@@ -8,7 +8,7 @@
 apps/admin/          后台应用
   src/app/           启动、路由、守卫和布局
   src/features/      每个功能一个目录，包含页面、路由和文案
-  src/stores/        登录、权限、设置和标签页
+  src/stores/        登录、权限、设置、标签页，以及多个功能共用的数据
   src/shared/        各功能共用的内容
 services/admin/      mock 接口
 packages/
@@ -102,6 +102,10 @@ graph LR
 ```ts
 const { data, isPending } = useQuery(api.queries.dataOverview());
 ```
+
+多个功能共用的数据放在 `src/stores/` 中，例如成员、消息和审批，通过 `useSharedQuery` 获取。任意一处修改后，其他页面和菜单上的数字会同步更新。
+
+mock 接口不保存修改，刷新页面后恢复初始数据。数据中的文案用 `text("中文", "English")` 编写，由 `createLocalizedResponse` 按界面语言返回；`CURRENT_USER_ID` 和 `CURRENT_USER_NAME` 代表当前登录的账号。
 
 ## 主题
 
