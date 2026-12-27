@@ -167,7 +167,7 @@ export const usePermissionStore = defineStore(APP_PERMISSION_STORE_ID, {
           // Remove routes with meta.shouldIgnoreRoute = true
           routes = filterTree(routes, routeFilterIgnore);
           routes = routes.filter(routeFilterIgnore);
-          // Sort menu items by meta.orderNo
+          // Sort menu items by meta.orderNumber
           menuList.sort((a, b) => {
             return (Number(a.meta?.orderNumber) || 0) - (Number(b.meta?.orderNumber) || 0);
           });
