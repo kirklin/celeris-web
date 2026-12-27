@@ -4,6 +4,13 @@ import { EXCEPTION_COMPONENT, getParentLayout, IFRAME, LAYOUT } from "~/router/c
 
 type DynamicPagesModules = Record<string, () => Promise<Recordable>>;
 
+// Every match becomes a separate file in the build, so the components a page is made of are left out
+// 每个匹配项都会单独打包成一个文件，因此排除组成页面的子组件
+const pageModules: DynamicPagesModules = import.meta.glob<{ default: any }>([
+  "../../pages/**/*.{vue,tsx}",
+  "!../../pages/*/**/components/**",
+]);
+
 const layoutMap = new Map<string, () => Promise<typeof import("*.vue")>>();
 layoutMap.set("LAYOUT", LAYOUT);
 layoutMap.set("IFRAME", IFRAME);
@@ -18,7 +25,7 @@ interface BackendRouteRecordRaw extends Omit<RouteRecordRaw, "component"> {
  * @param routes 路由配置项
  * @param dynamicPagesModules 动态路由模块
  */
-function asyncImportRoute(routes: BackendRouteRecordRaw[] | RouteRecordRaw[], dynamicPagesModules: DynamicPagesModules = import.meta.glob<{ default: any }>("../../pages/**/*.{vue,tsx}")) {
+function asyncImportRoute(routes: BackendRouteRecordRaw[] | RouteRecordRaw[], dynamicPagesModules: DynamicPagesModules = pageModules) {
   if (!routes) {
     return;
   }
