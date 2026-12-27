@@ -9,11 +9,7 @@
 
 ## Introduction
 
-Celeris Web is a free and open-source front-end development framework that utilizes the latest technologies, including Vue 3, Vite, and TypeScript. Its monorepo approach makes it easy to manage dependencies and collaborate on multiple projects, providing developers with a comprehensive solution for building modern web applications.
-
-Whether you're a seasoned developer or just starting out, Celeris Web offers a streamlined front-end development process that leverages the latest tools and techniques.
-
-Get started with celeris-web today and experience a highly streamlined front-end development process that harnesses the power of the latest technologies, including cutting-edge natural language processing capabilities.
+Celeris Web is a free and open-source admin template built with Vue 3, Vite and TypeScript in a pnpm monorepo.
 
 ## Documentation
 
@@ -21,15 +17,15 @@ Get started with celeris-web today and experience a highly streamlined front-end
 
 ## Features
 
-- ⚡ [Lightning fast](https://github.com/kirklin/celeris-web#readme): Built with Vue 3, Vite, and pnpm 🔥
+- ⚡ [Lightning fast](https://github.com/kirklin/celeris-web#readme): Built with Vue 3, Vite 8, and pnpm 🔥
 - 💪 [Strongly typed](https://www.typescriptlang.org/): Uses TypeScript 💻
 - 📂 [Monorepo approach](https://en.wikipedia.org/wiki/Monorepo): Makes it easy to manage dependencies and collaborate on multiple projects 🤝
 - 🔥 [Latest syntax](https://github.com/vuejs/rfcs/pull/227): Uses the new <script setup> syntax 🆕
 - 📦 [Components auto importing](https://github.com/kirklin/celeris-web/blob/master/packages/shared/vite/src/plugins/unpluginVueComponets.ts): Automatically imports components 🚚
 - 📥 [APIs auto importing](https://github.com/kirklin/celeris-web/blob/master/packages/shared/vite/src/plugins/unpluginAutoImport.ts): Uses unplugin-auto-import to directly import Composition API and others 📨
-- 💡 [Official router](https://router.vuejs.org/): Uses Vue Router v4 🛣️
+- 💡 [Official router](https://router.vuejs.org/): Uses Vue Router v5 🛣️
 - 🎉 [Loading feedback](https://github.com/rstacruz/nprogress): Uses NProgress to provide page loading progress feedback 🔄
-- 🍍 [State management](https://pinia.esm.dev/): Uses Pinia for state management 🗃️
+- 🍍 [State management](https://pinia.vuejs.org/): Uses Pinia for state management 🗃️
 - 📜 [Chinese font preset](https://github.com/kirklin/unocss-preset-chinese): Includes a preset for Chinese fonts 🇨🇳
 - 🌍 [I18n ready](https://github.com/kirklin/celeris-web/tree/master/packages/web/locale): Ready for internationalization with locales 🌎
 - ☁️ [Netlify ready](https://www.netlify.com/): Zero-config deployment on Netlify ☁️
@@ -42,7 +38,7 @@ Get started with celeris-web today and experience a highly streamlined front-end
 
 - 🌪️ [WebStorm](https://www.jetbrains.com/webstorm/)
 - 💻 [VSCode](https://code.visualstudio.com/)
-- 💡 [Volar](https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.volar)
+- 💡 [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar)
 
 ### [packages](packages) dependency relationship
 
@@ -61,38 +57,25 @@ Get started with celeris-web today and experience a highly streamlined front-end
    admin --> styles
    admin --> types
    admin --> utils
-   assets
-   components
    components --> assets
    components --> ca-components
    components --> constants
-   components --> styles
    components --> types
    components --> utils
-   ca-components
-   ca-components --> constants
-   ca-components --> utils
-   directives
    directives --> utils
-   hooks
-   hooks --> types
-   locale
+   hooks --> utils
    locale --> constants
-   locale --> types
+   locale --> hooks
    locale --> utils
-   request
    request --> constants
    request --> locale
    request --> types
    request --> utils
-   types
    types --> constants
-   utils
+   utils --> constants
    utils --> types
-   admin-api
    admin-api --> constants
    admin-api --> types
-
 ```
 
 To update the diagram above edit the README file and open a new PR with the changes.
@@ -180,12 +163,20 @@ pnpm i
 
 ## Usage
 
+Requires Node.js 22.22.1+, 24.11+ or 26+, and pnpm.
+
 ### Development
 
-Just run and visit http://localhost:8888
+Start the app and the mock API, then visit http://localhost:8888
 
 ```bash
 pnpm run dev
+```
+
+Most packages are used from their `dist`. When you change one of them, rebuild on save with
+
+```bash
+pnpm run dev:packages
 ```
 
 ### Build
@@ -196,7 +187,15 @@ To build the App, run
 pnpm run build
 ```
 
-And you will see the generated file in `dist` that ready to be served.
+The files to serve are in `apps/admin/dist`. They support Chrome and Edge 111+, Firefox 114+ and Safari 16.4+.
+
+`_app.config.js` in that folder holds the `VITE_GLOB_*` variables, so the title and API address can be changed without building again.
+
+To build and try it locally with the mock API, run
+
+```bash
+pnpm run preview
+```
 
 ### Deploy on Netlify
 
@@ -215,6 +214,8 @@ Run the image and specify port mapping with the `-p` flag.
 ```bash
 docker run --rm -it -p 8080:80 celeris-web:latest
 ```
+
+Requests to `/api` go to the demo API. Use your own with `-e API_UPSTREAM=https://api.example.com`.
 
 ## Star History
 

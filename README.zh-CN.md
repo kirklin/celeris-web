@@ -9,11 +9,7 @@
 
 ## 简介
 
-Celeris Web是一个免费开源的前端开发框架，采用最新的技术，包括Vue 3、Vite和TypeScript。其monorepo方法使得依赖管理和多个项目的协作变得轻松，为开发人员提供了构建现代Web应用程序的全面解决方案。
-
-无论您是经验丰富的开发人员还是刚刚入门，Celeris Web都提供了一个简化的前端开发流程，利用最新的工具和技术。
-
-立即开始使用Celeris Web，并体验高度简化的前端开发流程，利用最新技术和高效的开发工具。
+Celeris Web 是一个免费开源的后台管理模板，基于 Vue 3、Vite 和 TypeScript，使用 pnpm monorepo 组织代码。
 
 ## 文档
 
@@ -21,15 +17,15 @@ Celeris Web是一个免费开源的前端开发框架，采用最新的技术，
 
 ## 特点
 
-- ⚡ [闪电般快速](https://github.com/kirklin/celeris-web#readme)：使用Vue 3，Vite和pnpm构建 🔥
+- ⚡ [闪电般快速](https://github.com/kirklin/celeris-web#readme)：使用Vue 3，Vite 8和pnpm构建 🔥
 - 💪 [强类型](https://www.typescriptlang.org/)：使用TypeScript 💻
 - 📂 [单库存储](https://en.wikipedia.org/wiki/Monorepo)：易于管理依赖项和协作多个项目 🤝
 - 🔥 [最新语法](https://github.com/vuejs/rfcs/pull/227)：使用新的< script setup >语法 🆕
 - 📦 [自动导入组件](https://github.com/kirklin/celeris-web/blob/master/packages/shared/vite/src/plugins/unpluginVueComponets.ts)：自动导入组件 🚚
 - 📥 [自动导入API](https://github.com/kirklin/celeris-web/blob/master/packages/shared/vite/src/plugins/unpluginAutoImport.ts)：使用unplugin-auto-import直接导入Composition API和其他API 📨
-- 💡 [官方路由器](https://router.vuejs.org/)：使用Vue Router v4 🛣️
+- 💡 [官方路由器](https://router.vuejs.org/)：使用Vue Router v5 🛣️
 - 🎉 [加载反馈](https://github.com/rstacruz/nprogress)：使用NProgress提供页面加载进度反馈 🔄
-- 🍍 [状态管理](https://pinia.esm.dev/)：使用Pinia进行状态管理 🗃️
+- 🍍 [状态管理](https://pinia.vuejs.org/)：使用Pinia进行状态管理 🗃️
 - 📜 [中文字体预设](https://github.com/kirklin/unocss-preset-chinese)：包含中文字体预设 🇨🇳
 - 🌍 [国际化就绪](https://github.com/kirklin/celeris-web/tree/master/packages/web/locale)：具备使用本地化的国际化功能 🌎
 - ☁️ [Netlify准备就绪](https://www.netlify.com/)：在Netlify上零配置部署 ☁️
@@ -42,7 +38,7 @@ Celeris Web是一个免费开源的前端开发框架，采用最新的技术，
 
 - 🌪️ [WebStorm](https://www.jetbrains.com/webstorm/)
 - 💻 [VSCode](https://code.visualstudio.com/)
-- 💡 [Volar](https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.volar)
+- 💡 [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar)
 
 ### [packages](packages)的依赖关系
 
@@ -61,35 +57,23 @@ Celeris Web是一个免费开源的前端开发框架，采用最新的技术，
    admin --> styles
    admin --> types
    admin --> utils
-   assets
-   components
    components --> assets
    components --> ca-components
    components --> constants
-   components --> styles
    components --> types
    components --> utils
-   ca-components
-   ca-components --> constants
-   ca-components --> utils
-   directives
    directives --> utils
-   hooks
-   hooks --> types
-   locale
+   hooks --> utils
    locale --> constants
-   locale --> types
+   locale --> hooks
    locale --> utils
-   request
    request --> constants
    request --> locale
    request --> types
    request --> utils
-   types
    types --> constants
-   utils
+   utils --> constants
    utils --> types
-   admin-api
    admin-api --> constants
    admin-api --> types
 ```
@@ -181,12 +165,20 @@ pnpm i
 
 ## 使用
 
+需要 Node.js 22.22.1+、24.11+ 或 26+，以及 pnpm。
+
 ### 开发
 
-只需要执行以下命令就可以在 http://localhost:8888 中看到
+启动应用和 mock 接口，然后访问 http://localhost:8888
 
 ```bash
 pnpm run dev
+```
+
+大部分包使用的是构建后的 `dist`。修改这些包时，用以下命令在保存后自动重新构建
+
+```bash
+pnpm run dev:packages
 ```
 
 ### 构建
@@ -197,7 +189,15 @@ pnpm run dev
 pnpm run build
 ```
 
-然后你会看到用于发布的 `dist` 文件夹被生成。
+产物在 `apps/admin/dist`，支持 Chrome 和 Edge 111+、Firefox 114+、Safari 16.4+。
+
+其中的 `_app.config.js` 保存了所有 `VITE_GLOB_*` 变量，修改标题或接口地址时无需重新构建。
+
+在本地构建并配合 mock 接口预览
+
+```bash
+pnpm run preview
+```
 
 ### 部署到 Netlify
 
@@ -216,6 +216,8 @@ docker buildx build . -t celeris-web:latest
 ```bash
 docker run --rm -it -p 8080:80 celeris-web:latest
 ```
+
+`/api` 请求默认转发到演示接口，可用 `-e API_UPSTREAM=https://api.example.com` 换成自己的。
 
 ## Star History
 
