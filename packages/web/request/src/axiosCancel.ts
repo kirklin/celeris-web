@@ -1,60 +1,58 @@
 import type { AxiosRequestConfig } from "axios";
 
-// 用于存储每个请求的标识和取消函数
-const pendingMap = new Map<string, AbortController>();
+// Every request in flight, so that all of them can be cancelled at once
+// 所有进行中的请求，便于一次性取消
+const pendingRequests = new Map<unknown, { key: string; controller: AbortController }>();
 
-function getPendingUrl(config: AxiosRequestConfig): string {
-  return [config.method, config.url].join("&");
+function getRequestKey({ method, url, params, data }: AxiosRequestConfig): string {
+  return [method, url, JSON.stringify(params), typeof data === "string" ? data : JSON.stringify(data)].join("&");
 }
 
 export class AxiosCanceler {
   /**
-   * 添加请求
-   * @param config 请求配置
+   * 登记请求；`shouldCancelDuplicates` 为 true 时先取消相同的请求
+   * Track a request, cancelling identical ones first when `shouldCancelDuplicates` is true
    */
-  public addPending(config: AxiosRequestConfig): void {
-    this.removePending(config);
-    const url = getPendingUrl(config);
+  public addPending(config: AxiosRequestConfig, shouldCancelDuplicates = false): void {
+    if (config.signal) {
+      // The caller controls the cancellation of this request
+      // 由调用方自行控制取消
+      return;
+    }
+    const key = getRequestKey(config);
+    if (shouldCancelDuplicates) {
+      pendingRequests.forEach((pending, signal) => {
+        if (pending.key === key) {
+          pending.controller.abort();
+          pendingRequests.delete(signal);
+        }
+      });
+    }
     const controller = new AbortController();
-    config.signal = config.signal || controller.signal;
-    if (!pendingMap.has(url)) {
-      // 如果当前请求不在等待中，将其添加到等待中
-      pendingMap.set(url, controller);
+    config.signal = controller.signal;
+    pendingRequests.set(controller.signal, { key, controller });
+  }
+
+  /**
+   * 请求结束后移除登记，不会取消请求
+   * Stop tracking a finished request, without cancelling it
+   */
+  public removePending(config?: AxiosRequestConfig): void {
+    if (config?.signal && pendingRequests.delete(config.signal)) {
+      config.signal = undefined;
     }
   }
 
   /**
-   * 清除所有等待中的请求
+   * 取消所有进行中的请求
+   * Cancel every request in flight
    */
   public removeAllPending(): void {
-    pendingMap.forEach((abortController) => {
-      if (abortController) {
-        abortController.abort();
-      }
-    });
+    pendingRequests.forEach(({ controller }) => controller.abort());
     this.reset();
   }
 
-  /**
-   * 移除请求
-   * @param config 请求配置
-   */
-  public removePending(config: AxiosRequestConfig): void {
-    const url = getPendingUrl(config);
-    if (pendingMap.has(url)) {
-      // 如果当前请求在等待中，取消它并将其从等待中移除
-      const abortController = pendingMap.get(url);
-      if (abortController) {
-        abortController.abort(url);
-      }
-      pendingMap.delete(url);
-    }
-  }
-
-  /**
-   * 重置
-   */
   public reset(): void {
-    pendingMap.clear();
+    pendingRequests.clear();
   }
 }

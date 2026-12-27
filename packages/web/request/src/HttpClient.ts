@@ -1,15 +1,15 @@
 import type { AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from "axios";
 import type { CreateAxiosOptions } from "./axiosTransform";
 import type { RequestOptions, RequestResult } from "./types";
-import { ContentTypeConstants, RequestConstants } from "@celeris/constants";
+import { RequestConstants } from "@celeris/constants";
 import { cloneDeep, deepMerge } from "@celeris/utils";
 import axios from "axios";
-import qs from "qs";
 import { AxiosCanceler } from "./axiosCancel";
 
 export class HttpClient {
   private instance: AxiosInstance;
-  private readonly options: CreateAxiosOptions;
+  private options: CreateAxiosOptions;
+  private readonly canceler = new AxiosCanceler();
 
   constructor(options: CreateAxiosOptions) {
     this.options = options;
@@ -24,13 +24,6 @@ export class HttpClient {
     return this.instance;
   }
 
-  /**
-   * @description:  Create axios instance
-   */
-  private createAxios(config: CreateAxiosOptions): void {
-    this.instance = axios.create(config);
-  }
-
   private getTransform() {
     const { transform } = this.options;
     return transform;
@@ -40,10 +33,9 @@ export class HttpClient {
    * @description: Reconfigure axios
    */
   configAxios(config: CreateAxiosOptions) {
-    if (!this.instance) {
-      return;
-    }
-    this.createAxios(config);
+    this.options = config;
+    this.instance = axios.create(config);
+    this.setupInterceptors();
   }
 
   /**
@@ -65,19 +57,16 @@ export class HttpClient {
       return;
     }
 
-    const axiosCanceler = new AxiosCanceler();
-
     // 请求拦截器
     instance.interceptors.request.use(
       (config: InternalAxiosRequestConfig) => {
-        // If cancel repeat request is turned on, then cancel repeat request is prohibited
-        const { requestOptions } = this.options;
-        const ignoreCancel = requestOptions?.shouldIgnoreAbortController ?? true;
-
-        !ignoreCancel && axiosCanceler.addPending(config);
+        // Options passed to a single request win over the ones of the instance
+        // 单个请求传入的选项优先于实例的选项
+        const requestOptions = (config as CreateAxiosOptions).requestOptions ?? this.options.requestOptions;
+        this.canceler.addPending(config, !(requestOptions?.shouldIgnoreAbortController ?? true));
 
         if (transform.requestInterceptors) {
-          return transform.requestInterceptors(config, this.options) || config;
+          return transform.requestInterceptors(config, { ...this.options, requestOptions }) || config;
         }
         return config;
       },
@@ -92,38 +81,20 @@ export class HttpClient {
     // 响应拦截器
     instance.interceptors.response.use(
       (response: AxiosResponse) => {
-        response && axiosCanceler.removePending(response.config);
+        this.canceler.removePending(response.config);
         if (transform.responseInterceptors) {
           return transform.responseInterceptors(response) || response;
         }
         return response;
       },
       (error: Error) => {
+        this.canceler.removePending((error as AxiosError).config);
         if (transform.responseInterceptorsError) {
-          return transform.responseInterceptorsError(error, this.instance);
+          return transform.responseInterceptorsError(error, instance);
         }
         return Promise.reject(error);
       },
     );
-  }
-
-  // support form-data
-  supportFormData(config: AxiosRequestConfig): AxiosRequestConfig {
-    const headers = config.headers || this.options.headers;
-    const contentType = headers?.["Content-Type"] || headers?.["content-type"];
-
-    if (
-      contentType !== ContentTypeConstants.FORM_URLENCODED
-      || !Reflect.has(config, "data")
-      || config.method?.toUpperCase() === RequestConstants.GET
-    ) {
-      return config;
-    }
-
-    return {
-      ...config,
-      data: qs.stringify(config.data, { arrayFormat: "brackets" }),
-    };
   }
 
   get<T = any>(
@@ -170,33 +141,13 @@ export class HttpClient {
     }
     conf.requestOptions = opt;
 
-    conf = this.supportFormData(conf);
-
-    return new Promise((resolve, reject) => {
-      this.instance
-        .request<any, AxiosResponse<RequestResult>>(conf)
-        .then((res: AxiosResponse<RequestResult>) => {
-          if (transform.afterResponse) {
-            try {
-              const ret = transform.afterResponse(res, opt);
-              resolve(ret);
-            } catch (err) {
-              reject(err || new Error("request error!"));
-            }
-            return;
-          }
-          resolve(res as unknown as Promise<T>);
-        })
-        .catch((error: Error | AxiosError) => {
-          if (transform.onRequestError) {
-            reject(transform.onRequestError(error, opt));
-            return;
-          }
-          if (axios.isAxiosError(error)) {
-            // rewrite error message from axios in here
-          }
-          reject(error);
-        });
-    });
+    return this.instance
+      .request<any, AxiosResponse<RequestResult>>(conf)
+      .then(
+        res => transform.afterResponse ? transform.afterResponse(res, opt) : res,
+        (error: Error) => {
+          throw transform.onRequestError ? transform.onRequestError(error, opt) : error;
+        },
+      );
   }
 }

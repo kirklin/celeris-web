@@ -1,4 +1,4 @@
-import type { MessageMode } from "@celeris/request";
+import type { MessageMode } from "./src/types";
 
 export interface HttpRequestOptions {
   errorMessageHandler: (message: string, mode?: MessageMode) => void;

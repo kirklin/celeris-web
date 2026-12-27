@@ -50,10 +50,10 @@ export abstract class AxiosTransform {
   afterResponse?(response: AxiosResponse | AxiosResponse<RequestResult>, options: RequestOptions): any;
 
   /**
-   * A function that is called when an error occurs during the request. It can handle the error as needed.
-   * 在请求期间发生错误时调用的函数。它可以根据需要处理错误。
+   * A function that is called when an error occurs during the request. The returned error is the one the caller receives.
+   * 在请求期间发生错误时调用的函数。调用方收到的就是它返回的错误。
    */
-  onRequestError?(error: Error, options: RequestOptions): any;
+  onRequestError?(error: Error, options: RequestOptions): Error;
 
   /**
    * A function that is called before a request interceptors is executed. It can modify the request configuration as needed.

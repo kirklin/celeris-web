@@ -10,8 +10,8 @@ export function joinTimestamp<T extends boolean>(
 export function joinTimestamp(join: boolean, restful = false): string | object {
   return join
     ? restful
-      ? `?_t=${new Date().getTime()}`
-      : { _t: new Date().getTime() }
+      ? `?_t=${Date.now()}`
+      : { _t: Date.now() }
     : restful
       ? ""
       : {};
