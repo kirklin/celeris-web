@@ -12,6 +12,7 @@ minimumReleaseAgeExclude:
   - vue-i18n@11.7.0
   - vue-tsc@3.4.5
 
+trustPolicy: off
 strictPeerDependencies: false
 shellEmulator: true
 
