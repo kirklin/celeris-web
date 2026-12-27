@@ -1,0 +1,160 @@
+/*
+ * The theme for Tailwind CSS 4. Import it after `tailwindcss/theme.css`.
+ * 用于 Tailwind CSS 4 的主题，在 `tailwindcss/theme.css` 之后引入。
+ */
+
+/* Dark mode follows the class on <html>, which the app sets */
+/* 深色模式取决于 <html> 上的类名，由应用设置 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * The default colours. `createThemeTokens` is where they come from, a test keeps both in step.
+ * 默认颜色，由 `createThemeTokens` 计算得出，并通过测试保证两者一致。
+ */
+:root {
+  /* tokens:light */
+  --frame: #e1e6f2;
+  --panel: #ffffff;
+  --sunken: #f5f6f7;
+  --popover: #ffffff;
+  --foreground: #1f2329;
+  --muted-foreground: #575d66;
+  --subtle-foreground: #8f959e;
+  --border: #e4e6e9;
+  --input: #d0d3d6;
+  --hover: rgba(31, 35, 41, 0.06);
+  --primary: #165dff;
+  --primary-hover: #4080ff;
+  --primary-pressed: #0940d9;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgba(22, 93, 255, 0.1);
+  --link: #114eec;
+  --success: #00a327;
+  --warning: #f07300;
+  --error: #e63535;
+  --info: #6b7785;
+  /* tokens:end */
+}
+
+.dark {
+  /* tokens:dark */
+  --frame: #101119;
+  --panel: #1b1b1c;
+  --sunken: #242425;
+  --popover: #29292a;
+  --foreground: #ebebeb;
+  --muted-foreground: #a6a6a6;
+  --subtle-foreground: #757575;
+  --border: #343435;
+  --input: #4a4a4b;
+  --hover: rgba(255, 255, 255, 0.08);
+  --primary: #316fff;
+  --primary-hover: #69a0ff;
+  --primary-pressed: #165dff;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgba(49, 111, 255, 0.24);
+  --link: #69a0ff;
+  --success: #27c346;
+  --warning: #ff9626;
+  --error: #f76560;
+  --info: #7e8894;
+  /* tokens:end */
+}
+
+@theme inline {
+  --color-frame: var(--frame);
+  --color-panel: var(--panel);
+  --color-sunken: var(--sunken);
+  --color-popover: var(--popover);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-hover: var(--hover);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+
+  /* Admin pages show a lot at once, so the text is a little smaller than usual */
+  /* 后台页面内容较密，字号比常规略小 */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.54;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.57;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.33;
+
+  /* Nothing is bolder than 500, the hierarchy comes from size and colour */
+  /* 最粗只到 500，层次靠字号和颜色区分 */
+  --font-weight-medium: 500;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC",
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+
+  /* Small for controls, medium for boxes, large for the content panel */
+  /* 控件用小圆角，方框用中圆角，内容面板用大圆角 */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    font-size: 16px;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--frame);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.57;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+}

@@ -676,6 +676,31 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
 
+  packages/theme:
+    dependencies:
+      '@kirklin/palette':
+        specifier: 'catalog:'
+        version: 0.2.1
+      colord:
+        specifier: 'catalog:'
+        version: 2.14.1
+    devDependencies:
+      '@celeris/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.13(@vue/language-core@3.4.5)(tsx@4.23.16)(typescript@7.1.2)(vue-tsc@3.4.5(typescript@7.1.2))
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+
   packages/web/CAComponents:
     devDependencies:
       naive-ui:

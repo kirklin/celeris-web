@@ -19,6 +19,7 @@ shellEmulator: true
 packages:
   - packages/config
   - packages/core
+  - packages/theme
   - packages/web/*
   - apps/*
   - services/*
