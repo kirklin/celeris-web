@@ -1,14 +1,15 @@
 {
   "examples": {
+    "title": "Examples",
     "table": {
       "title": "Tables",
-      "basic": "Basic table",
-      "pagination": "Paginated table",
+      "description": "Plain and paginated tables",
+      "basic": "Basic",
+      "pagination": "Paginated",
       "input": "User input",
       "expected": "Expected reply",
       "status": "Result",
       "search": "Search test cases",
-      "total": "{count} in total",
       "passed": "Passed",
       "failed": "Failed",
       "inputNumber": "User input {number}",
@@ -34,22 +35,6 @@
           "input": "What is artificial intelligence?",
           "expected": "Explains it in plain words with an example"
         },
-        "book": {
-          "input": "Recommend a novel",
-          "expected": "Gives the title, the author and a reason"
-        },
-        "sky": {
-          "input": "Why is the sky blue?",
-          "expected": "Explains how air scatters blue light"
-        },
-        "backup": {
-          "input": "How do I back up my files?",
-          "expected": "Covers a local copy and a cloud copy"
-        },
-        "cook": {
-          "input": "Any cooking tips?",
-          "expected": "Lists three to five useful tips"
-        },
         "hobby": {
           "input": "Do you have hobbies?",
           "expected": "Says it is an AI without hobbies"
@@ -58,31 +43,40 @@
     },
     "palette": {
       "title": "Palettes",
-      "hint": "Every color comes with 10 shades. Click one to copy it."
+      "description": "10 shades from a single color",
+      "hint": "Click a shade to copy it"
+    },
+    "icon": {
+      "title": "Icons",
+      "description": "One family, drawn on one grid",
+      "hint": "Click an icon to copy its class",
+      "search": "Search icons"
     },
     "directive": {
       "title": "Directives",
+      "description": "Copy and ripple",
       "copy": "Copy",
-      "copyHint": "Add v-copy to a button to copy a text when it’s clicked.",
+      "copyHint": "Add v-copy to a button to copy a text when it’s clicked",
       "copyPlaceholder": "Text to copy",
       "ripple": "Ripple",
-      "rippleHint": "Add v-ripple to an element to spread a ripple from where it’s clicked.",
+      "rippleHint": "Add v-ripple to an element to spread a ripple from where it’s clicked",
       "rippleOnPanel": "Click to see the ripple",
       "rippleOnColor": "Click to see the ripple"
     },
     "result": {
       "title": "Results",
+      "description": "After a success or a failure",
       "success": "Success",
       "fail": "Failure",
       "successTitle": "Submitted",
-      "successHint": "Your content was created and is waiting for review.",
+      "successHint": "Your content was created and is waiting for review",
       "content": "Content",
       "contentValue": "Product introduction",
       "creator": "Created by",
-      "creatorValue": "General assistant",
+      "creatorValue": "AI assistant",
       "createdAt": "Created at",
       "failTitle": "Couldn’t submit",
-      "failHint": "Check these and try again.",
+      "failHint": "Check these and try again",
       "reasons": {
         "network": {
           "title": "You’re offline",
@@ -92,13 +86,40 @@
           "title": "Too long",
           "solution": "Keep it under 2,000 characters"
         }
-      }
+      },
+      "state": "Result"
     },
-    "frame": {
-      "title": "Websites",
-      "viteEmbedded": "Vite docs (embedded)",
-      "viteExternal": "Vite docs (new tab)",
-      "githubExternal": "GitHub (new tab)"
+    "embedded": {
+      "title": "Embedded site",
+      "description": "Another site inside the app"
+    },
+    "external": {
+      "title": "External link",
+      "description": "Opens in a new browser tab"
+    },
+    "permission": {
+      "title": "Permissions",
+      "description": "Pages and buttons by role",
+      "mode": "Mode",
+      "frontendMode": "Frontend",
+      "backendMode": "Backend",
+      "frontendHint": "Pages and buttons depend on the role",
+      "backendHint": "The server sends the pages and codes, and the menu follows",
+      "role": "Role",
+      "codes": "Codes",
+      "pageAccess": "Pages",
+      "adminPage": "Admin page",
+      "userPage": "User page",
+      "open": "Open",
+      "noAccess": "No access",
+      "rolePageHint": "Other roles get a “not found” page at this address",
+      "buttonAccess": "Buttons",
+      "visibleTo": "Visible to {role}",
+      "visibleWith": "Visible with {code}",
+      "byComponent": "Component",
+      "byFunction": "Function",
+      "byDirective": "Directive",
+      "byDirectiveHint": "Only checked when a button appears, so it doesn’t follow a new role"
     }
   }
 }

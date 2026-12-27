@@ -1,149 +1,123 @@
 import type { AppPage } from "~/shared/pages";
-import { GITHUB_URL, VITE_DOCS_CN_URL, VITE_DOCS_URL } from "./links";
+import { RoleConstants } from "@celeris/api/model";
+import { GITHUB_URL, VITE_DOCS_URL } from "./links";
 
+const GALLERY_PATH = "/examples/index";
+
+// The menu has a single item for all of them, which stays highlighted while an example is open
+// 菜单中只有一项，打开任意示例时都保持高亮
 const pages: AppPage[] = [
   {
-    path: "/components",
-    name: "ComponentsRoot",
-    redirect: "/components/headlessTable/basic",
+    path: "/examples",
+    name: "ExamplesRoot",
+    redirect: GALLERY_PATH,
     meta: {
-      title: "examples.table.title",
-      icon: "icon-[ca--table]",
-      activeIcon: "icon-[ca--table-filled]",
-    },
-    children: [
-      {
-        path: "headlessTable/basic",
-        name: "HeadlessTableBasic",
-        component: () => import("./pages/TablePage.vue"),
-        meta: {
-          title: "examples.table.basic",
-        },
-      },
-      {
-        path: "headlessTable/pagination",
-        name: "HeadlessTablePagination",
-        component: () => import("./pages/TablePaginationPage.vue"),
-        meta: {
-          title: "examples.table.pagination",
-        },
-      },
-    ],
-  },
-  {
-    path: "/design",
-    name: "DesignRoot",
-    redirect: "/design/palette",
-    meta: {
-      title: "examples.palette.title",
-      icon: "icon-[ca--palette]",
-      activeIcon: "icon-[ca--palette-filled]",
+      title: "examples.title",
+      icon: "icon-[ca--code]",
+      activeIcon: "icon-[ca--code-filled]",
       shouldHideSubMenuInMenu: true,
     },
     children: [
       {
+        path: "index",
+        name: "Examples",
+        component: () => import("./pages/GalleryPage.vue"),
+        meta: {
+          title: "examples.title",
+        },
+      },
+      {
+        path: "table",
+        name: "ExampleTable",
+        component: () => import("./pages/TablePage.vue"),
+        meta: {
+          title: "examples.table.title",
+          currentActiveMenu: GALLERY_PATH,
+        },
+      },
+      {
         path: "palette",
-        name: "DesignPalette",
+        name: "ExamplePalette",
         component: () => import("./pages/PalettePage.vue"),
         meta: {
           title: "examples.palette.title",
-          icon: "icon-[ca--palette]",
-          activeIcon: "icon-[ca--palette-filled]",
-        },
-      },
-    ],
-  },
-  {
-    path: "/directive",
-    name: "DirectivesRoot",
-    redirect: "/directive/copy",
-    meta: {
-      title: "examples.directive.title",
-      icon: "icon-[ca--code]",
-      activeIcon: "icon-[ca--code-filled]",
-    },
-    children: [
-      {
-        path: "copy",
-        name: "DirectivesCopy",
-        component: () => import("./pages/CopyPage.vue"),
-        meta: {
-          title: "examples.directive.copy",
+          currentActiveMenu: GALLERY_PATH,
         },
       },
       {
-        path: "ripple",
-        name: "DirectivesRipple",
-        component: () => import("./pages/RipplePage.vue"),
+        path: "icon",
+        name: "ExampleIcon",
+        component: () => import("./pages/IconPage.vue"),
         meta: {
-          title: "examples.directive.ripple",
-        },
-      },
-    ],
-  },
-  {
-    path: "/result",
-    name: "ResultRoot",
-    redirect: "/result/success",
-    meta: {
-      title: "examples.result.title",
-      icon: "icon-[ca--success]",
-      activeIcon: "icon-[ca--success-filled]",
-    },
-    children: [
-      {
-        path: "success",
-        name: "ResultSuccess",
-        component: () => import("./pages/SuccessPage.vue"),
-        meta: {
-          title: "examples.result.success",
+          title: "examples.icon.title",
+          currentActiveMenu: GALLERY_PATH,
         },
       },
       {
-        path: "fail",
-        name: "ResultFail",
-        component: () => import("./pages/FailPage.vue"),
+        path: "directive",
+        name: "ExampleDirective",
+        component: () => import("./pages/DirectivePage.vue"),
         meta: {
-          title: "examples.result.fail",
+          title: "examples.directive.title",
+          currentActiveMenu: GALLERY_PATH,
         },
       },
-    ],
-  },
-  {
-    path: "/frame",
-    name: "Frame",
-    redirect: "/frame/vite",
-    meta: {
-      title: "examples.frame.title",
-      icon: "icon-[ca--globe]",
-      activeIcon: "icon-[ca--globe-filled]",
-    },
-    children: [
       {
-        path: "vite",
-        name: "Vite",
+        path: "result",
+        name: "ExampleResult",
+        component: () => import("./pages/ResultPage.vue"),
         meta: {
-          title: "examples.frame.viteEmbedded",
+          title: "examples.result.title",
+          currentActiveMenu: GALLERY_PATH,
+        },
+      },
+      {
+        path: "permission",
+        name: "ExamplePermission",
+        component: () => import("./pages/PermissionPage.vue"),
+        meta: {
+          title: "examples.permission.title",
+          currentActiveMenu: GALLERY_PATH,
+        },
+      },
+      {
+        path: "permission/admin",
+        name: "ExampleAdminOnly",
+        component: () => import("./pages/RoleOnlyPage.vue"),
+        meta: {
+          title: "examples.permission.adminPage",
+          currentActiveMenu: GALLERY_PATH,
+          allowedRoles: [RoleConstants.ADMIN],
+        },
+      },
+      {
+        path: "permission/user",
+        name: "ExampleUserOnly",
+        component: () => import("./pages/RoleOnlyPage.vue"),
+        meta: {
+          title: "examples.permission.userPage",
+          currentActiveMenu: GALLERY_PATH,
+          allowedRoles: [RoleConstants.USER],
+        },
+      },
+      {
+        path: "embedded",
+        name: "ExampleEmbedded",
+        meta: {
+          title: "examples.embedded.title",
+          currentActiveMenu: GALLERY_PATH,
           // Shown inside the app
           // 在应用内显示
-          iframeLink: VITE_DOCS_CN_URL,
+          iframeLink: VITE_DOCS_URL,
         },
       },
       {
-        path: "vite-external",
-        name: "ViteExternal",
+        path: "external",
+        name: "ExampleExternal",
         meta: {
-          title: "examples.frame.viteExternal",
+          title: "examples.external.title",
           // Opened in a new browser tab
           // 在浏览器新标签页中打开
-          externalLink: VITE_DOCS_URL,
-        },
-      },
-      {
-        path: "github-external",
-        name: "GitHubExternal",
-        meta: {
-          title: "examples.frame.githubExternal",
           externalLink: GITHUB_URL,
         },
       },

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { generateColorPalettes, getContrastingColor, presetPrimaryColors } from "@celeris/theme";
+import ExamplePage from "../components/ExamplePage.vue";
 
 const { t } = useI18n();
 const { copy } = useCopy();
@@ -8,7 +9,7 @@ const palettes = Object.entries(presetPrimaryColors).map(([name, color]) => ({ n
 </script>
 
 <template>
-  <PageContainer>
+  <ExamplePage>
     <PageSection :description="t('examples.palette.hint')">
       <ul class="flex flex-col gap-4">
         <li v-for="{ name, colors } in palettes" :key="name" class="items-center lg:flex">
@@ -30,5 +31,5 @@ const palettes = Object.entries(presetPrimaryColors).map(([name, color]) => ({ n
         </li>
       </ul>
     </PageSection>
-  </PageContainer>
+  </ExamplePage>
 </template>

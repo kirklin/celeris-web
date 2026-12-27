@@ -23,10 +23,10 @@ export const staticMenus: MenuItem[] = [
     orderNumber: 1,
   },
   {
-    path: "/permission/frontend",
-    title: "permission.title",
-    icon: "icon-[ca--shield]",
-    activeIcon: "icon-[ca--shield-filled]",
+    path: "/examples/index",
+    title: "examples.title",
+    icon: "icon-[ca--code]",
+    activeIcon: "icon-[ca--code-filled]",
     orderNumber: 2,
   },
 ];

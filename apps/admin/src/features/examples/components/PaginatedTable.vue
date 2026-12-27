@@ -41,35 +41,35 @@ const pagination = computed(() => table.atoms.pagination.get());
 </script>
 
 <template>
-  <PageContainer>
-    <PageSection>
-      <NInput v-model:value="keyword" :placeholder="t('examples.table.search')" clearable class="mb-3 md:max-w-64">
+  <PageSection :title="t('examples.table.pagination')">
+    <template #extra>
+      <NInput v-model:value="keyword" :placeholder="t('examples.table.search')" clearable size="small" class="md:max-w-56">
         <template #prefix>
           <CAIcon icon="icon-[ca--search]" class="text-base! text-subtle-foreground" />
         </template>
       </NInput>
-      <CATable :table="table" />
-      <NPagination
-        :page="pagination.pageIndex + 1"
-        :page-size="pagination.pageSize"
-        :page-count="table.getPageCount()"
-        :page-sizes="[10, 20, 50]"
-        :page-slot="isMobile ? 5 : 9"
-        :show-size-picker="!isMobile"
-        class="mt-4 justify-end"
-        @update:page="(page: number) => table.setPageIndex(page - 1)"
-        @update:page-size="(size: number) => table.setPageSize(size)"
-      >
-        <template v-if="!isMobile" #prefix>
-          <span class="text-muted-foreground">{{ t("examples.table.total", { count: results.length }) }}</span>
-        </template>
-        <template #prev>
-          <CAIcon icon="icon-[ca--chevron-left]" class="text-base!" />
-        </template>
-        <template #next>
-          <CAIcon icon="icon-[ca--chevron-right]" class="text-base!" />
-        </template>
-      </NPagination>
-    </PageSection>
-  </PageContainer>
+    </template>
+    <CATable :table="table" />
+    <NPagination
+      :page="pagination.pageIndex + 1"
+      :page-size="pagination.pageSize"
+      :page-count="table.getPageCount()"
+      :page-sizes="[10, 20, 50]"
+      :page-slot="isMobile ? 5 : 9"
+      :show-size-picker="!isMobile"
+      class="mt-4 justify-end"
+      @update:page="(page: number) => table.setPageIndex(page - 1)"
+      @update:page-size="(size: number) => table.setPageSize(size)"
+    >
+      <template v-if="!isMobile" #prefix>
+        <span class="text-muted-foreground">{{ t("common.total", { count: results.length }) }}</span>
+      </template>
+      <template #prev>
+        <CAIcon icon="icon-[ca--chevron-left]" class="text-base!" />
+      </template>
+      <template #next>
+        <CAIcon icon="icon-[ca--chevron-right]" class="text-base!" />
+      </template>
+    </NPagination>
+  </PageSection>
 </template>

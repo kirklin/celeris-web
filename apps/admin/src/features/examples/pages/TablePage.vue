@@ -1,31 +1,16 @@
 <script setup lang="ts">
-import type { TestCase } from "../useTestCaseColumns";
-import { tableFeatures, useTable } from "@tanstack/vue-table";
-import { useTestCaseColumns } from "../useTestCaseColumns";
+import BasicTable from "../components/BasicTable.vue";
+import ExamplePage from "../components/ExamplePage.vue";
+import PaginatedTable from "../components/PaginatedTable.vue";
 
 const { t } = useI18n();
-
-const testCases = computed<TestCase[]>(() => ["weather", "joke", "translate", "plan", "explain", "book", "sky", "backup", "cook", "hobby"].map((key, index) => ({
-  id: index + 1,
-  input: t(`examples.table.cases.${key}.input`),
-  expected: t(`examples.table.cases.${key}.expected`),
-  isPassed: key !== "hobby",
-})));
-
-const features = tableFeatures({});
-const table = useTable({
-  features,
-  columns: useTestCaseColumns<typeof features>(),
-  get data() {
-    return testCases.value;
-  },
-});
 </script>
 
 <template>
-  <PageContainer>
-    <PageSection>
-      <CATable :table="table" />
+  <ExamplePage>
+    <PageSection :title="t('examples.table.basic')">
+      <BasicTable />
     </PageSection>
-  </PageContainer>
+    <PaginatedTable />
+  </ExamplePage>
 </template>

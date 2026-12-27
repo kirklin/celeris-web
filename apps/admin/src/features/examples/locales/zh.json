@@ -1,14 +1,15 @@
 {
   "examples": {
+    "title": "示例",
     "table": {
-      "title": "表格示例",
+      "title": "表格",
+      "description": "基础表格和分页表格",
       "basic": "基础表格",
       "pagination": "分页表格",
       "input": "用户输入",
       "expected": "预期回复",
       "status": "测试结果",
       "search": "搜索测试用例",
-      "total": "共 {count} 条",
       "passed": "通过",
       "failed": "未通过",
       "inputNumber": "用户输入 {number}",
@@ -34,22 +35,6 @@
           "input": "什么是人工智能？",
           "expected": "用通俗的语言解释，并举一个例子"
         },
-        "book": {
-          "input": "推荐一本小说",
-          "expected": "给出书名、作者和推荐理由"
-        },
-        "sky": {
-          "input": "为什么天空是蓝色的？",
-          "expected": "说明空气对蓝光的散射"
-        },
-        "backup": {
-          "input": "怎么备份电脑中的文件？",
-          "expected": "给出本地和云端两种方式"
-        },
-        "cook": {
-          "input": "有哪些做饭的技巧？",
-          "expected": "列出三到五条实用技巧"
-        },
         "hobby": {
           "input": "你有爱好吗？",
           "expected": "说明自己是 AI，没有个人爱好"
@@ -58,28 +43,37 @@
     },
     "palette": {
       "title": "调色板",
-      "hint": "每种颜色自动生成 10 个色阶，点击色块即可复制"
+      "description": "由一种颜色生成 10 个色阶",
+      "hint": "点击色块即可复制颜色"
+    },
+    "icon": {
+      "title": "图标",
+      "description": "统一绘制的线性图标",
+      "hint": "点击图标即可复制类名",
+      "search": "搜索图标"
     },
     "directive": {
-      "title": "指令示例",
-      "copy": "复制指令",
+      "title": "指令",
+      "description": "复制内容和点击涟漪",
+      "copy": "复制",
       "copyHint": "在按钮上添加 v-copy，点击后复制指定内容",
       "copyPlaceholder": "请输入要复制的内容",
-      "ripple": "涟漪指令",
+      "ripple": "涟漪",
       "rippleHint": "在元素上添加 v-ripple，点击时从点击位置扩散涟漪",
       "rippleOnPanel": "点击查看涟漪",
       "rippleOnColor": "点击查看涟漪"
     },
     "result": {
       "title": "结果页",
-      "success": "成功页",
-      "fail": "失败页",
+      "description": "提交成功和提交失败",
+      "success": "成功",
+      "fail": "失败",
       "successTitle": "提交成功",
       "successHint": "内容已创建，正在等待审核",
       "content": "内容",
       "contentValue": "产品介绍文案",
       "creator": "创建者",
-      "creatorValue": "通用助手",
+      "creatorValue": "AI 助手",
       "createdAt": "创建时间",
       "failTitle": "提交失败",
       "failHint": "请根据以下原因检查后重试",
@@ -92,13 +86,40 @@
           "title": "内容过长",
           "solution": "精简到 2000 字以内后重试"
         }
-      }
+      },
+      "state": "结果"
     },
-    "frame": {
-      "title": "外部网页",
-      "viteEmbedded": "Vite 文档（内嵌）",
-      "viteExternal": "Vite 文档（外链）",
-      "githubExternal": "GitHub 仓库（外链）"
+    "embedded": {
+      "title": "内嵌网页",
+      "description": "在应用内打开其他网站"
+    },
+    "external": {
+      "title": "外部链接",
+      "description": "在浏览器新标签页中打开"
+    },
+    "permission": {
+      "title": "权限",
+      "description": "按角色显示页面和按钮",
+      "mode": "权限模式",
+      "frontendMode": "前端",
+      "backendMode": "后端",
+      "frontendHint": "页面和按钮根据角色显示",
+      "backendHint": "页面和权限码由服务器返回，左侧菜单会随之变化",
+      "role": "当前角色",
+      "codes": "权限码",
+      "pageAccess": "页面权限",
+      "adminPage": "管理员页面",
+      "userPage": "普通用户页面",
+      "open": "打开",
+      "noAccess": "无权访问",
+      "rolePageHint": "其他角色直接访问该地址时，会显示页面不存在",
+      "buttonAccess": "按钮权限",
+      "visibleTo": "{role}可见",
+      "visibleWith": "拥有 {code} 可见",
+      "byComponent": "组件",
+      "byFunction": "函数",
+      "byDirective": "指令",
+      "byDirectiveHint": "只在按钮首次显示时判断，切换角色后不会更新"
     }
   }
 }
