@@ -19,15 +19,15 @@ const { assistant, conversation, startConversation } = useChat();
 
 <template>
   <header class="flex h-14 shrink-0 items-center gap-1 border-b border-border px-3 md:px-4">
-    <CAIconButton v-if="shouldShowAssistantButton" :label="t('chat.assistants')" icon="icon-[tabler--users]" @click="$emit('openAssistants')" />
+    <CAIconButton v-if="shouldShowAssistantButton" :label="t('chat.assistants')" icon="icon-[ca--users]" @click="$emit('openAssistants')" />
     <div class="flex min-w-0 flex-1 items-center gap-3">
       <AssistantAvatar :name="assistant.name" :size="28" />
       <h1 class="truncate font-medium">
         {{ conversation?.title || assistant.name }}
       </h1>
     </div>
-    <CAIconButton :label="t('chat.newConversation')" icon="icon-[tabler--message-circle-plus]" @click="startConversation" />
+    <CAIconButton :label="t('chat.newConversation')" icon="icon-[ca--chat-plus]" @click="startConversation" />
     <ConversationMenu v-if="conversation" :conversation="conversation" />
-    <CAIconButton v-if="shouldShowInfoButton" :label="t('chat.info')" icon="icon-[tabler--layout-sidebar-right]" @click="$emit('openInfo')" />
+    <CAIconButton v-if="shouldShowInfoButton" :label="t('chat.info')" icon="icon-[ca--sidebar-right]" @click="$emit('openInfo')" />
   </header>
 </template>

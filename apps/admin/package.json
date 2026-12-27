@@ -34,8 +34,6 @@
   },
   "devDependencies": {
     "@celeris/config": "workspace:*",
-    "@iconify-json/tabler": "catalog:",
-    "@iconify/tailwind4": "catalog:",
     "echarts": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:js-api",

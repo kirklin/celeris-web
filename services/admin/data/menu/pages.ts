@@ -6,7 +6,7 @@ const dashboardPage: ServerPage = {
   redirect: "/dashboard/index",
   meta: {
     shouldHideSubMenuInMenu: true,
-    icon: "tabler:layout-dashboard",
+    icon: "ca:dashboard",
     title: "dashboard.title",
   },
   children: [
@@ -16,7 +16,7 @@ const dashboardPage: ServerPage = {
       component: "dashboard/DashboardPage",
       meta: {
         title: "dashboard.title",
-        icon: "tabler:layout-dashboard",
+        icon: "ca:dashboard",
       },
     },
   ],
@@ -28,7 +28,7 @@ const permissionPage: ServerPage = {
   redirect: "/permission/back/page",
   meta: {
     title: "permission.title",
-    icon: "tabler:shield-lock",
+    icon: "ca:shield",
     orderNumber: 15,
   },
   children: [

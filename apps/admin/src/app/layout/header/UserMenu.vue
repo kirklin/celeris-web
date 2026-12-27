@@ -14,8 +14,8 @@ const { getRoleLabel } = useRoleLabel();
 const options = computed<DropdownOption[]>(() => [
   { key: "user", type: "render", render: renderUser },
   { key: "divider", type: "divider" },
-  { key: "profile", label: t("profile.title"), icon: renderIcon("icon-[tabler--user]") },
-  { key: "logout", label: t("layout.logout"), icon: renderIcon("icon-[tabler--logout]") },
+  { key: "profile", label: t("profile.title"), icon: renderIcon("icon-[ca--user]") },
+  { key: "logout", label: t("layout.logout"), icon: renderIcon("icon-[ca--logout]") },
 ]);
 
 function renderUser() {

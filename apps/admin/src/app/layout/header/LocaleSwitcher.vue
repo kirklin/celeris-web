@@ -13,6 +13,6 @@ function handleSelect(key: string) {
 
 <template>
   <NDropdown v-model:show="isMenuOpen" :options="options" trigger="click" :value="locale" @select="handleSelect">
-    <CAIconButton :label="t('layout.switchLanguage')" icon="icon-[tabler--language]" :tooltip-disabled="isMenuOpen" />
+    <CAIconButton :label="t('layout.switchLanguage')" icon="icon-[ca--language]" :tooltip-disabled="isMenuOpen" />
   </NDropdown>
 </template>

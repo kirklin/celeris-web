@@ -18,13 +18,13 @@ export const staticMenus: MenuItem[] = [
   {
     path: "/dashboard",
     title: "dashboard.title",
-    icon: "icon-[tabler--layout-dashboard]",
+    icon: "icon-[ca--dashboard]",
     orderNumber: 1,
   },
   {
     path: "/permission/frontend",
     title: "permission.title",
-    icon: "icon-[tabler--shield-lock]",
+    icon: "icon-[ca--shield]",
     orderNumber: 2,
   },
 ];

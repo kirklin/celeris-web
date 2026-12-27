@@ -12,3 +12,18 @@
 .ca-drawer {
   max-width: calc(100vw - 2rem);
 }
+
+/*
+ * The arrows Naive UI has no option for, drawn like the rest of the icon set
+ * Naive UI 没有提供选项的箭头，改为与图标集一致的样式
+ */
+.ca-base-suffix__arrow > svg,
+.ca-menu-item-content__arrow > svg {
+  display: none;
+}
+
+.ca-base-suffix__arrow::before,
+.ca-menu-item-content__arrow::before {
+  content: "";
+  @apply icon-[ca--chevron-down];
+}

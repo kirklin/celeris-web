@@ -9,8 +9,8 @@ const { assistant, history, conversation: selected, selectConversation, rateAssi
 
 const isFormOpen = ref(false);
 const ratings = computed(() => [
-  { key: "like" as const, icon: "icon-[tabler--thumb-up]", activeIcon: "icon-[tabler--thumb-up-filled]", count: assistant.value.likes },
-  { key: "dislike" as const, icon: "icon-[tabler--thumb-down]", activeIcon: "icon-[tabler--thumb-down-filled]", count: assistant.value.dislikes },
+  { key: "like" as const, icon: "icon-[ca--thumb-up]", activeIcon: "icon-[ca--thumb-up-filled]", count: assistant.value.likes },
+  { key: "dislike" as const, icon: "icon-[ca--thumb-down]", activeIcon: "icon-[ca--thumb-down-filled]", count: assistant.value.dislikes },
 ]);
 </script>
 
@@ -22,7 +22,7 @@ const ratings = computed(() => [
         <h2 class="min-w-0 flex-1 truncate font-medium">
           {{ assistant.name }}
         </h2>
-        <CAIconButton :label="t('chat.editAssistant')" icon="icon-[tabler--pencil]" placement="left" @click="isFormOpen = true" />
+        <CAIconButton :label="t('chat.editAssistant')" icon="icon-[ca--edit]" placement="left" @click="isFormOpen = true" />
       </div>
       <p class="mt-3 text-sm wrap-anywhere text-muted-foreground">
         {{ assistant.prompt || assistant.description }}

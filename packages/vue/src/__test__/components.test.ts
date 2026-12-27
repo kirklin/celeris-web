@@ -32,7 +32,7 @@ describe("setupPermission", () => {
 
 describe("cAIcon", () => {
   it("renders a class name from the stylesheet", async () => {
-    expect(await render(CAIcon, { icon: "icon-[tabler--user]" })).toContain("icon-[tabler--user]");
+    expect(await render(CAIcon, { icon: "icon-[ca--user]" })).toContain("icon-[ca--user]");
   });
 
   it("renders nothing without an icon", async () => {

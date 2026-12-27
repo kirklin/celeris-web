@@ -20,10 +20,10 @@ const results = computed(() => {
     <div class="flex h-14 shrink-0 items-center gap-1 px-3">
       <NInput v-model:value="search" :placeholder="t('chat.searchAssistant')" clearable size="small">
         <template #prefix>
-          <CAIcon icon="icon-[tabler--search]" class="text-base! text-subtle-foreground" />
+          <CAIcon icon="icon-[ca--search]" class="text-base! text-subtle-foreground" />
         </template>
       </NInput>
-      <CAIconButton :label="t('chat.createAssistant')" icon="icon-[tabler--plus]" @click="isFormOpen = true" />
+      <CAIconButton :label="t('chat.createAssistant')" icon="icon-[ca--plus]" @click="isFormOpen = true" />
     </div>
     <NScrollbar class="min-h-0 flex-1">
       <ul class="px-2 pb-2">

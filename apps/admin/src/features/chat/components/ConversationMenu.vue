@@ -17,10 +17,10 @@ const { assistants, renameConversation, deleteConversation } = useChat();
 
 const isOpen = ref(false);
 const options = computed<DropdownOption[]>(() => [
-  { key: "rename", label: t("common.rename"), icon: renderIcon("icon-[tabler--pencil]") },
-  { key: "copy", label: t("common.copy"), icon: renderIcon("icon-[tabler--copy]") },
-  { key: "export", label: t("chat.export"), icon: renderIcon("icon-[tabler--download]") },
-  { key: "delete", label: t("common.delete"), icon: renderIcon("icon-[tabler--trash]") },
+  { key: "rename", label: t("common.rename"), icon: renderIcon("icon-[ca--edit]") },
+  { key: "copy", label: t("common.copy"), icon: renderIcon("icon-[ca--copy]") },
+  { key: "export", label: t("chat.export"), icon: renderIcon("icon-[ca--download]") },
+  { key: "delete", label: t("common.delete"), icon: renderIcon("icon-[ca--trash]") },
 ]);
 
 const actions: Record<string, () => void> = {
@@ -70,6 +70,6 @@ function openDeleteDialog() {
 
 <template>
   <NDropdown v-model:show="isOpen" :options="options" trigger="click" placement="bottom-end" @select="(key: string) => actions[key]()">
-    <CAIconButton :label="t('chat.more')" icon="icon-[tabler--dots]" :tooltip-disabled="isOpen" />
+    <CAIconButton :label="t('chat.more')" icon="icon-[ca--more]" :tooltip-disabled="isOpen" />
   </NDropdown>
 </template>

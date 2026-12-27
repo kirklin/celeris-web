@@ -12,8 +12,8 @@ const message = useMessage();
 const forms = { signIn: SignInForm, signUp: SignUpForm, forgotPassword: ForgotPasswordForm };
 
 const socialLogins = [
-  { key: "signInWithQQ", icon: "icon-[tabler--brand-qq]" },
-  { key: "signInWithWeChat", icon: "icon-[tabler--brand-wechat]" },
+  { key: "signInWithQQ", icon: "icon-[ca--qq]" },
+  { key: "signInWithWeChat", icon: "icon-[ca--wechat]" },
 ];
 </script>
 

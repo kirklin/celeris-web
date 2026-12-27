@@ -8,7 +8,7 @@ const pages: AppPage[] = [
     redirect: "/permission/frontend/page",
     meta: {
       title: "permission.title",
-      icon: "icon-[tabler--shield-lock]",
+      icon: "icon-[ca--shield]",
       orderNumber: 15,
     },
     children: [

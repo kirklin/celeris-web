@@ -24,7 +24,7 @@ const shouldShowTabs = computed(() => projectSetting.shouldShowTabs && isWideEno
   <header class="flex h-14 shrink-0 items-center gap-1 pr-3 pl-2 md:pl-0">
     <CAIconButton
       :label="t('layout.toggleMenu')"
-      :icon="isMobile ? 'icon-[tabler--menu-2]' : 'icon-[tabler--layout-sidebar]'"
+      :icon="isMobile ? 'icon-[ca--menu]' : 'icon-[ca--sidebar]'"
       @click="toggleMenu"
     />
     <HeaderTabs v-if="shouldShowTabs" class="min-w-0 flex-1" />
@@ -35,7 +35,7 @@ const shouldShowTabs = computed(() => projectSetting.shouldShowTabs && isWideEno
     <CAIconButton
       v-if="projectSetting.shouldShowFullScreen && isSupported && !isMobile"
       :label="t('layout.toggleFullScreen')"
-      :icon="isFullscreen ? 'icon-[tabler--minimize]' : 'icon-[tabler--maximize]'"
+      :icon="isFullscreen ? 'icon-[ca--minimize]' : 'icon-[ca--maximize]'"
       @click="toggleFullScreen"
     />
     <LocaleSwitcher />

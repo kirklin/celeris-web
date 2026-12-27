@@ -43,6 +43,13 @@ const pagination = computed(() => table.atoms.pagination.get());
       class="justify-end"
       @update:page="(page: number) => table.setPageIndex(page - 1)"
       @update:page-size="(size: number) => table.setPageSize(size)"
-    />
+    >
+      <template #prev>
+        <CAIcon icon="icon-[ca--chevron-left]" class="text-base!" />
+      </template>
+      <template #next>
+        <CAIcon icon="icon-[ca--chevron-right]" class="text-base!" />
+      </template>
+    </NPagination>
   </PageContainer>
 </template>

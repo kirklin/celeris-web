@@ -75,7 +75,7 @@ useEventListener(document, "keydown", (event) => {
         @keydown.down.prevent="moveActiveItem(1)"
         @keydown.enter="selectActiveItem"
       >
-        <CAIcon icon="icon-[tabler--search]" class="text-muted-foreground" />
+        <CAIcon icon="icon-[ca--search]" class="text-muted-foreground" />
         <input
           v-model="search"
           :placeholder="t('search.placeholder')"
@@ -85,7 +85,7 @@ useEventListener(document, "keydown", (event) => {
           aria-controls="search-results"
           autofocus
         >
-        <CAIconButton :label="t('common.close')" icon="icon-[tabler--x]" class="-mr-2" @click="close" />
+        <CAIconButton :label="t('common.close')" icon="icon-[ca--close]" class="-mr-2" @click="close" />
       </div>
 
       <div id="search-results" ref="list" class="max-h-[min(26rem,60vh)] overflow-y-auto p-2" role="listbox">
@@ -114,7 +114,7 @@ useEventListener(document, "keydown", (event) => {
               highlight-class-name="bg-transparent text-link"
               class="min-w-0 flex-1 truncate"
             />
-            <CAIcon v-if="item.key === activeKey" icon="icon-[tabler--corner-down-left]" class="text-subtle-foreground" />
+            <CAIcon v-if="item.key === activeKey" icon="icon-[ca--enter]" class="text-subtle-foreground" />
           </button>
         </div>
       </div>

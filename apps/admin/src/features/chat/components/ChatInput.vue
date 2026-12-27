@@ -47,7 +47,7 @@ function handleEnter(event: KeyboardEvent) {
         <NSelect v-model:value="model" :options="modelOptions" size="small" :bordered="false" :theme-overrides="selectThemeOverrides" class="w-36!" :aria-label="t('chat.model')" />
         <NButton type="primary" attr-type="submit" circle size="small" :disabled="!canSend" :aria-label="t('chat.send')">
           <template #icon>
-            <CAIcon icon="icon-[tabler--arrow-up]" />
+            <CAIcon icon="icon-[ca--arrow-up]" />
           </template>
         </NButton>
       </div>

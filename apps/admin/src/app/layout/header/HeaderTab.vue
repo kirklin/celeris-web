@@ -33,7 +33,7 @@ const { t } = useI18n();
       :class="{ 'opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100': !isPinned }"
       @click="$emit('togglePin')"
     >
-      <CAIcon :icon="isPinned ? 'icon-[tabler--pinned-filled]' : 'icon-[tabler--pin]'" class="text-sm!" />
+      <CAIcon :icon="isPinned ? 'icon-[ca--pin-filled]' : 'icon-[ca--pin]'" class="text-sm!" />
     </button>
     <button
       v-if="!isPinned"
@@ -43,7 +43,7 @@ const { t } = useI18n();
       class="absolute inset-y-1 right-0.5 flex w-5 items-center justify-center rounded text-muted-foreground opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-hover hover:text-foreground pointer-coarse:opacity-100"
       @click="$emit('close')"
     >
-      <CAIcon icon="icon-[tabler--x]" class="text-sm!" />
+      <CAIcon icon="icon-[ca--close]" class="text-sm!" />
     </button>
   </div>
 </template>

@@ -7,7 +7,7 @@ const pages: AppPage[] = [
     component: () => import("./pages/ProfilePage.vue"),
     meta: {
       title: "profile.title",
-      icon: "icon-[tabler--user]",
+      icon: "icon-[ca--user]",
       shouldHideInMenu: true,
     },
   },

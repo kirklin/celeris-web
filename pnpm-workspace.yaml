@@ -33,7 +33,6 @@ allowBuilds:
 catalog:
   "@commitlint/cli": ^21.3.0
   "@commitlint/config-conventional": ^21.3.0
-  "@iconify-json/tabler": ^1.2.54
   "@iconify/tailwind4": ^1.2.3
   "@iconify/vue": ^5.0.6
   "@kirklin/eslint-config": ^9.1.0

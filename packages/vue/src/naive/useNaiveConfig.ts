@@ -4,6 +4,7 @@ import type { ComputedRef, MaybeRefOrGetter } from "vue";
 import { darkTheme, dateZhCN, zhCN } from "naive-ui";
 import { computed, toValue } from "vue";
 import { createNaiveTheme } from "./createNaiveTheme";
+import { naiveComponentOptions, naiveIcons } from "./naiveIcons";
 
 export interface NaiveConfigOptions {
   tokens: ThemeTokens;
@@ -26,6 +27,8 @@ export function useNaiveConfig({ tokens, isDark, locale }: { [K in keyof NaiveCo
       clsPrefix: "ca",
       namespace: "ca",
       inlineThemeDisabled: true,
+      icons: naiveIcons,
+      componentOptions: naiveComponentOptions,
       theme: toValue(isDark) ? darkTheme : null,
       themeOverrides: createNaiveTheme(toValue(tokens)),
       locale: isChinese ? zhCN : null,

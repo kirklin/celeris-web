@@ -9,7 +9,7 @@ defineProps<{
 <template>
   <header class="flex gap-3">
     <CAIcon
-      :icon="isSuccess ? 'icon-[tabler--circle-check-filled]' : 'icon-[tabler--circle-x-filled]'"
+      :icon="isSuccess ? 'icon-[ca--success-filled]' : 'icon-[ca--error-filled]'"
       class="mt-0.5 text-2xl!"
       :class="isSuccess ? 'text-success' : 'text-error'"
     />

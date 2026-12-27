@@ -40,7 +40,7 @@ const isCustomColor = computed(() => !Object.values<string>(presetPrimaryColors)
               class="flex size-5 items-center justify-center rounded-full border border-foreground/10"
               :style="{ backgroundColor: isCustomColor ? themeSetting.themeColor : undefined }"
             >
-              <CAIcon v-if="!isCustomColor" icon="icon-[tabler--plus]" class="text-xs! text-muted-foreground" />
+              <CAIcon v-if="!isCustomColor" icon="icon-[ca--plus]" class="text-xs! text-muted-foreground" />
             </span>
           </button>
         </template>

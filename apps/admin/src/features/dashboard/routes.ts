@@ -7,7 +7,7 @@ const pages: AppPage[] = [
     redirect: "/dashboard/index",
     meta: {
       title: "dashboard.title",
-      icon: "icon-[tabler--layout-dashboard]",
+      icon: "icon-[ca--dashboard]",
       shouldHideSubMenuInMenu: true,
       orderNumber: -9000,
     },
@@ -18,7 +18,7 @@ const pages: AppPage[] = [
         component: () => import("./pages/DashboardPage.vue"),
         meta: {
           title: "dashboard.title",
-          icon: "icon-[tabler--layout-dashboard]",
+          icon: "icon-[ca--dashboard]",
         },
       },
     ],

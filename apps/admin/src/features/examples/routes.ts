@@ -8,7 +8,7 @@ const pages: AppPage[] = [
     redirect: "/components/headlessTable/basic",
     meta: {
       title: "examples.table.title",
-      icon: "icon-[tabler--table]",
+      icon: "icon-[ca--table]",
     },
     children: [
       {
@@ -35,7 +35,7 @@ const pages: AppPage[] = [
     redirect: "/design/palette",
     meta: {
       title: "examples.palette.title",
-      icon: "icon-[tabler--palette]",
+      icon: "icon-[ca--palette]",
       shouldHideSubMenuInMenu: true,
     },
     children: [
@@ -45,7 +45,7 @@ const pages: AppPage[] = [
         component: () => import("./pages/PalettePage.vue"),
         meta: {
           title: "examples.palette.title",
-          icon: "icon-[tabler--palette]",
+          icon: "icon-[ca--palette]",
         },
       },
     ],
@@ -56,7 +56,7 @@ const pages: AppPage[] = [
     redirect: "/directive/copy",
     meta: {
       title: "examples.directive.title",
-      icon: "icon-[tabler--code]",
+      icon: "icon-[ca--code]",
     },
     children: [
       {
@@ -83,7 +83,7 @@ const pages: AppPage[] = [
     redirect: "/result/success",
     meta: {
       title: "examples.result.title",
-      icon: "icon-[tabler--circle-check]",
+      icon: "icon-[ca--success]",
     },
     children: [
       {
@@ -110,7 +110,7 @@ const pages: AppPage[] = [
     redirect: "/frame/vite",
     meta: {
       title: "examples.frame.title",
-      icon: "icon-[tabler--world]",
+      icon: "icon-[ca--globe]",
     },
     children: [
       {

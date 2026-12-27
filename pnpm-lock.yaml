@@ -189,9 +189,6 @@ catalogs:
     '@commitlint/config-conventional':
       specifier: ^21.3.0
       version: 21.3.0
-    '@iconify-json/tabler':
-      specifier: ^1.2.54
-      version: 1.2.54
     '@iconify/tailwind4':
       specifier: ^1.2.3
       version: 1.2.3
@@ -448,12 +445,6 @@ importers:
       '@celeris/config':
         specifier: workspace:*
         version: link:../../packages/config
-      '@iconify-json/tabler':
-        specifier: 'catalog:'
-        version: 1.2.54
-      '@iconify/tailwind4':
-        specifier: 'catalog:'
-        version: 1.2.3(tailwindcss@4.3.5)
       echarts:
         specifier: 'catalog:'
         version: 6.1.0
@@ -1633,9 +1624,6 @@ packages:
   '@humanwhocodes/retry@0.4.3':
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
-
-  '@iconify-json/tabler@1.2.54':
-    resolution: {integrity: sha512-OqT3AIC8/WYh4EuqRjDllVa43d1FRfoo5v5RjYICEA5BajuBMAf+SPLU8VXOGmRrFVMlzn+vAWuoe0KlDOQnMA==}
 
   '@iconify/tailwind4@1.2.3':
     resolution: {integrity: sha512-z8SKiMHRASJKF/IY//87MF88lcB7ulxh8vlhQXXLWsBkNtOh6ese9R41MyGpQeqXdRvQVt+/fX2glQtHFjQ+MA==}
@@ -7243,10 +7231,6 @@ snapshots:
   '@humanwhocodes/module-importer@1.0.1': {}
 
   '@humanwhocodes/retry@0.4.3': {}
-
-  '@iconify-json/tabler@1.2.54':
-    dependencies:
-      '@iconify/types': 2.0.0
 
   '@iconify/tailwind4@1.2.3(tailwindcss@4.3.5)':
     dependencies:

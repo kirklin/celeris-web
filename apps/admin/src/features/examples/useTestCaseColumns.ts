@@ -41,7 +41,7 @@ export function useTestCaseColumns<Features extends TableFeatures>(): ColumnDef<
   function renderStatus(isPassed: boolean) {
     return h("span", { class: "flex items-center gap-1.5 whitespace-nowrap" }, [
       h(CAIcon, {
-        icon: isPassed ? "icon-[tabler--circle-check]" : "icon-[tabler--circle-x]",
+        icon: isPassed ? "icon-[ca--success]" : "icon-[ca--error]",
         class: isPassed ? "text-success" : "text-error",
       }),
       t(isPassed ? "examples.table.passed" : "examples.table.failed"),

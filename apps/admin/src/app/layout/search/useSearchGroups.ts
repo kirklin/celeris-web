@@ -31,7 +31,7 @@ export function useSearchGroups(keywords: Ref<string[]>) {
   // 只列出可以打开的页面，所在分组作为前缀显示
   const pages = computed<SearchItem[]>(() => flattenMenu(accessStore.menus).map(({ path, title, icon, parentTitles }) => ({
     key: path,
-    icon: icon ?? "icon-[tabler--file]",
+    icon: icon ?? "icon-[ca--file]",
     title: [...parentTitles, title].map(text => t(text)).join(" / "),
     onSelect: () => router.push(path),
   })));
@@ -39,7 +39,7 @@ export function useSearchGroups(keywords: Ref<string[]>) {
   const actions = computed<SearchItem[]>(() => [
     {
       key: "toggle-dark",
-      icon: themeStore.isDark ? "icon-[tabler--sun]" : "icon-[tabler--moon]",
+      icon: themeStore.isDark ? "icon-[ca--sun]" : "icon-[ca--moon]",
       title: t(themeStore.isDark ? "search.useLight" : "search.useDark"),
       onSelect: () => {
         const shouldEnableDarkMode = !themeStore.isDark;
@@ -48,7 +48,7 @@ export function useSearchGroups(keywords: Ref<string[]>) {
     },
     {
       key: "toggle-menu",
-      icon: "icon-[tabler--layout-sidebar]",
+      icon: "icon-[ca--sidebar]",
       title: t("layout.toggleMenu"),
       onSelect: () => {
         projectSetting.isMenuCollapsed = !projectSetting.isMenuCollapsed;
@@ -56,7 +56,7 @@ export function useSearchGroups(keywords: Ref<string[]>) {
     },
     {
       key: "toggle-full-screen",
-      icon: "icon-[tabler--maximize]",
+      icon: "icon-[ca--maximize]",
       title: t("layout.toggleFullScreen"),
       onSelect: () => toggleFullScreen(),
     },
