@@ -21,6 +21,7 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
+    "test": "vitest run",
     "clean": "pnpm rimraf node_modules && pnpm rimraf dist"
   },
   "dependencies": {

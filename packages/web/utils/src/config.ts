@@ -40,10 +40,14 @@ export function createStorageName(env: GlobEnvConfig): string {
   return `${createStorageKeyPrefix(env)}_${version}_`.toUpperCase();
 }
 
+/**
+ * `_app.config.js` wins in production; the values baked in at build time are the fallback when it is missing
+ * 生产环境优先使用 `_app.config.js`，文件缺失时使用构建时写入的值
+ */
 function getAppGlobalEnvConfig(env: GlobEnvConfig): GlobEnvConfig {
-  if (JSON.parse(String(env.VITE_GLOB_BUILD_GENERATE_CONFIG))) {
-    const envName = getAppConfigFileName(env);
-    return env?.DEV ? env : window[envName];
+  if (env.DEV || typeof window === "undefined") {
+    return env;
   }
-  return env;
+  const runtimeConfig = (window as unknown as Record<string, Partial<GlobEnvConfig> | undefined>)[getAppConfigFileName(env)];
+  return { ...env, ...runtimeConfig };
 }
