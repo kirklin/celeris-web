@@ -76,7 +76,7 @@ onMounted(() => {
   <NVirtualList
     ref="conversationsVirtualListInst"
     :style="{ maxHeight: `${maxHeight}px` }"
-    :item-size="conversations.length"
+    :item-size="80"
     :items="conversations"
     class="chat-virtual-list"
     item-resizable
@@ -132,6 +132,6 @@ onMounted(() => {
 }
 .chat-virtual-list .conversation.mine .messages .message {
   background-color: var(--primary-color);
-  color: var(--base-color);
+  color: #fff;
 }
 </style>

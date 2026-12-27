@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isGreaterOrEqual2xl, isSmallerOrEqualXl } from "@celeris/hooks";
+import { breakpoints, isGreaterOrEqual2xl } from "@celeris/hooks";
 import { chatContextInjectionKey } from "~/pages/chat/chatContext";
 import { defaultAssistant } from "~/pages/chat/data";
 import AssistantSidebar from "./AssistantSidebar/index.vue";
@@ -9,13 +9,16 @@ import ChatPanel from "./ChatPanel/index.vue";
 provide(chatContextInjectionKey, {
   selectedAssistantRef: ref(defaultAssistant),
 });
-const siderWidth = ref<number>(360);
-watchEffect(() => {
-  if (isSmallerOrEqualXl.value) {
-    siderWidth.value = 240;
-  } else if (isGreaterOrEqual2xl.value) {
-    siderWidth.value = 360;
-  }
+const siderWidth = computed(() => isGreaterOrEqual2xl.value ? 360 : 240);
+
+// There is no room for three columns on small screens, so both sidebars start closed and open on top of the chat
+// 小屏幕放不下三栏，两侧边栏默认收起，展开时覆盖在会话上方
+const isCompact = breakpoints.smaller("lg");
+const isAssistantSidebarCollapsed = ref(isCompact.value);
+const isHistorySidebarCollapsed = ref(isCompact.value);
+watch(isCompact, (compact) => {
+  isAssistantSidebarCollapsed.value = compact;
+  isHistorySidebarCollapsed.value = compact;
 });
 </script>
 
@@ -26,7 +29,10 @@ watchEffect(() => {
 中央面板则用于展示选定助手的实时对话界面，可能包含一个消息输入框以及用于加载历史对话记录的功能。 -->
   <NLayout has-sider sider-placement="left" class="chat-layout h-full rounded-2xl">
     <NLayoutSider
-      collapse-mode="transform"
+      v-model:collapsed="isAssistantSidebarCollapsed"
+      :position="isCompact ? 'absolute' : 'static'"
+      class="z-10!"
+      :collapse-mode="isCompact ? 'width' : 'transform'"
       :collapsed-width="0"
       :width="siderWidth"
       :native-scrollbar="true"
@@ -40,9 +46,13 @@ watchEffect(() => {
           <ChatPanel />
         </NLayoutContent>
         <NLayoutSider
-          collapse-mode="transform"
+          v-model:collapsed="isHistorySidebarCollapsed"
+          :position="isCompact ? 'absolute' : 'static'"
+          class="z-10!"
+          :class="{ 'left-auto! right-0': isCompact }"
+          :collapse-mode="isCompact ? 'width' : 'transform'"
           :collapsed-width="0"
-          :width="360"
+          :width="siderWidth"
           :native-scrollbar="true"
           show-trigger="arrow-circle"
         >

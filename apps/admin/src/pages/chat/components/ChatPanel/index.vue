@@ -7,8 +7,8 @@ defineOptions({
   name: "ChatPanel",
 });
 
-const chatWrapperRef = resolveRef(null);
-const toolbarRef = resolveRef(null);
+const chatWrapperRef = ref(null);
+const toolbarRef = ref(null);
 
 const { height: wrapperHeight } = useElementSize(chatWrapperRef);
 const { height: toolbarHeight } = useElementSize(toolbarRef);
