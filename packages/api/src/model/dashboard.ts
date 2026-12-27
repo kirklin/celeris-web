@@ -1,12 +1,19 @@
 /**
+ * What a number stands for, which decides how it is shown
+ * 数值的含义，决定了它的显示方式
+ */
+export type MetricUnit = "count" | "percent" | "currency";
+
+/**
  * A number and how it developed
  * 一项指标及其变化趋势
  */
 export interface Trend<Name extends string = string> {
   name: Name;
+  unit: MetricUnit;
   /**
-   * The total of the period
-   * 周期内的合计
+   * The total of the period, or the average when the unit is `percent`
+   * 周期内的合计，单位为 `percent` 时为平均值
    */
   count: number;
   /**
@@ -35,6 +42,11 @@ export interface DataOverview {
 
 export interface UserAnalysis {
   dates: string[];
+  /**
+   * Currency of the amounts, as an ISO 4217 code
+   * 金额的货币，ISO 4217 代码
+   */
+  currency: string;
   metrics: Trend<UserMetric>[];
 }
 
