@@ -13,6 +13,12 @@ const testCases = computed<TestCase[]>(() => Array.from({ length: 100 }, (_, ind
   isPassed: index % 7 !== 3,
 })));
 
+const keyword = ref("");
+const results = computed(() => {
+  const text = keyword.value.trim().toLowerCase();
+  return testCases.value.filter(({ input, expected }) => `${input} ${expected}`.toLowerCase().includes(text));
+});
+
 // Only the registered features end up in the bundle
 // 只有注册过的功能才会打包
 const features = tableFeatures({
@@ -23,33 +29,47 @@ const table = useTable({
   features,
   columns: useTestCaseColumns<typeof features>(),
   get data() {
-    return testCases.value;
+    return results.value;
   },
 });
+
+// The page that was open may not exist any more
+// 筛选后，当前页码可能已不存在
+watch(keyword, () => table.setPageIndex(0));
 
 const pagination = computed(() => table.atoms.pagination.get());
 </script>
 
 <template>
   <PageContainer>
-    <CATable :table="table" />
-    <NPagination
-      :page="pagination.pageIndex + 1"
-      :page-size="pagination.pageSize"
-      :page-count="table.getPageCount()"
-      :page-sizes="[10, 20, 50]"
-      :page-slot="isMobile ? 5 : 9"
-      :show-size-picker="!isMobile"
-      class="justify-end"
-      @update:page="(page: number) => table.setPageIndex(page - 1)"
-      @update:page-size="(size: number) => table.setPageSize(size)"
-    >
-      <template #prev>
-        <CAIcon icon="icon-[ca--chevron-left]" class="text-base!" />
-      </template>
-      <template #next>
-        <CAIcon icon="icon-[ca--chevron-right]" class="text-base!" />
-      </template>
-    </NPagination>
+    <PageSection>
+      <NInput v-model:value="keyword" :placeholder="t('examples.table.search')" clearable class="mb-3 md:max-w-64">
+        <template #prefix>
+          <CAIcon icon="icon-[ca--search]" class="text-base! text-subtle-foreground" />
+        </template>
+      </NInput>
+      <CATable :table="table" />
+      <NPagination
+        :page="pagination.pageIndex + 1"
+        :page-size="pagination.pageSize"
+        :page-count="table.getPageCount()"
+        :page-sizes="[10, 20, 50]"
+        :page-slot="isMobile ? 5 : 9"
+        :show-size-picker="!isMobile"
+        class="mt-4 justify-end"
+        @update:page="(page: number) => table.setPageIndex(page - 1)"
+        @update:page-size="(size: number) => table.setPageSize(size)"
+      >
+        <template v-if="!isMobile" #prefix>
+          <span class="text-muted-foreground">{{ t("examples.table.total", { count: results.length }) }}</span>
+        </template>
+        <template #prev>
+          <CAIcon icon="icon-[ca--chevron-left]" class="text-base!" />
+        </template>
+        <template #next>
+          <CAIcon icon="icon-[ca--chevron-right]" class="text-base!" />
+        </template>
+      </NPagination>
+    </PageSection>
   </PageContainer>
 </template>

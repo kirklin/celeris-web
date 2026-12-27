@@ -73,6 +73,17 @@ export function createNaiveTheme(tokens: ThemeTokens): GlobalThemeOverrides {
     Alert: { borderRadius: "8px" },
     // Lines get thicker as an icon grows, this size keeps them light
     // 图标越大线条越粗，这个尺寸可以保持线条轻盈
+    // Outlined page numbers are easier to hit and to see on a white block
+    // 带边框的页码在白色区块上更清晰，也更容易点击
+    Pagination: {
+      itemBorder: `1px solid ${tokens.input}`,
+      itemBorderHover: `1px solid ${primary}`,
+      itemBorderPressed: `1px solid ${primary}`,
+      itemBorderDisabled: `1px solid ${tokens.border}`,
+      itemColorDisabled: "transparent",
+      itemTextColorHover: link,
+      itemTextColorActive: link,
+    },
     Empty: { iconSizeMedium: "30px", iconColor: tokens.subtleForeground },
     Tabs: { tabTextColorActiveLine: link, tabTextColorHoverLine: tokens.foreground, barColor: primary },
     Menu: {

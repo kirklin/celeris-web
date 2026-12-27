@@ -7,6 +7,8 @@
       "input": "用户输入",
       "expected": "预期回复",
       "status": "测试结果",
+      "search": "搜索测试用例",
+      "total": "共 {count} 条",
       "passed": "通过",
       "failed": "未通过",
       "inputNumber": "用户输入 {number}",

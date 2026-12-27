@@ -7,6 +7,8 @@
       "input": "User input",
       "expected": "Expected reply",
       "status": "Result",
+      "search": "Search test cases",
+      "total": "{count} in total",
       "passed": "Passed",
       "failed": "Failed",
       "inputNumber": "User input {number}",
