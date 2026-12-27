@@ -10,7 +10,7 @@ defineOptions({
 
 <template>
   <PageWrapper>
-    <NGrid cols="4" :x-gap="16" :y-gap="16" responsive="screen" item-responsive>
+    <NGrid cols="1 s:2 m:3 l:4" :x-gap="16" :y-gap="16" responsive="screen">
       <NGridItem v-for="(color, name) in presetPrimaryColors" :key="color">
         <NCard>
           <ColorPalette

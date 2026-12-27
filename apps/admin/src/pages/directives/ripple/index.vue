@@ -10,10 +10,10 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <PageWrapper class="flex flex-row space-x-2xl" :use-scrollbar="false">
+  <PageWrapper class="flex flex-col gap-6 overflow-auto lg:flex-row" :use-scrollbar="false">
     <NCard v-ripple content-class="bg-primary rounded-2xl">
       <div class="space-y-3xl text-white text-chinese">
-        <h1 class="text-7xl">
+        <h1 class="text-4xl md:text-7xl">
           {{ t("page.rippleDirective.ripple") }}
         </h1>
         <p class="text-xl">
@@ -26,7 +26,7 @@ const { t } = useI18n();
     </NCard>
     <img
       :src="HeroImg"
-      class="rounded-2xl object-cover min-h-[56px] max-h-[400px] w-1/2"
+      class="rounded-2xl object-cover min-h-[56px] max-h-[400px] w-full lg:w-1/2"
       alt="Two containers that display a bounded and unbounded ripple on interaction."
       title="A bounded and unbounded ripple."
     >
