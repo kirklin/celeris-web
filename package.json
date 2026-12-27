@@ -62,7 +62,7 @@
     "preinstall": "npx only-allow pnpm"
   },
   "devDependencies": {
-    "@celeris/tsconfig": "workspace:*",
+    "@celeris/config": "workspace:*",
     "@changesets/cli": "catalog:",
     "@commitlint/cli": "catalog:",
     "@commitlint/config-conventional": "catalog:",

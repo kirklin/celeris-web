@@ -1,7 +1,7 @@
 import type { GlobEnvConfig } from "@celeris/types";
 import type { PluginOption, ResolvedConfig } from "vite";
 import { getAppConfigFileName } from "@celeris/utils";
-import { GLOB_CONFIG_FILE_NAME, GLOB_ENV_PREFIX } from "../constants";
+import { GLOB_CONFIG_FILE_NAME, GLOB_ENV_PREFIX } from "../constants.ts";
 
 /**
  * Emits `_app.config.js`, which holds every `VITE_GLOB_*` variable so that they can be changed after the build.

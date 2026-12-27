@@ -1,4 +1,4 @@
-import { createViteConfig } from "@celeris/vite";
+import { createViteConfig } from "@celeris/config/vite";
 
 export default createViteConfig({
   overrides: {

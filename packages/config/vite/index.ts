@@ -1,11 +1,10 @@
 import type { UserConfig } from "vite";
 import process from "node:process";
 import { defineConfig, mergeConfig } from "vite";
-import { createApplicationViteConfig } from "./configs/application";
+import { createApplicationViteConfig } from "./application.ts";
 
 interface ApplicationViteConfigOptions {
   overrides?: UserConfig;
-  // options?: {};
 }
 
 export async function createViteConfig(applicationViteConfigOptions: ApplicationViteConfigOptions = {}) {

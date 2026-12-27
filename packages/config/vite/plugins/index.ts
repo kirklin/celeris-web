@@ -3,14 +3,14 @@ import type { PluginOption } from "vite";
 import vue from "@vitejs/plugin-vue";
 import vueJsx from "@vitejs/plugin-vue-jsx";
 
-import { createVueDevToolsPluginConfig } from "./devTools";
-import { createConfigPluginConfig } from "./generateConfig";
-import { createInspectPluginConfig } from "./inspect";
-import { createPWAPluginConfig } from "./pwa";
-import { createUnoCSSPluginConfig } from "./unocss";
-import { createAutoImportPluginConfig } from "./unpluginAutoImport";
-import { createVueComponentsPluginConfig } from "./unpluginVueComponets";
-import { createVisualizerPluginConfig } from "./visualizer";
+import { createAutoImportPluginConfig } from "./autoImport.ts";
+import { createVueComponentsPluginConfig } from "./components.ts";
+import { createVueDevToolsPluginConfig } from "./devTools.ts";
+import { createConfigPluginConfig } from "./generateConfig.ts";
+import { createInspectPluginConfig } from "./inspect.ts";
+import { createPWAPluginConfig } from "./pwa.ts";
+import { createUnoCSSPluginConfig } from "./unocss.ts";
+import { createVisualizerPluginConfig } from "./visualizer.ts";
 
 /**
  * Configure the Vite plugins.

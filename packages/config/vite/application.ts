@@ -1,15 +1,16 @@
 import type { Rolldown, UserConfig } from "vite";
 import { resolve } from "node:path";
 import { loadEnv } from "vite";
-import { configVitePlugins } from "../../plugins";
-import { configureProxy, updateEnvVariables } from "../../utils";
+import { updateEnvVariables } from "./env.ts";
+import { configVitePlugins } from "./plugins/index.ts";
+import { configureProxy } from "./proxy.ts";
 
 type CodeSplittingGroup = NonNullable<Rolldown.CodeSplittingOptions["groups"]>[number];
 
 export async function createApplicationViteConfig(command: "build" | "serve", mode: string, cwd: string) {
   const root = cwd;
   const isProductionBuild = command === "build";
-  const env: Recordable<string> = loadEnv(mode, root);
+  const env: Record<string, string> = loadEnv(mode, root);
   const viteEnv = updateEnvVariables(env);
   const {
     VITE_PORT,

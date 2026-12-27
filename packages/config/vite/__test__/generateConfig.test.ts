@@ -1,7 +1,7 @@
 import type { GlobEnvConfig } from "@celeris/types";
 import { getAppGlobalConfig } from "@celeris/utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createConfigSource } from "../plugins/generateConfig";
+import { createConfigSource } from "../plugins/generateConfig.ts";
 
 const env = {
   MODE: "production",

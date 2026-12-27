@@ -17,7 +17,7 @@ strictPeerDependencies: false
 shellEmulator: true
 
 packages:
-  - packages/shared/*
+  - packages/config
   - packages/web/*
   - apps/*
   - services/*

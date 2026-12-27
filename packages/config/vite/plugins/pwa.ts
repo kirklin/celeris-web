@@ -4,7 +4,7 @@
  */
 import type { ViteEnvVariables } from "@celeris/types";
 import { VitePWA } from "vite-plugin-pwa";
-import { GLOB_CONFIG_FILE_NAME } from "../constants";
+import { GLOB_CONFIG_FILE_NAME } from "../constants.ts";
 
 /**
  * Create PWA plugin configuration

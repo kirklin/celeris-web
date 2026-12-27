@@ -1,5 +1,5 @@
 {
-  "extends": "@celeris/tsconfig/tsconfig.base.json",
+  "extends": "@celeris/config/tsconfig.base.json",
   "compilerOptions": {
     "lib": [
       "esnext",
