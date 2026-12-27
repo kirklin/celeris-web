@@ -1,7 +1,7 @@
 import type { RouteLocationNormalized, RouteRecordName } from "vue-router";
 import { PageConstants } from "@celeris/constants";
 import { isGreaterOrEqual2xl } from "@celeris/hooks";
-import { takeRight, uniqBy } from "@celeris/utils";
+import { uniqBy } from "@celeris/utils";
 import { defineStore } from "pinia";
 import { PAGE_NOT_FOUND_ROUTE, REDIRECT_ROUTE } from "~/router/routes/basic";
 import { APP_TABS_STORE_ID } from "../constants";
@@ -9,7 +9,6 @@ import { APP_TABS_STORE_ID } from "../constants";
 interface AppTabsState {
   tabs: Tab[];
   pinnedTabs: Tab[];
-  maxVisibleTabs: number;
 }
 export interface Tab {
   name: RouteRecordName;
@@ -27,22 +26,14 @@ export const useTabsStore = defineStore(APP_TABS_STORE_ID, {
   state: (): AppTabsState => ({
     tabs: [],
     pinnedTabs: [],
-    maxVisibleTabs: 3,
   }),
   getters: {
     getTabsList(state): Tab[] {
       return state.tabs;
     },
     getLimitTabsList(state): Tab[] {
-      if (isGreaterOrEqual2xl.value) {
-        state.maxVisibleTabs = 3;
-      } else {
-        state.maxVisibleTabs = 1;
-      }
-      return takeRight(
-        state.tabs.filter(tab => state.pinnedTabs.findIndex(p => p.fullPath === tab.fullPath) === -1).reverse(),
-        state.maxVisibleTabs,
-      );
+      const recentTabs = state.tabs.filter(tab => !state.pinnedTabs.some(pinned => pinned.fullPath === tab.fullPath));
+      return recentTabs.slice(0, isGreaterOrEqual2xl.value ? 3 : 1).reverse();
     },
     getPinnedTabsList(state): Tab[] {
       return state.pinnedTabs;
@@ -51,7 +42,7 @@ export const useTabsStore = defineStore(APP_TABS_STORE_ID, {
   actions: {
     addTab(route: RouteLocationNormalized) {
       const { path, name, meta } = route;
-      if (!name || path === PageConstants.ERROR_PAGE || path === PageConstants.BASE_LOGIN || [REDIRECT_ROUTE.name, PAGE_NOT_FOUND_ROUTE.name].includes(name)) {
+      if (!name || meta.shouldHideInTabs || path === PageConstants.ERROR_PAGE || path === PageConstants.BASE_LOGIN || [REDIRECT_ROUTE.name, PAGE_NOT_FOUND_ROUTE.name].includes(name)) {
         return;
       }
       const title = meta?.title as string || name.toString().split("-").at(-1);
@@ -60,17 +51,13 @@ export const useTabsStore = defineStore(APP_TABS_STORE_ID, {
         this.tabs = uniqBy([newTab, ...this.tabs], "fullPath");
       }
     },
-    close(isPinned: boolean, tab: Tab) {
-      if (isPinned) {
-        this.pinnedTabs = this.pinnedTabs.filter(currentTab => currentTab.fullPath !== tab.fullPath);
-      }
+    closeTab(tab: Tab) {
       this.tabs = this.tabs.filter(currentTab => currentTab.fullPath !== tab.fullPath);
     },
-    closeTab(tab: Tab) {
-      this.close(false, tab);
-    },
-    closePinnedTab(tab: Tab) {
-      this.close(true, tab);
+    // Back to the recent tabs, the page itself stays open
+    // 回到最近标签中，页面本身不会关闭
+    unpinTab(tab: Tab) {
+      this.pinnedTabs = this.pinnedTabs.filter(currentTab => currentTab.fullPath !== tab.fullPath);
     },
     pinnedTab(tab: Tab) {
       const isPresent = this.pinnedTabs.some(pinnedTab => pinnedTab.fullPath === tab.fullPath);

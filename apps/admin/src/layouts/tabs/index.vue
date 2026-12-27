@@ -11,10 +11,10 @@ defineOptions({
 
 const router = useRouter();
 
-const { addTab, pinnedTab, closePinnedTab, closeTab, getLimitTabsList, getPinnedTabsList, getCurrentTab } = useTabs();
+const { addTab, pinnedTab, unpinTab, closeTab, getLimitTabsList, getPinnedTabsList, getCurrentTab } = useTabs();
 
 function go(fullPath: string) {
-  router.push({ path: fullPath });
+  router.push(fullPath);
   return true;
 }
 const { t, te } = useI18n();
@@ -27,8 +27,8 @@ listenToRouteChange((route) => {
 </script>
 
 <template>
-  <div class="flex layout-tags items-end">
-    <TransitionGroup :name="RouterTransitionConstants.FADE" tag="div" class="latest-list flex items-center gap-4">
+  <div class="flex layout-tags items-center overflow-x-auto">
+    <TransitionGroup :name="RouterTransitionConstants.FADE" tag="div" class="latest-list flex shrink-0 items-center gap-4">
       <NTag
         v-for="tab of getLimitTabsList()"
         :key="tab.fullPath"
@@ -41,22 +41,22 @@ listenToRouteChange((route) => {
           {{ localize(tab.title) }}
         </span>
         <template #icon>
-          <div class="rounded-full hover:color-primary-color hover:bg-[var(--action-color)] cursor-pointer transition" @click="pinnedTab(tab)">
+          <div class="rounded-full hover:color-primary-color hover:bg-[var(--action-color)] cursor-pointer transition" :title="t('layouts.header.pinTab')" @click="pinnedTab(tab)">
             <CAIcon :size="14" icon="tabler:pinned" />
           </div>
         </template>
       </NTag>
     </TransitionGroup>
 
-    <div v-if="getLimitTabsList().length && getPinnedTabsList().length" class="divider-point h-1 w-1 relative top-2 z-1 rounded-full opacity-90 bg-primary-color mx-2" />
-    <TransitionGroup :name="RouterTransitionConstants.FADE" tag="div" class="pinned-list flex items-center gap-2">
+    <div v-if="getLimitTabsList().length && getPinnedTabsList().length" class="divider-point h-1 w-1 shrink-0 rounded-full opacity-90 bg-primary mx-2" />
+    <TransitionGroup :name="RouterTransitionConstants.FADE" tag="div" class="pinned-list flex shrink-0 items-center gap-2">
       <NTag
         v-for="tab of getPinnedTabsList()"
-        :key="tab.name"
+        :key="tab.fullPath"
         round
         :bordered="false"
         closable
-        @close="closePinnedTab(tab)"
+        @close="unpinTab(tab)"
       >
         <div class="router-name" :class="{ 'current-tab': getCurrentTab()?.fullPath === tab.fullPath }" @click="go(tab.fullPath)">
           {{ localize(tab.title) }}
@@ -69,7 +69,7 @@ listenToRouteChange((route) => {
 
 <style scoped>
 .layout-tags {
-  position: relative;
+  scrollbar-width: none;
 }
 .layout-tags :deep(.ca-tag) {
   background-color: transparent;
