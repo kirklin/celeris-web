@@ -7,10 +7,10 @@ const pages: AppPage[] = [
     redirect: "/chat/index",
     meta: {
       title: "chat.title",
-      icon: "icon-[ca--chat]",
-      activeIcon: "icon-[ca--chat-filled]",
+      icon: "icon-[ca--sparkle]",
+      activeIcon: "icon-[ca--sparkle-filled]",
       shouldHideSubMenuInMenu: true,
-      orderNumber: -9999,
+      orderNumber: -9600,
     },
     children: [
       {
@@ -19,8 +19,8 @@ const pages: AppPage[] = [
         component: () => import("./pages/ChatPage.vue"),
         meta: {
           title: "chat.title",
-          icon: "icon-[ca--chat]",
-          activeIcon: "icon-[ca--chat-filled]",
+          icon: "icon-[ca--sparkle]",
+          activeIcon: "icon-[ca--sparkle-filled]",
           // A half-written message survives a look at another page
           // 切换到其他页面后，尚未发送的内容仍会保留
           shouldKeepAlive: true,
