@@ -17,6 +17,7 @@ strictPeerDependencies: false
 shellEmulator: true
 
 packages:
+  - packages/api
   - packages/config
   - packages/core
   - packages/theme
