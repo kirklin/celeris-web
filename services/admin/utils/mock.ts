@@ -123,6 +123,15 @@ export function createErrorResponse<T = any>(message = "Request failed.", code =
 }
 
 /**
+ * 令牌缺失或无效时的响应，HTTP 状态码为 401。
+ * The response for a missing or invalid token, sent with HTTP status 401.
+ */
+export function createUnauthorizedResponse(event, error: unknown): ErrorResponse {
+  setResponseStatus(event, 401);
+  return createErrorResponse(getErrorMessage(error));
+}
+
+/**
  * 从请求头中提取授权令牌。
  * Extracts the authorization token from the request headers.
  *

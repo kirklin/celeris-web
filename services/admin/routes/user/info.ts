@@ -1,4 +1,3 @@
-import { getErrorMessage } from "../../utils/mock";
 import { getFakeUserByToken } from "../../utils/user";
 
 export default eventHandler((event) => {
@@ -8,6 +7,6 @@ export default eventHandler((event) => {
     const { extraInfo: _extraInfo, token: _token, ...user } = checkUser;
     return createSuccessResponse({ ...user, extraInfo: undefined });
   } catch (error) {
-    return createErrorResponse(getErrorMessage(error));
+    return createUnauthorizedResponse(event, error);
   }
 });

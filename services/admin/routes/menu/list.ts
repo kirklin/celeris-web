@@ -23,6 +23,6 @@ export default eventHandler((event) => {
     }
     return createSuccessResponse(menus);
   } catch (error) {
-    return createErrorResponse(getErrorMessage(error));
+    return createUnauthorizedResponse(event, error);
   }
 });

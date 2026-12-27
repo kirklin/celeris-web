@@ -1,5 +1,4 @@
 import { fakeCodeList } from "../../data/auth/fakeCodeList";
-import { getErrorMessage } from "../../utils/mock";
 import { getFakeUserByToken } from "../../utils/user";
 
 export default eventHandler((event) => {
@@ -10,6 +9,6 @@ export default eventHandler((event) => {
 
     return createSuccessResponse(codeList);
   } catch (error) {
-    return createErrorResponse(getErrorMessage(error));
+    return createUnauthorizedResponse(event, error);
   }
 });
