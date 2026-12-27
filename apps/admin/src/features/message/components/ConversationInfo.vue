@@ -4,7 +4,6 @@ import { useMessageStore } from "~/stores/message";
 import { useOrganizationStore } from "~/stores/organization";
 import { useMessageView } from "../useMessageView";
 import ConversationAvatar from "./ConversationAvatar.vue";
-import FileCard from "./FileCard.vue";
 import MemberPopover from "./MemberPopover.vue";
 
 const { t } = useI18n();

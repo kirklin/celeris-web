@@ -22,6 +22,7 @@ declare module 'vue' {
     CASegmented: typeof import('@celeris/vue')['CASegmented']
     CATable: typeof import('@celeris/vue')['CATable']
     CATooltip: typeof import('@celeris/vue')['CATooltip']
+    FileCard: typeof import('./../src/shared/components/FileCard.vue')['default']
     InfoList: typeof import('./../src/shared/components/InfoList.vue')['default']
     MemberSelect: typeof import('./../src/shared/components/MemberSelect.vue')['default']
     NameAvatar: typeof import('./../src/shared/components/NameAvatar.vue')['default']

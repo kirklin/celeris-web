@@ -3,7 +3,6 @@ import type { MessageContent } from "@celeris/api/model";
 import { parseText } from "../parseText";
 import { useMessageView } from "../useMessageView";
 import ApprovalCard from "./ApprovalCard.vue";
-import FileCard from "./FileCard.vue";
 
 const { content } = defineProps<{
   content: MessageContent;

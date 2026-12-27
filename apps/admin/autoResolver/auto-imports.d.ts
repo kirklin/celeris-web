@@ -198,6 +198,7 @@ declare global {
   const useFileSystemAccess: typeof import('@vueuse/core').useFileSystemAccess
   const useFocus: typeof import('@vueuse/core').useFocus
   const useFocusWithin: typeof import('@vueuse/core').useFocusWithin
+  const useFollowEnd: typeof import('../src/shared/composables/useFollowEnd').useFollowEnd
   const useFormatTime: typeof import('../src/shared/composables/useFormatTime').useFormatTime
   const useFps: typeof import('@vueuse/core').useFps
   const useFullscreen: typeof import('@vueuse/core').useFullscreen
@@ -528,6 +529,7 @@ declare module 'vue' {
     readonly useFileSystemAccess: UnwrapRef<typeof import('@vueuse/core')['useFileSystemAccess']>
     readonly useFocus: UnwrapRef<typeof import('@vueuse/core')['useFocus']>
     readonly useFocusWithin: UnwrapRef<typeof import('@vueuse/core')['useFocusWithin']>
+    readonly useFollowEnd: UnwrapRef<typeof import('../src/shared/composables/useFollowEnd')['useFollowEnd']>
     readonly useFormatTime: UnwrapRef<typeof import('../src/shared/composables/useFormatTime')['useFormatTime']>
     readonly useFps: UnwrapRef<typeof import('@vueuse/core')['useFps']>
     readonly useFullscreen: UnwrapRef<typeof import('@vueuse/core')['useFullscreen']>

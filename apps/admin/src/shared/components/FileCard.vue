@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { PresetPrimaryColor } from "@celeris/theme";
-import { formatFileSize } from "../formatFileSize";
+import { formatFileSize } from "~/shared/formatFileSize";
 
 const { name, url } = defineProps<{
   name: string;
