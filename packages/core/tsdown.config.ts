@@ -1,6 +1,6 @@
 import { defineConfig } from "tsdown";
 
-const modules = ["env", "i18n", "request", "session", "utils"];
+const modules = ["env", "i18n", "menu", "permission", "request", "session", "utils"];
 
 export default defineConfig({
   entry: Object.fromEntries(modules.map(name => [name, `src/${name}/index.ts`])),
