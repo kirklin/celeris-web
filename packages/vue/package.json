@@ -1,7 +1,7 @@
 {
   "name": "@celeris/vue",
   "type": "module",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "description": "Vue components, composables, directives and the Naive UI theme for admin apps",
   "author": "Kirk Lin (https://github.com/kirklin)",
   "license": "MIT",

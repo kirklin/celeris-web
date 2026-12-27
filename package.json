@@ -1,7 +1,7 @@
 {
   "name": "celeris-web-monorepo",
   "type": "module",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@12.31.0",
   "description": "A fast, customizable admin template",

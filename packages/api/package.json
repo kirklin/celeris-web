@@ -1,7 +1,7 @@
 {
   "name": "@celeris/api",
   "type": "module",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "private": true,
   "description": "Endpoints, their types and their queries, shared by the apps and the mock service",
   "author": "Kirk Lin (https://github.com/kirklin)",

@@ -1,7 +1,7 @@
 {
   "name": "@celeris/theme",
   "type": "module",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "description": "Colours, icons, CSS variables and the Tailwind theme shared by every framework",
   "author": "Kirk Lin (https://github.com/kirklin)",
   "license": "MIT",
