@@ -19,6 +19,7 @@
     "./permission": "./src/permission/index.ts",
     "./request": "./src/request/index.ts",
     "./session": "./src/session/index.ts",
+    "./tabs": "./src/tabs/index.ts",
     "./utils": "./src/utils/index.ts",
     "./package.json": "./package.json"
   },
@@ -52,6 +53,7 @@
       "./permission": "./dist/permission.mjs",
       "./request": "./dist/request.mjs",
       "./session": "./dist/session.mjs",
+      "./tabs": "./dist/tabs.mjs",
       "./utils": "./dist/utils.mjs",
       "./package.json": "./package.json"
     }
