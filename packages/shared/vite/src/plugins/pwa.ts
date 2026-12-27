@@ -4,6 +4,7 @@
  */
 import type { ViteEnvVariables } from "@celeris/types";
 import { VitePWA } from "vite-plugin-pwa";
+import { GLOB_CONFIG_FILE_NAME } from "../constants";
 
 /**
  * Create PWA plugin configuration
@@ -16,6 +17,15 @@ export function createPWAPluginConfig(env: Partial<ViteEnvVariables>) {
 
   if (VITE_USE_PWA) {
     return VitePWA({
+      registerType: "autoUpdate",
+      workbox: {
+        // Edited after the build, so it must never be served from the precache
+        // 构建后可能被修改，不能进入预缓存
+        globIgnores: ["**/node_modules/**/*", GLOB_CONFIG_FILE_NAME],
+        // API requests must reach the server instead of falling back to index.html
+        // 接口请求必须到达服务器，不能回退到 index.html
+        navigateFallbackDenylist: [/^\/api(?:\/|$)/],
+      },
       manifest: {
         name: VITE_GLOB_APP_TITLE,
         short_name: VITE_GLOB_APP_SHORT_NAME,
