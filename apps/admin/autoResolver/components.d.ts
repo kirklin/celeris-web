@@ -38,6 +38,7 @@ declare module 'vue' {
     NSkeleton: typeof import('naive-ui')['NSkeleton']
     NSpin: typeof import('naive-ui')['NSpin']
     NSwitch: typeof import('naive-ui')['NSwitch']
+    NVirtualList: typeof import('naive-ui')['NVirtualList']
     PageContainer: typeof import('./../src/shared/components/PageContainer.vue')['default']
     PageSection: typeof import('./../src/shared/components/PageSection.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']

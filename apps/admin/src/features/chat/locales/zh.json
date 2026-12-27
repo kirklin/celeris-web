@@ -1,0 +1,74 @@
+{
+  "chat": {
+    "title": "会话",
+    "assistants": "助手列表",
+    "info": "助手信息和历史记录",
+    "searchAssistant": "搜索助手",
+    "noAssistants": "没有搜索到助手",
+    "createAssistant": "创建助手",
+    "editAssistant": "编辑助手",
+    "newConversation": "新建会话",
+    "renameConversation": "重命名会话",
+    "deleteConversation": "确定删除该会话？",
+    "deleteConversationHint": "删除后无法恢复",
+    "export": "导出",
+    "more": "更多",
+    "me": "我",
+    "history": "历史记录",
+    "noHistory": "暂无历史记录",
+    "like": "点赞",
+    "dislike": "点踩",
+    "model": "模型",
+    "send": "发送",
+    "replying": "正在回复",
+    "inputPlaceholder": "请输入内容，按 Shift + Enter 换行",
+    "demoReply": "这是演示环境的固定回复，接入模型服务后会显示真实内容",
+    "form": {
+      "name": "名称",
+      "namePlaceholder": "请输入助手名称",
+      "description": "简介",
+      "descriptionPlaceholder": "请输入助手简介",
+      "prompt": "设定",
+      "promptPlaceholder": "告诉助手它的身份、任务和回复方式"
+    },
+    "demo": {
+      "general": {
+        "name": "通用助手",
+        "description": "回答各类日常问题",
+        "prompt": "用简洁、准确的语言回答问题，不确定时直接说明"
+      },
+      "product": {
+        "name": "产品经理",
+        "description": "负责产品规划和功能设计",
+        "prompt": "从用户场景出发分析需求，给出优先级和理由"
+      },
+      "design": {
+        "name": "设计师",
+        "description": "负责界面和体验设计",
+        "prompt": "关注层级、留白和一致性，给出可以直接执行的建议"
+      },
+      "topics": {
+        "weather": {
+          "question": "周末适合去爬山吗？",
+          "answer": "请先查看当地的天气预报，气温在 15 到 25 度之间、没有降雨时比较适合\n\n建议上午出发，并带好水和外套"
+        },
+        "translate": {
+          "question": "把“稍后见”翻译成英文",
+          "answer": "See you later"
+        },
+        "sky": {
+          "question": "为什么天空是蓝色的？",
+          "answer": "阳光进入大气层后，波长较短的蓝光更容易被空气分子散射到各个方向，所以我们看到的天空是蓝色的"
+        },
+        "plan": {
+          "question": "新功能应该先做哪一个？",
+          "answer": "先列出每个功能能解决的问题和影响的用户数，再对比开发成本\n\n影响大、成本低的功能优先完成"
+        },
+        "color": {
+          "question": "后台界面用几种颜色合适？",
+          "answer": "一种主题颜色加上黑白灰就够了\n\n红色、绿色只用来表示状态，这样重要信息会更明显"
+        }
+      }
+    }
+  }
+}

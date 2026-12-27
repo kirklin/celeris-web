@@ -1,0 +1,74 @@
+{
+  "chat": {
+    "title": "Chat",
+    "assistants": "Assistants",
+    "info": "Assistant and history",
+    "searchAssistant": "Search assistants",
+    "noAssistants": "No assistants found",
+    "createAssistant": "Create assistant",
+    "editAssistant": "Edit assistant",
+    "newConversation": "New conversation",
+    "renameConversation": "Rename conversation",
+    "deleteConversation": "Delete this conversation?",
+    "deleteConversationHint": "This can’t be undone.",
+    "export": "Export",
+    "more": "More",
+    "me": "Me",
+    "history": "History",
+    "noHistory": "Nothing here yet",
+    "like": "Like",
+    "dislike": "Dislike",
+    "model": "Model",
+    "send": "Send",
+    "replying": "Replying",
+    "inputPlaceholder": "Send a message. Shift + Enter for a new line",
+    "demoReply": "This is a fixed reply. You’ll see real answers once a model is connected.",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Name your assistant",
+      "description": "Description",
+      "descriptionPlaceholder": "What is it good at?",
+      "prompt": "Instructions",
+      "promptPlaceholder": "Tell it who it is, what to do and how to answer"
+    },
+    "demo": {
+      "general": {
+        "name": "General",
+        "description": "Answers everyday questions",
+        "prompt": "Answer briefly and accurately. Say so when you aren’t sure."
+      },
+      "product": {
+        "name": "Product manager",
+        "description": "Plans the product and its features",
+        "prompt": "Start from what people need. Give priorities and reasons."
+      },
+      "design": {
+        "name": "Designer",
+        "description": "Designs the interface and how it feels",
+        "prompt": "Care about hierarchy, space and consistency. Give advice that can be used right away."
+      },
+      "topics": {
+        "weather": {
+          "question": "Is this weekend good for a hike?",
+          "answer": "Check the local forecast first. Between 15 and 25 °C without rain is ideal.\n\nLeave in the morning, and bring water and a jacket."
+        },
+        "translate": {
+          "question": "How do you say “see you later” in Chinese?",
+          "answer": "稍后见"
+        },
+        "sky": {
+          "question": "Why is the sky blue?",
+          "answer": "Air scatters blue light more than red light because its waves are shorter. That scattered light reaches you from every direction, so the sky looks blue."
+        },
+        "plan": {
+          "question": "Which feature should we build first?",
+          "answer": "List the problem each one solves and how many people have it, then compare the cost.\n\nStart with what helps many people and costs little."
+        },
+        "color": {
+          "question": "How many colors should an admin app use?",
+          "answer": "One theme color, plus black, white and gray.\n\nKeep red and green for states, so they stand out when it matters."
+        }
+      }
+    }
+  }
+}
