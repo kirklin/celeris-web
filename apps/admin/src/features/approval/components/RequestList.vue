@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ApprovalRequest } from "@celeris/api/model";
 import type { PresetPrimaryColor } from "@celeris/theme";
+import EmptyApprovalIllustration from "~/shared/illustrations/EmptyApprovalIllustration.vue";
 import { useApprovalStore } from "~/stores/approval";
 import { useOrganizationStore } from "~/stores/organization";
 import RequestDetail from "./RequestDetail.vue";
@@ -55,7 +56,13 @@ function openDetail(id: string) {
         </button>
       </li>
     </ul>
-    <NEmpty v-else-if="!approvalStore.isPending" :description="requests.length ? t('common.noResults') : emptyText" class="py-12" />
+    <template v-else-if="!approvalStore.isPending">
+      <NEmpty v-if="requests.length" :description="t('common.noResults')" class="py-12" />
+      <div v-else class="flex flex-col items-center gap-4 py-12 text-muted-foreground">
+        <EmptyApprovalIllustration />
+        {{ emptyText }}
+      </div>
+    </template>
 
     <NDrawer v-model:show="isDetailOpen" :width="440">
       <RequestDetail v-if="openedId" :request-id="openedId" @decided="isDetailOpen = false" />
