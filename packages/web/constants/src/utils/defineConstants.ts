@@ -1,5 +1,4 @@
-// const pick = require("lodash/pick.js"); // Remove require
-import { pick } from "lodash-es"; // Use import from lodash-es
+import { pick } from "lodash-es";
 
 /**
  * Utility function to determine the raw type of a value.
