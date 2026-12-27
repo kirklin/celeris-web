@@ -15,12 +15,17 @@ interface ToolTipperProps {
   // Tooltip 的额外样式类，用于自定义样式
   // The class name to apply to the content element for custom styling
   contentClass?: string;
+
+  // 是否暂时不显示 Tooltip，例如下拉菜单展开时
+  // Whether to hold the tooltip back, while a dropdown is open for example
+  disabled?: boolean;
 }
 
 const props = withDefaults(defineProps<ToolTipperProps>(), {
   tooltipText: undefined,
   placement: "bottom",
   contentClass: "",
+  disabled: false,
 });
 const { tooltipText, placement, contentClass } = toRefs(props);
 const shouldShowTooltip = computed(() => !isEmpty(tooltipText.value));
@@ -28,7 +33,7 @@ const shouldShowTooltip = computed(() => !isEmpty(tooltipText.value));
 
 <template>
   <div v-if="shouldShowTooltip">
-    <NTooltip :placement="placement" trigger="hover">
+    <NTooltip :placement="placement" :disabled="disabled" trigger="hover">
       <template #trigger>
         <div class="flex-center h-full rounded-lg cursor-pointer" :class="contentClass">
           <slot />

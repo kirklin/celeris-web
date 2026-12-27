@@ -13,6 +13,8 @@ const options = computed(
     key: item,
   })),
 );
+const isMenuOpen = ref(false);
+
 function handleSelect(key: string) {
   setProjectSetting({ locale: key });
   locale.value = key;
@@ -21,8 +23,8 @@ function handleSelect(key: string) {
 </script>
 
 <template>
-  <NDropdown :options="options" trigger="click" :value="getLocale" @select="handleSelect">
-    <ActionIcon :tooltip-text="t('layouts.header.switchLocale')" icon="i-tabler-language" />
+  <NDropdown v-model:show="isMenuOpen" :options="options" trigger="click" :value="getLocale" @select="handleSelect">
+    <ActionIcon :tooltip-text="t('layouts.header.switchLocale')" :tooltip-disabled="isMenuOpen" icon="i-tabler-language" />
   </NDropdown>
 </template>
 
