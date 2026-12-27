@@ -9,6 +9,8 @@ const { selectedAssistantRef } = inject<ChatContextInjectionKey>(chatContextInje
 function handleSelectedRole(assistant: Assistant) {
   selectedAssistantRef.value = assistant;
 }
+
+const { t } = useI18n();
 </script>
 
 <template>
@@ -19,7 +21,7 @@ function handleSelectedRole(assistant: Assistant) {
       <AssistantItem :assistant="defaultAssistant" @click="handleSelectedRole(defaultAssistant)" />
     </NEl>
     <NCollapse :default-expanded-names="['default']" arrow-placement="left">
-      <NCollapseItem title="默认列表" name="default">
+      <NCollapseItem :title="t('page.chat.defaultList')" name="default">
         <NEl
           v-for="assistant of fakeAssistants"
           :key="assistant.id"

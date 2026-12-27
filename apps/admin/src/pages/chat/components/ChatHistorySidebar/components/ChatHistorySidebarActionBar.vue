@@ -4,11 +4,13 @@ import ActionIcon from "~/component/ActionIcon/src/ActionIcon.vue";
 import { chatContextInjectionKey } from "~/pages/chat/chatContext";
 
 const { selectedAssistantRef } = inject<ChatContextInjectionKey>(chatContextInjectionKey)!;
+
+const { t } = useI18n();
 </script>
 
 <template>
   <NCollapse :default-expanded-names="['info']" arrow-placement="left" class="p-4 chat-history-action">
-    <NCollapseItem title="助手信息" name="info">
+    <NCollapseItem :title="t('page.chat.assistantInfo')" name="info">
       <NCard embedded :bordered="false">
         <NCard :bordered="false">
           <div class="w-full rounded-2xl flex mx-2 px-2 py-1 justify-between">
@@ -21,7 +23,7 @@ const { selectedAssistantRef } = inject<ChatContextInjectionKey>(chatContextInje
               </div>
             </div>
             <div class="flex flex-y-center">
-              <ActionIcon icon="tabler:edit" tooltip-text="编辑助手" />
+              <ActionIcon icon="tabler:edit" :tooltip-text="t('page.chat.editAssistant')" />
             </div>
           </div>
           <div class="overflow-hidden flex flex-col grow gap-2 p-2">
@@ -35,10 +37,10 @@ const { selectedAssistantRef } = inject<ChatContextInjectionKey>(chatContextInje
             <!--            <div class="description text-ellipsis p-2"> -->
             <!--              {{ selectedRoleRef.description }} -->
             <!--            </div> -->
-            <div class="flex flex-row justify-between">
+            <div class="flex flex-row flex-wrap justify-between gap-2 whitespace-nowrap">
               <div class="flex flex-row flex-y-center">
                 <div class="flex flex-y-center mr-2">
-                  <ActionIcon icon="tabler:thumb-up-filled" tooltip-text="点赞" />
+                  <ActionIcon icon="tabler:thumb-up-filled" :tooltip-text="t('page.chat.like')" />
                 </div>
                 <NText>
                   {{ selectedAssistantRef.likes }}
@@ -47,7 +49,7 @@ const { selectedAssistantRef } = inject<ChatContextInjectionKey>(chatContextInje
               <div class="flex flex-y-center">
                 <div class="flex flex-row flex-y-center">
                   <div class="flex flex-y-center mr-2">
-                    <ActionIcon icon="tabler:thumb-down-filled" tooltip-text="踩" />
+                    <ActionIcon icon="tabler:thumb-down-filled" :tooltip-text="t('page.chat.dislike')" />
                   </div>
                   <NText>
                     {{ selectedAssistantRef.dislikes }}
@@ -57,7 +59,7 @@ const { selectedAssistantRef } = inject<ChatContextInjectionKey>(chatContextInje
               <div class="flex flex-y-center">
                 <div class="flex flex-row flex-y-center">
                   <div class="flex flex-y-center mr-2">
-                    <ActionIcon icon="tabler:share" tooltip-text="分享" />
+                    <ActionIcon icon="tabler:share" :tooltip-text="t('common.share')" />
                   </div>
                   <NText>
                     {{ selectedAssistantRef.shares }}

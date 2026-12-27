@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { RendererElement, RendererNode, VNode } from "vue";
+import type { DropdownOption } from "naive-ui";
 import type { ChatSummary } from "~/pages/chat/components/AssistantSidebar/types";
 import { renderIcon } from "@celeris/components";
 import ActionIcon from "~/component/ActionIcon/src/ActionIcon.vue";
@@ -12,6 +12,7 @@ defineProps({
 });
 
 const showActions = ref(false);
+const { t } = useI18n();
 
 const TrashIcon = "carbon:trash-can";
 const MenuHorizontalIcon = "carbon:overflow-menu-horizontal";
@@ -19,29 +20,23 @@ const ExportIcon = "tabler:download";
 const EditIcon = "tabler:edit";
 const ArchiveIcon = "tabler:archive";
 
-interface MenuItem {
-  label: string;
-  key: string;
-  icon?: () => VNode<RendererNode, RendererElement, { [key: string]: any }>;
-}
-const menuItems: MenuItem[] = [
+const menuOptions = computed<DropdownOption[]>(() => [
   {
-    label: "导出",
+    label: t("common.export"),
     key: "Export",
     icon: renderIcon(ExportIcon),
   },
   {
-    label: "重命名",
+    label: t("common.rename"),
     key: "Edit",
     icon: renderIcon(EditIcon),
   },
   {
-    label: "删除",
+    label: t("common.delete"),
     key: "Delete",
     icon: renderIcon(TrashIcon),
   },
-];
-const menuOptions = ref<MenuItem[]>(menuItems);
+]);
 </script>
 
 <template>
@@ -60,7 +55,7 @@ const menuOptions = ref<MenuItem[]>(menuItems);
           </NButton>
         </NDropdown>
       </div>
-      <ActionIcon tooltip-text="归档" :icon="ArchiveIcon" :size="20" transparent />
+      <ActionIcon :tooltip-text="t('common.archive')" :icon="ArchiveIcon" :size="20" transparent />
     </div>
   </div>
 </template>

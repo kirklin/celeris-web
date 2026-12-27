@@ -1,9 +1,11 @@
 <script setup lang="ts">
-defineModel();
+const message = defineModel<string>();
+
+const { t } = useI18n();
 </script>
 
 <template>
-  <NInput type="textarea" placeholder="请输入聊天内容。。。。" round show-count :resizable="false" class="h-full bg-[--action-color]" />
+  <NInput v-model:value="message" type="textarea" :placeholder="t('page.chat.inputPlaceholder')" round show-count :resizable="false" class="h-full bg-[--action-color]" />
 </template>
 
 <style scoped>

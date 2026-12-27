@@ -1,56 +1,51 @@
 <script setup lang="ts">
-import type { RendererElement, RendererNode, VNode } from "vue";
+import type { DropdownOption } from "naive-ui";
 import type { ChatContextInjectionKey } from "~/pages/chat/chatContext";
 import { renderIcon } from "@celeris/components";
 import ActionIcon from "~/component/ActionIcon/src/ActionIcon.vue";
 import { chatContextInjectionKey } from "~/pages/chat/chatContext";
 
 const { selectedAssistantRef } = inject<ChatContextInjectionKey>(chatContextInjectionKey)!;
+const { t } = useI18n();
 const TrashIcon = "carbon:trash-can";
 const MenuHorizontalIcon = "carbon:overflow-menu-horizontal";
 const SHARE_ICON = "tabler:share";
 const ExportIcon = "tabler:download";
-interface MenuItem {
-  label: string;
-  key: string;
-  icon?: () => VNode<RendererNode, RendererElement, { [key: string]: any }>;
-}
-const menuItems: MenuItem[] = [
+const menuOptions = computed<DropdownOption[]>(() => [
   {
-    label: "Export Session",
+    label: t("page.chat.exportSession"),
     key: "Export",
     icon: renderIcon(ExportIcon),
   },
   {
-    label: "Delete",
+    label: t("common.delete"),
     key: "Delete",
     icon: renderIcon(TrashIcon),
   },
-];
-const menuOptions = ref<MenuItem[]>(menuItems);
+]);
 </script>
 
 <template>
   <div class="chat-panel-toolbar flex grow items-center sticky backdrop-blur pb-2">
-    <div class="assistant flex items-center grow">
+    <div class="assistant flex items-center grow min-w-0">
       <div
         class="flex items-center mr-2"
         :class="{ 'state-online': selectedAssistantRef.id === '0' }"
       >
         <NAvatar round size="large" :src="selectedAssistantRef.avatar" />
       </div>
-      <div class="info flex flex-col">
+      <div class="info flex flex-col min-w-0">
         <div class="name font-bold">
           {{ selectedAssistantRef.name }}
         </div>
-        <div class="description">
+        <div class="description truncate" :title="selectedAssistantRef.description">
           {{ selectedAssistantRef.description }}
         </div>
       </div>
     </div>
 
     <div class="actions-groups flex items-center gap-4 opacity-80 mr-4">
-      <ActionIcon tooltip-text="分享" :icon="SHARE_ICON" :size="20" transparent />
+      <ActionIcon :tooltip-text="t('common.share')" :icon="SHARE_ICON" :size="20" transparent />
     </div>
     <div class="menu-options flex justify-center opacity-80">
       <NDropdown :options="menuOptions">

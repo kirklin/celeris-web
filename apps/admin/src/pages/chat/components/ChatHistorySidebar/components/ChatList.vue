@@ -19,11 +19,13 @@ onMounted(() => {
     ],
   };
 });
+
+const { t } = useI18n();
 </script>
 
 <template>
   <NCollapse :default-expanded-names="['history']" arrow-placement="left" class="chat-history-list">
-    <NCollapseItem title="历史信息" name="history">
+    <NCollapseItem :title="t('page.chat.history')" name="history">
       <template #header-extra>
         <NBadge :value="chatHistory?.chatSummaries.length" :max="99" :offset="[0, 0]" color="transparent" />
       </template>
