@@ -1,5 +1,6 @@
 import type { AppPage } from "~/shared/pages";
 import { describe, expect, it } from "vitest";
+import { createI18n } from "vue-i18n";
 import { collectMessages } from "~/app/locales";
 import { featurePages } from "~/app/router/pages";
 
@@ -29,6 +30,15 @@ describe("locales", () => {
     const getPlaceholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
     for (const key of Object.keys(en)) {
       expect(getPlaceholders(zh[key]), key).toEqual(getPlaceholders(en[key]));
+    }
+  });
+
+  // Signs such as @ and | mean something to vue-i18n, a text with one of them only fails once it is shown
+  // @ 和 | 等符号在 vue-i18n 中有特殊含义，写错时要到显示文本时才会报错
+  it.each(["en", "zh"])("can show every text in %s", (locale) => {
+    const { global } = createI18n({ legacy: false, locale, messages } as never) as unknown as { global: { t: (key: string) => string } };
+    for (const key of Object.keys(en)) {
+      expect(() => global.t(key), key).not.toThrow();
     }
   });
 
