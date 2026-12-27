@@ -8,7 +8,7 @@ export const permissionRoute: RouteItem = {
   meta: {
     title: "routes.permission.permission",
     icon: "i-mdi-security",
-    orderNo: 15,
+    orderNumber: 15,
   },
   children: [
     {

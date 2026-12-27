@@ -2,7 +2,7 @@ import type { RouteItem } from "../../models/menu/RouteItem";
 
 export const dashboardRoute: RouteItem = {
   path: "/dashboard",
-  name: "Dashboard",
+  name: "DashboardRoot",
   component: "LAYOUT",
   redirect: "/dashboard/index",
   meta: {
