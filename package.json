@@ -34,6 +34,7 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
+    "test:packages": "node scripts/check-packages.mjs",
     "clean": "rimraf -g \"**/node_modules\" \"**/dist\"",
     "up": "taze major -r -w -I",
     "release": "bumpp -r",
