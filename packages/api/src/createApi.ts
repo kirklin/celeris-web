@@ -1,5 +1,19 @@
 import type { HttpClient, MessageMode } from "@celeris/core/request";
-import type { ApiUsage, DataOverview, LoginParams, LoginResult, ServerPage, UserAnalysis, UserInfo } from "./model";
+import type {
+  ApiUsage,
+  DataOverview,
+  Department,
+  Group,
+  GroupInput,
+  LoginParams,
+  LoginResult,
+  Member,
+  MemberInput,
+  OrganizationSettings,
+  ServerPage,
+  UserAnalysis,
+  UserInfo,
+} from "./model";
 
 // Define the API endpoint URLs
 // 接口地址
@@ -12,6 +26,13 @@ const API = {
   DataOverview: "/dashboard/data-overview",
   UserAnalysis: "/dashboard/user-analysis",
   ApiUsage: "/dashboard/api-usage",
+  Departments: "/organization/departments",
+  Members: "/organization/members",
+  RemoveMembers: "/organization/members/remove",
+  Groups: "/organization/groups",
+  RemoveGroup: "/organization/groups/remove",
+  OrganizationSettings: "/organization/settings",
+  DisbandOrganization: "/organization/disband",
 } as const;
 
 export type Api = ReturnType<typeof createApi>;
@@ -55,6 +76,43 @@ export function createApi(client: HttpClient) {
     fetchPages: (errorMessageMode: MessageMode = "message") =>
       client.get<ServerPage[]>(API.Pages, { errorMessageMode }),
 
+    /**
+     * Add a member, or change the one with the same ID. The form shows its own errors.
+     * 添加成员，传入 id 时则修改该成员，错误由表单自行展示
+     */
+    saveMember: (member: MemberInput) => client.post<Member>(API.Members, member, { errorMessageMode: "none" }),
+
+    /**
+     * Take members out of the organization
+     * 将成员移出组织
+     */
+    removeMembers: (ids: string[]) => client.post<string[]>(API.RemoveMembers, { ids }),
+
+    /**
+     * Create a group, or change the one with the same ID
+     * 创建群组，传入 id 时则修改该群组
+     */
+    saveGroup: (group: GroupInput) => client.post<Group>(API.Groups, group),
+
+    /**
+     * Disband a group for everyone in it
+     * 解散群组，所有成员都会退出
+     */
+    removeGroup: (id: string) => client.post<string>(API.RemoveGroup, { id }),
+
+    /**
+     * Change some of the settings, the others stay as they are
+     * 修改部分设置，其余保持不变
+     */
+    saveOrganizationSettings: (changes: Partial<OrganizationSettings>) =>
+      client.patch<Partial<OrganizationSettings>>(API.OrganizationSettings, changes),
+
+    /**
+     * Disband the whole organization
+     * 解散整个组织
+     */
+    disbandOrganization: () => client.post<void>(API.DisbandOrganization),
+
     queries: createQueries(client),
   };
 }
@@ -79,5 +137,9 @@ function createQueries(client: HttpClient) {
     dataOverview: () => ({ queryKey: ["dashboard", "data-overview"], queryFn: get<DataOverview>(API.DataOverview) }),
     userAnalysis: () => ({ queryKey: ["dashboard", "user-analysis"], queryFn: get<UserAnalysis>(API.UserAnalysis) }),
     apiUsage: () => ({ queryKey: ["dashboard", "api-usage"], queryFn: get<ApiUsage>(API.ApiUsage) }),
+    departments: () => ({ queryKey: ["organization", "departments"], queryFn: get<Department[]>(API.Departments) }),
+    members: () => ({ queryKey: ["organization", "members"], queryFn: get<Member[]>(API.Members) }),
+    groups: () => ({ queryKey: ["organization", "groups"], queryFn: get<Group[]>(API.Groups) }),
+    organizationSettings: () => ({ queryKey: ["organization", "settings"], queryFn: get<OrganizationSettings>(API.OrganizationSettings) }),
   };
 }

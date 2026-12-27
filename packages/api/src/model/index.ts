@@ -2,4 +2,5 @@
 // 只包含类型和常量，不含 HTTP 客户端，mock 服务也可以使用
 export * from "./auth";
 export * from "./dashboard";
+export * from "./organization";
 export * from "./page";
