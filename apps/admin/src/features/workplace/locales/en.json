@@ -1,0 +1,95 @@
+{
+  "workplace": {
+    "title": "Workplace",
+    "favorites": "Favorites",
+    "noFavorites": "Star an app below to keep it here.",
+    "allApps": "All apps",
+    "searchApp": "Search apps",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites",
+    "categories": {
+      "collaboration": "Teamwork",
+      "personnel": "People",
+      "finance": "Finance",
+      "administration": "Office"
+    },
+    "tasks": "To do",
+    "waitingApprovals": "{count} waiting for your approval",
+    "addTask": "Add a task and press Enter",
+    "tomorrow": "Tomorrow",
+    "events": "Today",
+    "inProgress": "Now",
+    "announcements": "Announcements",
+    "unread": "Unread",
+    "apps": {
+      "message": {
+        "name": "Messages",
+        "description": "Talk to people and groups"
+      },
+      "members": {
+        "name": "People",
+        "description": "Find colleagues and teams"
+      },
+      "groups": {
+        "name": "Groups",
+        "description": "Manage your groups"
+      },
+      "assistant": {
+        "name": "AI assistants",
+        "description": "Writing, translation and code"
+      },
+      "approval": {
+        "name": "Approvals",
+        "description": "Send and approve requests"
+      },
+      "leave": {
+        "name": "Leave",
+        "description": "Holidays and sick days"
+      },
+      "overtime": {
+        "name": "Overtime",
+        "description": "Log extra hours"
+      },
+      "trip": {
+        "name": "Business trip",
+        "description": "Plan a trip and its budget"
+      },
+      "recruitment": {
+        "name": "Hiring",
+        "description": "Ask for a new role"
+      },
+      "expense": {
+        "name": "Expenses",
+        "description": "Get your money back"
+      },
+      "payment": {
+        "name": "Payment",
+        "description": "Pay a supplier"
+      },
+      "purchase": {
+        "name": "Purchase",
+        "description": "Buy devices and services"
+      },
+      "contract": {
+        "name": "Contract",
+        "description": "New ones and renewals"
+      },
+      "dashboard": {
+        "name": "Dashboard",
+        "description": "See how things are going"
+      },
+      "seal": {
+        "name": "Company seal",
+        "description": "Get a document stamped"
+      },
+      "supplies": {
+        "name": "Supplies",
+        "description": "Get office supplies"
+      },
+      "organization": {
+        "name": "Organization",
+        "description": "Company details and security"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "workplace": {
+    "title": "工作台",
+    "favorites": "常用应用",
+    "noFavorites": "在下方点击星标，可将应用添加到这里",
+    "allApps": "全部应用",
+    "searchApp": "搜索应用",
+    "addFavorite": "添加到常用",
+    "removeFavorite": "从常用中移除",
+    "categories": {
+      "collaboration": "协作",
+      "personnel": "人事",
+      "finance": "财务",
+      "administration": "行政"
+    },
+    "tasks": "待办",
+    "waitingApprovals": "{count} 项审批待处理",
+    "addTask": "添加待办，按 Enter 保存",
+    "tomorrow": "明天",
+    "events": "今日日程",
+    "inProgress": "进行中",
+    "announcements": "公告",
+    "unread": "未读",
+    "apps": {
+      "message": {
+        "name": "消息",
+        "description": "与同事和群组沟通"
+      },
+      "members": {
+        "name": "成员",
+        "description": "查找同事和部门"
+      },
+      "groups": {
+        "name": "群组",
+        "description": "管理加入的群组"
+      },
+      "assistant": {
+        "name": "AI 助手",
+        "description": "写作、翻译和编程"
+      },
+      "approval": {
+        "name": "审批",
+        "description": "发起和处理申请"
+      },
+      "leave": {
+        "name": "请假",
+        "description": "年假、病假和事假"
+      },
+      "overtime": {
+        "name": "加班",
+        "description": "登记加班时长"
+      },
+      "trip": {
+        "name": "出差",
+        "description": "申请行程和预算"
+      },
+      "recruitment": {
+        "name": "招聘",
+        "description": "申请新增岗位"
+      },
+      "expense": {
+        "name": "报销",
+        "description": "提交费用报销"
+      },
+      "payment": {
+        "name": "付款",
+        "description": "向供应商付款"
+      },
+      "purchase": {
+        "name": "采购",
+        "description": "采购设备和服务"
+      },
+      "contract": {
+        "name": "合同",
+        "description": "新签和续签合同"
+      },
+      "dashboard": {
+        "name": "数据看板",
+        "description": "查看业务数据"
+      },
+      "seal": {
+        "name": "用印",
+        "description": "申请使用印章"
+      },
+      "supplies": {
+        "name": "物品领用",
+        "description": "领取办公用品"
+      },
+      "organization": {
+        "name": "组织设置",
+        "description": "管理组织信息和安全"
+      }
+    }
+  }
+}
