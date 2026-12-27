@@ -12,7 +12,7 @@ const { isMobile } = useScreen();
 </script>
 
 <template>
-  <aside class="flex h-full shrink-0 flex-col overflow-hidden transition-[width] duration-200" :class="isCollapsed ? 'w-14' : 'w-60'">
+  <aside class="flex h-full shrink-0 flex-col overflow-hidden transition-[width] duration-200" :class="isCollapsed ? 'w-14' : 'w-56'">
     <RouterLink v-if="projectSetting.shouldShowLogo" to="/" class="flex h-14 shrink-0 items-center px-3.5">
       <AppLogo :is-compact="isCollapsed" />
     </RouterLink>

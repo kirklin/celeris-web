@@ -13,17 +13,19 @@ const items = computed(() => ["network", "tooLong"].map(reason => ({
 
 <template>
   <PageContainer>
-    <div class="flex w-full max-w-2xl flex-col gap-6">
-      <ResultHeader :is-success="false" :title="t('examples.result.failTitle')" :description="t('examples.result.failHint')" />
-      <InfoList :items="items" />
-      <div class="flex gap-3">
-        <NButton type="primary" @click="router.push(PageConstants.ROOT)">
-          {{ t("common.backHome") }}
-        </NButton>
-        <NButton @click="router.back()">
-          {{ t("common.goBack") }}
-        </NButton>
+    <PageSection>
+      <div class="flex w-full max-w-2xl flex-col gap-6">
+        <ResultHeader :is-success="false" :title="t('examples.result.failTitle')" :description="t('examples.result.failHint')" />
+        <InfoList :items="items" />
+        <div class="flex gap-3">
+          <NButton type="primary" @click="router.push(PageConstants.ROOT)">
+            {{ t("common.backHome") }}
+          </NButton>
+          <NButton @click="router.back()">
+            {{ t("common.goBack") }}
+          </NButton>
+        </div>
       </div>
-    </div>
+    </PageSection>
   </PageContainer>
 </template>

@@ -10,9 +10,9 @@ defineProps<{
 </script>
 
 <template>
-  <!-- Sections are told apart by headings and space, not by boxes. 各部分通过标题和留白区分，不使用卡片 -->
-  <section>
-    <header v-if="title || description || $slots.extra" class="mb-3 flex min-h-8 flex-wrap items-center gap-x-4 gap-y-1">
+  <!-- A page is made of blocks, each one about a single thing. 页面由多个区块组成，每个区块只展示一项内容 -->
+  <section class="min-w-0 rounded-xl bg-panel p-4 shadow-block md:p-5">
+    <header v-if="title || description || $slots.extra" class="flex flex-wrap items-center gap-x-4 gap-y-2" :class="{ 'mb-3': $slots.default, 'min-h-8': $slots.extra }">
       <div class="min-w-fit flex-1">
         <h2 v-if="title" class="text-base font-medium">
           {{ title }}

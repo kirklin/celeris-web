@@ -18,14 +18,16 @@ const items = computed(() => {
 
 <template>
   <PageContainer>
-    <div class="w-full max-w-2xl">
-      <div class="mb-6 flex items-center gap-4">
-        <NAvatar round :size="64" :src="userStore.userInfo?.avatarUrl" />
-        <h1 class="text-xl font-medium">
-          {{ userStore.userInfo?.fullName ?? userStore.userInfo?.username }}
-        </h1>
+    <PageSection>
+      <div class="w-full max-w-2xl">
+        <div class="mb-6 flex items-center gap-4">
+          <NAvatar round :size="64" :src="userStore.userInfo?.avatarUrl" />
+          <h1 class="text-xl font-medium">
+            {{ userStore.userInfo?.fullName ?? userStore.userInfo?.username }}
+          </h1>
+        </div>
+        <InfoList :items="items" />
       </div>
-      <InfoList :items="items" />
-    </div>
+    </PageSection>
   </PageContainer>
 </template>

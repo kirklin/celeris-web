@@ -24,6 +24,8 @@ const table = useTable({
 
 <template>
   <PageContainer>
-    <CATable :table="table" />
+    <PageSection>
+      <CATable :table="table" />
+    </PageSection>
   </PageContainer>
 </template>

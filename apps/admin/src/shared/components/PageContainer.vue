@@ -10,7 +10,7 @@ const { hasBackTop = true } = defineProps<{
   <!-- A real element around it, because pages are animated. 最外层是真实元素，页面切换动画需要 -->
   <div class="h-full">
     <NScrollbar class="h-full">
-      <div class="flex flex-col gap-8 p-4 md:p-6">
+      <div class="flex flex-col gap-3 p-3 md:gap-4 md:p-4">
         <slot />
       </div>
       <NBackTop v-if="hasBackTop" :right="24" :bottom="24" />

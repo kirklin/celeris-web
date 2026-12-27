@@ -16,14 +16,16 @@ const items = computed(() => [
 
 <template>
   <PageContainer>
-    <div class="flex w-full max-w-2xl flex-col gap-6">
-      <ResultHeader is-success :title="t('examples.result.successTitle')" :description="t('examples.result.successHint')" />
-      <InfoList :items="items" />
-      <div>
-        <NButton type="primary" @click="router.push(PageConstants.ROOT)">
-          {{ t("common.backHome") }}
-        </NButton>
+    <PageSection>
+      <div class="flex w-full max-w-2xl flex-col gap-6">
+        <ResultHeader is-success :title="t('examples.result.successTitle')" :description="t('examples.result.successHint')" />
+        <InfoList :items="items" />
+        <div>
+          <NButton type="primary" @click="router.push(PageConstants.ROOT)">
+            {{ t("common.backHome") }}
+          </NButton>
+        </div>
       </div>
-    </div>
+    </PageSection>
   </PageContainer>
 </template>
