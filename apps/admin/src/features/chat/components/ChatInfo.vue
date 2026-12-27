@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useChat } from "../useChat";
-import AssistantAvatar from "./AssistantAvatar.vue";
 import AssistantForm from "./AssistantForm.vue";
 import ConversationMenu from "./ConversationMenu.vue";
 
@@ -18,7 +17,7 @@ const ratings = computed(() => [
   <aside class="flex h-full flex-col">
     <div class="shrink-0 border-b border-border p-4">
       <div class="flex items-center gap-3">
-        <AssistantAvatar :name="assistant.name" />
+        <NameAvatar :name="assistant.name" />
         <h2 class="min-w-0 flex-1 truncate font-medium">
           {{ assistant.name }}
         </h2>

@@ -3,7 +3,6 @@ import type { VirtualListInst } from "naive-ui";
 import type { ChatMessage } from "../types";
 import { formatToDateTime } from "@celeris/core/utils";
 import { useChat } from "../useChat";
-import AssistantAvatar from "./AssistantAvatar.vue";
 
 const { t } = useI18n();
 const { assistant, conversation, replyingId } = useChat();
@@ -29,7 +28,7 @@ watch([() => conversation.value?.id, () => items.value.length], async () => {
 <template>
   <div>
     <div v-if="!items.length" class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
-      <AssistantAvatar :name="assistant.name" :size="48" />
+      <NameAvatar :name="assistant.name" :size="48" />
       <h2 class="text-xl font-medium">
         {{ assistant.name }}
       </h2>
@@ -47,7 +46,7 @@ watch([() => conversation.value?.id, () => items.value.length], async () => {
             </p>
           </div>
           <div v-else class="flex gap-3">
-            <AssistantAvatar :name="assistant.name" :size="28" />
+            <NameAvatar :name="assistant.name" :size="28" />
             <span v-if="item.isWaiting" class="flex h-7 items-center gap-1" role="status" :aria-label="t('chat.replying')">
               <span v-for="index in 3" :key="index" class="size-1.5 animate-pulse rounded-full bg-subtle-foreground" :style="{ animationDelay: `${index * 150}ms` }" />
             </span>

@@ -20,6 +20,7 @@ declare module 'vue' {
     CASegmented: typeof import('@celeris/vue')['CASegmented']
     CATable: typeof import('@celeris/vue')['CATable']
     InfoList: typeof import('./../src/shared/components/InfoList.vue')['default']
+    NameAvatar: typeof import('./../src/shared/components/NameAvatar.vue')['default']
     NAvatar: typeof import('naive-ui')['NAvatar']
     NBackTop: typeof import('naive-ui')['NBackTop']
     NButton: typeof import('naive-ui')['NButton']

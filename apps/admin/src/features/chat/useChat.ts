@@ -1,5 +1,5 @@
 import type { Assistant, ChatMessage, Conversation } from "./types";
-import { createLocalId } from "./createLocalId";
+import { createLocalId } from "~/shared/createLocalId";
 import { createDemoAssistants, createDemoConversations } from "./demoData";
 
 // How long the demo waits before it answers

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useChat } from "../useChat";
-import AssistantAvatar from "./AssistantAvatar.vue";
 import AssistantForm from "./AssistantForm.vue";
 
 const { t } = useI18n();
@@ -35,7 +34,7 @@ const results = computed(() => {
             :aria-current="id === selected.id"
             @click="selectAssistant(id)"
           >
-            <AssistantAvatar :name="name" />
+            <NameAvatar :name="name" />
             <span class="min-w-0 flex-1">
               <span class="block truncate">{{ name }}</span>
               <span class="block truncate text-sm text-muted-foreground">{{ description }}</span>
