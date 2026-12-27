@@ -18,25 +18,25 @@ const { isBackendPermissionMode, isRolePermissionMode, isRouteMappingPermissionM
 const menuModuleList: MenuModule[] = loadMenusFromModules(import.meta.glob<{ default: any }>("./modules/**/*.ts", { eager: true }));
 const staticMenus: Menu[] = menuModuleList.map(transformMenuModule);
 
+// Menus come from the store or from the modules, so they are copied before anything is changed.
+// Changing them in place would lose items for good and trigger every other component that reads them.
+// 菜单来自 store 或静态模块，修改前先复制。直接修改会永久丢失菜单项，并触发其他使用菜单的组件。
+function copyVisibleMenus(menus: Menu[]): Menu[] {
+  return menus
+    .filter(menu => !menu.meta?.shouldHideInMenu && !menu.shouldHideMenu)
+    .map(menu => ({ ...menu, children: menu.children && copyVisibleMenus(menu.children) }));
+}
+
 // Filter menus based on the current permission mode
 function filterMenusByPermissionMode(menus: Menu[]): Menu[] {
   const permissionStore = usePermissionStore();
 
-  // Recursively filter out hidden menus
-  const filterMenu = (menu: Menu): boolean => {
-    const show = !menu.meta?.shouldHideInMenu && !menu.shouldHideMenu;
-    if (show && menu.children) {
-      menu.children = menu.children.filter(filterMenu);
-    }
-    return show;
-  };
-
   if (toValue(isBackendPermissionMode)) {
-    return permissionStore.getBackendMenuList.filter(filterMenu);
+    return copyVisibleMenus(permissionStore.getBackendMenuList);
   } else if (toValue(isRouteMappingPermissionMode)) {
-    return permissionStore.getFrontendMenuList.filter(filterMenu);
+    return copyVisibleMenus(permissionStore.getFrontendMenuList);
   } else {
-    return menus.filter(filterMenu);
+    return copyVisibleMenus(menus);
   }
 }
 
