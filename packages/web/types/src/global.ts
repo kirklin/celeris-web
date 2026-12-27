@@ -1,10 +1,8 @@
-import type { PropType as VuePropType } from "vue";
-
-export declare global {
+declare global {
   // define global types
 
   type AnyFn = (...args: any[]) => any;
-  export interface AnyObject {
+  interface AnyObject {
     [key: string]: unknown;
   }
   type Awaitable<T> = Promise<T> | T;
@@ -41,5 +39,7 @@ export declare global {
   type NoInfer<T> = [T][T extends any ? 0 : never];
 
   // vue
-  type PropType<T> = VuePropType<T>;
+  type PropType<T> = import("vue").PropType<T>;
 }
+
+export {};
