@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import type { Menu } from "@celeris/types";
-import type { ScrollbarInst } from "naive-ui";
-import type { SearchGroup, SearchGroupItem, SearchGroups } from "~/component/SearchDialog/src/types";
-import { isWindows } from "@celeris/utils";
+import type { SearchGroupItem, SearchGroups } from "~/component/SearchDialog/src/types";
+import { isMacOS } from "@celeris/utils";
 import Highlighter from "headless-highlighter";
 import { useSearchDialog } from "~/composables/useSearchDialog";
-import { getShallowMenus } from "~/router/menus";
+import { getMenus } from "~/router/menus";
+import { usePermissionStore } from "~/store/modules/permission";
 
 const SearchIcon = "tabler:search";
 const ArrowEnterIcon = "fluent:arrow-enter-left-24-regular";
@@ -15,47 +15,59 @@ const CloseIcon = "tabler:x";
 const { toggle: toggleFullScreen } = useFullscreen();
 
 const router = useRouter();
+const permissionStore = usePermissionStore();
 const { t, te } = useI18n();
 const isDialogVisible = ref(false);
 const search = ref("");
 const activeItem = ref<null | string | number>(null);
-const scrollContent = ref<(ScrollbarInst & { $el: any }) | null>(null);
 
 function i18nRender(key: string) {
   return te(key) ? t(key) : key;
 }
 
-function createRouterSearchGroupItem(item: Menu): SearchGroupItem {
-  return {
-    iconName: item.icon,
-    iconImage: null,
-    key: item.path,
-    title: `${t("searchDialog.go")}${i18nRender(item.name)}`,
-    label: t("searchDialog.shortcut"),
-    action() {
-      router.push({ path: item.path });
-    },
-  };
+// Only the pages themselves can be opened, their parents are shown as a prefix
+// 只列出可以打开的页面，上级菜单作为前缀显示
+function createPageItems(menus: Menu[], parents: string[] = []): SearchGroupItem[] {
+  return menus.flatMap((item) => {
+    const titles = [...parents, i18nRender(item.name)];
+    if (item.children?.length) {
+      return createPageItems(item.children, titles);
+    }
+    return {
+      iconName: item.icon ?? item.meta?.icon,
+      iconImage: null,
+      key: item.path,
+      title: titles.join(" / "),
+      label: t("searchDialog.shortcut"),
+      action() {
+        router.push({ path: item.path });
+      },
+    };
+  });
 }
 
-// 获取菜单数据
-const shallowMenus = getShallowMenus();
-const applicationRouterSearchGroupData: SearchGroup = reactive({
-  name: t("searchDialog.applications"),
-  items: shallowMenus.map(createRouterSearchGroupItem),
+// Computed, so that it follows the language and the menus of the current role
+// 使用计算属性，跟随当前语言和角色菜单变化
+const pageItems = computed(() => {
+  // The router is not reactive, the store tells when its routes were rebuilt
+  // 路由本身不是响应式的，由 store 告知路由何时重新生成
+  void permissionStore.getLastMenuBuildTime;
+  return createPageItems(getMenus());
 });
-
-const searchGroups = ref<SearchGroups>([
-  applicationRouterSearchGroupData,
+const searchGroups = computed<SearchGroups>(() => [
+  {
+    name: t("searchDialog.applications"),
+    items: pageItems.value,
+  },
   {
     name: t("searchDialog.chatBot"),
     items: [
       {
         iconName: null,
         iconImage: "https://avatars.githubusercontent.com/u/17453452",
-        key: 4,
-        title: "产品经理",
-        label: "负责产品规划和功能开发的专业人员",
+        key: "assistant",
+        title: t("searchDialog.assistant.title"),
+        label: t("searchDialog.assistant.description"),
         action() {
           router.push({ path: "/chat" });
         },
@@ -68,8 +80,8 @@ const searchGroups = ref<SearchGroups>([
       {
         iconName: FullScreenIcon,
         iconImage: null,
-        key: 7,
-        title: "Toggle fullscreen",
+        key: "fullscreen",
+        title: t("layouts.header.toggleFullScreen"),
         label: t("searchDialog.action"),
         action() {
           toggleFullScreen();
@@ -80,7 +92,7 @@ const searchGroups = ref<SearchGroups>([
 ]);
 
 const keywords = computed<string[]>(() => {
-  return search.value.length > 1 ? search.value.split(" ").filter(k => k) : [];
+  return search.value.split(/\s+/).filter(Boolean);
 });
 
 const filteredGroups = computed<SearchGroups>(() => {
@@ -105,93 +117,74 @@ const filteredFlattenItems = computed<SearchGroupItem[]>(() => {
   return filteredGroups.value.flatMap(group => group.items);
 });
 
-function resetValues() {
-  search.value = "";
-  activeItem.value = null;
-}
-function openDialog(e?: MouseEvent) {
-  if (!isDialogVisible.value) {
-    isDialogVisible.value = true;
-    setTimeout(resetValues, 100);
+// The first result is always preselected, so Enter works right away
+// 始终预选第一个结果，按回车即可打开
+watch(filteredFlattenItems, (items) => {
+  if (!items.some(item => item.key === activeItem.value)) {
+    activeItem.value = items[0]?.key ?? null;
   }
-  return e;
+}, { immediate: true });
+
+function openDialog() {
+  search.value = "";
+  activeItem.value = filteredFlattenItems.value[0]?.key ?? null;
+  isDialogVisible.value = true;
 }
 
 function closeDialog() {
   isDialogVisible.value = false;
-  resetValues();
 }
+
 function executeAction(action: () => void) {
-  action();
   closeDialog();
+  action();
 }
-function updateActiveItem(increment: number) {
-  const currentIndex = filteredFlattenItems.value.findIndex(item => item.key === activeItem.value);
-  const lastIndex = filteredFlattenItems.value.length - 1;
 
-  if (activeItem.value === null) {
-    activeItem.value = filteredFlattenItems.value[0].key;
-  } else if (currentIndex === 0 && increment === -1) {
-    activeItem.value = filteredFlattenItems.value[lastIndex].key;
-  } else if (currentIndex === lastIndex && increment === 1) {
-    activeItem.value = filteredFlattenItems.value[0].key;
-  } else {
-    activeItem.value = filteredFlattenItems.value[currentIndex + increment].key;
+function moveActiveItem(increment: 1 | -1) {
+  const items = filteredFlattenItems.value;
+  if (!items.length) {
+    return;
   }
-  centerActiveItem();
+  const currentIndex = items.findIndex(item => item.key === activeItem.value);
+  activeItem.value = items[(currentIndex + increment + items.length) % items.length].key;
+  nextTick(() => {
+    document.getElementById(String(activeItem.value))?.scrollIntoView({ block: "nearest" });
+  });
 }
 
-function moveNextItem() {
-  updateActiveItem(1);
-}
-
-function movePrevItem() {
-  updateActiveItem(-1);
-}
-
-function performAction() {
+function performAction(event: KeyboardEvent) {
+  // Enter also confirms a candidate of an input method
+  // 输入法选词时也会触发回车
+  if (event.isComposing) {
+    return;
+  }
   const item = filteredFlattenItems.value.find(item => item.key === activeItem.value);
   if (item) {
     executeAction(item.action);
   }
 }
-function centerActiveItem() {
-  const element = document.getElementById(activeItem.value?.toString() || "");
-  if (element && scrollContent.value) {
-    element.scrollIntoView({ block: "nearest" });
-  }
-}
 
-onMounted(() => {
-  const keys = useMagicKeys();
-  const ActiveCMD = isWindows() ? keys["ctrl+k"] : keys["cmd+k"];
-  const Enter = keys.enter;
-
-  useSearchDialog().trigger(openDialog);
-
-  whenever(ActiveCMD, () => {
+useSearchDialog().trigger(openDialog);
+useEventListener(document, "keydown", (event) => {
+  const isCommandPressed = isMacOS() ? event.metaKey : event.ctrlKey;
+  if (isCommandPressed && event.key.toLowerCase() === "k") {
+    event.preventDefault();
     openDialog();
-  });
-
-  whenever(Enter, () => {
-    if (isDialogVisible.value) {
-      performAction();
-    }
-  });
+  }
 });
 </script>
 
 <template>
   <NModal v-model:show="isDialogVisible" class="search-dialog">
     <NCard
-      class="w-[650px]"
+      class="w-[650px] max-w-[calc(100vw-1rem)]"
       content-style="padding: 0;"
       :bordered="false"
       size="huge"
       role="dialog"
       aria-modal="true"
     >
-      <div class="search-dialog-action-bar rounded-2xl" @keydown.up="movePrevItem()" @keydown.down="moveNextItem()">
+      <div class="search-dialog-action-bar rounded-2xl" @keydown.up.prevent="moveActiveItem(-1)" @keydown.down.prevent="moveActiveItem(1)" @keydown.enter.prevent="performAction">
         <div class="search-input flex items-center gap-5 px-5 h-12">
           <CAIcon :name="SearchIcon" :size="16" />
           <input v-model="search" :placeholder="t('searchDialog.searchPlaceholder')" class="grow bg-transparent outline-none border-none">
@@ -201,7 +194,7 @@ onMounted(() => {
           <CAIcon :name="CloseIcon" :size="20" class="cursor-pointer" @click="closeDialog()" />
         </div>
         <NDivider />
-        <NScrollbar ref="scrollContent" style="height: 400px">
+        <NScrollbar style="height: min(400px, 60vh)">
           <div class="content-wrap">
             <div v-for="group of filteredGroups" :key="group.name" class="group">
               <div class="group-title">
@@ -305,6 +298,7 @@ onMounted(() => {
 .search-dialog .search-dialog-action-bar .content-wrap .group .group-list .item .label {
   opacity: 0.8;
   font-size: 0.9em;
+  flex-shrink: 0;
 }
 .search-dialog .search-dialog-action-bar .content-wrap .group .group-list .item.active {
   background-color: var(--hover-color);

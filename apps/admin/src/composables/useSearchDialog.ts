@@ -1,9 +1,9 @@
-import { isWindows } from "@celeris/utils";
+import { isMacOS } from "@celeris/utils";
 import { ref } from "vue";
 
 const listener = ref();
 export function useSearchDialog() {
-  const commandIcon = ref(isWindows() ? "CTRL" : "⌘");
+  const commandIcon = ref(isMacOS() ? "⌘" : "CTRL");
   return {
     commandIcon,
     trigger: (cb: () => void): void => {
