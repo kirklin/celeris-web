@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useMenuSetting } from "~/composables";
 import MenuLayout from "~/layouts/sidebar/components/Menu.vue";
 import SidebarFooter from "./components/SidebarFooter.vue";
 import SidebarHeader from "./components/SidebarHeader.vue";
@@ -8,23 +7,26 @@ defineOptions({
   name: "SidebarLayout",
 });
 
-const isCollapse = useMenuSetting().getCollapsed;
-
-const sidebar = ref(null);
+withDefaults(
+  defineProps<{
+    collapsed?: boolean;
+  }>(),
+  { collapsed: false },
+);
 </script>
 
 <template>
   <aside
     id="sidebar"
     class="sidebar flex flex-col h-full"
-    :class="{ collapsed: isCollapse, opened: !isCollapse }"
+    :class="{ collapsed, opened: !collapsed }"
   >
-    <div ref="sidebar" class="sidebar-wrap grow flex flex-col">
-      <SidebarHeader :collapsed="isCollapse" />
+    <div class="sidebar-wrap grow flex flex-col">
+      <SidebarHeader :collapsed="collapsed" />
       <NScrollbar>
-        <MenuLayout :collapsed="isCollapse" />
+        <MenuLayout :collapsed="collapsed" />
       </NScrollbar>
-      <SidebarFooter :collapsed="isCollapse" />
+      <SidebarFooter :collapsed="collapsed" />
     </div>
   </aside>
 </template>
