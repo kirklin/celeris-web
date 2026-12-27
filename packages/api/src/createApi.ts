@@ -5,6 +5,7 @@ import type {
   ApprovalForm,
   ApprovalRequest,
   ApprovalSubmission,
+  Conversation,
   DataOverview,
   Department,
   Group,
@@ -13,6 +14,8 @@ import type {
   LoginResult,
   Member,
   MemberInput,
+  Message,
+  MessageInput,
   OrganizationSettings,
   ServerPage,
   UserAnalysis,
@@ -37,6 +40,8 @@ const API = {
   RemoveGroup: "/organization/groups/remove",
   OrganizationSettings: "/organization/settings",
   DisbandOrganization: "/organization/disband",
+  Conversations: "/message/conversations",
+  Messages: "/message/messages",
   ApprovalForms: "/approval/forms",
   ApprovalRequests: "/approval/requests",
   ApprovalDecisions: "/approval/decisions",
@@ -121,6 +126,12 @@ export function createApi(client: HttpClient) {
     disbandOrganization: () => client.post<void>(API.DisbandOrganization),
 
     /**
+     * Send a message to a conversation
+     * 向会话发送消息
+     */
+    sendMessage: (message: MessageInput) => client.post<Message>(API.Messages, message, { errorMessageMode: "none" }),
+
+    /**
      * Hand in a request for approval
      * 提交审批申请
      */
@@ -160,6 +171,7 @@ function createQueries(client: HttpClient) {
     members: () => ({ queryKey: ["organization", "members"], queryFn: get<Member[]>(API.Members) }),
     groups: () => ({ queryKey: ["organization", "groups"], queryFn: get<Group[]>(API.Groups) }),
     organizationSettings: () => ({ queryKey: ["organization", "settings"], queryFn: get<OrganizationSettings>(API.OrganizationSettings) }),
+    conversations: () => ({ queryKey: ["message", "conversations"], queryFn: get<Conversation[]>(API.Conversations) }),
     approvalForms: () => ({ queryKey: ["approval", "forms"], queryFn: get<ApprovalForm[]>(API.ApprovalForms) }),
     approvalRequests: () => ({ queryKey: ["approval", "requests"], queryFn: get<ApprovalRequest[]>(API.ApprovalRequests) }),
   };

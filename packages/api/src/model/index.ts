@@ -3,5 +3,6 @@
 export * from "./approval";
 export * from "./auth";
 export * from "./dashboard";
+export * from "./message";
 export * from "./organization";
 export * from "./page";
