@@ -28,11 +28,7 @@ export function configVitePlugins(
 
   // Add the Vue plugin.
   // 添加 Vue 插件
-  vitePlugins.push(vue({
-    script: {
-      defineModel: true,
-    },
-  }));
+  vitePlugins.push(vue());
 
   // Add the Vue JSX plugin.
   // 添加 Vue JSX 插件
