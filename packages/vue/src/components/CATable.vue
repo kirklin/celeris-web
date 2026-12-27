@@ -30,7 +30,7 @@ defineProps<{
       </thead>
       <tbody>
         <tr v-for="row in table.getRowModel().rows" :key="row.id" class="border-b border-border transition-colors hover:bg-hover">
-          <td v-for="cell in row.getAllCells()" :key="cell.id" class="h-11 px-3">
+          <td v-for="cell in row.getAllCells()" :key="cell.id" class="h-11 px-3 py-2">
             <FlexRender :cell="cell" />
           </td>
         </tr>

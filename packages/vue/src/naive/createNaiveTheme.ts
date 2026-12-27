@@ -66,6 +66,9 @@ export function createNaiveTheme(tokens: ThemeTokens): GlobalThemeOverrides {
     Card: { borderRadius: "8px", titleFontSizeMedium: "16px" },
     Dialog: { borderRadius: "12px", titleFontSize: "16px" },
     Drawer: { titleFontSize: "16px" },
+    // Room for an error between two fields, so that it clearly belongs to the one above
+    // 为两个输入项之间的错误提示留出空间，明确它属于上方的输入项
+    Form: { feedbackHeightSmall: "28px", feedbackHeightMedium: "30px", feedbackHeightLarge: "32px" },
     DataTable: { thTextColor: tokens.mutedForeground, thFontWeight: "400" },
     Alert: { borderRadius: "8px" },
     Tabs: { tabTextColorActiveLine: link, tabTextColorHoverLine: tokens.foreground, barColor: primary },
