@@ -1,9 +1,11 @@
-<script setup lang="ts" generic="T">
-import type { Table } from "@tanstack/vue-table";
+<script setup lang="ts">
+import type { Table_Core } from "@tanstack/vue-table";
 import { FlexRender } from "@tanstack/vue-table";
 
 defineProps<{
-  table: Table<T>;
+  // The table only uses the core API, so it takes a table with any set of features
+  // 只用到核心接口，因此可以接收启用了任意功能的表格
+  table: Table_Core<any, any>;
 }>();
 </script>
 
@@ -21,10 +23,7 @@ defineProps<{
           class="font-bold!"
           scope="col"
         >
-          <FlexRender
-            :render="header.column.columnDef.header"
-            :props="header.getContext()"
-          />
+          <FlexRender :header="header" />
         </th>
       </tr>
     </thead>
@@ -34,15 +33,12 @@ defineProps<{
         :key="row.id"
       >
         <td
-          v-for="(cell) in row.getVisibleCells()"
+          v-for="(cell) in row.getAllCells()"
           :key="cell.id"
         >
           <div>
             <div>
-              <FlexRender
-                :render="cell.column.columnDef.cell"
-                :props="cell.getContext()"
-              />
+              <FlexRender :cell="cell" />
             </div>
           </div>
         </td>
