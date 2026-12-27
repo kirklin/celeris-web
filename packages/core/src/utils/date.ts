@@ -26,3 +26,14 @@ export function formatToDateTime(date?: dayjs.ConfigType, format = DATE_TIME_FOR
 export function formatToDate(date?: dayjs.ConfigType, format = DATE_FORMAT): string {
   return dayjs(date).format(format);
 }
+
+/**
+ * How many days lie between a moment and now, by the calendar: 23:59 yesterday is one day ago at 00:01
+ * 某个时刻距今的天数，按日期计算：00:01 时，昨天 23:59 算作一天前
+ *
+ * @param time The moment, in milliseconds 某个时刻，毫秒时间戳
+ * @param now Now, in milliseconds 当前时间，毫秒时间戳
+ */
+export function getDaysAgo(time: number, now = Date.now()): number {
+  return dayjs(now).startOf("day").diff(dayjs(time).startOf("day"), "day");
+}

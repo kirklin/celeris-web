@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatToDate, formatToDateTime } from "../date";
+import { formatToDate, formatToDateTime, getDaysAgo } from "../date";
 
 describe("formatToDate function", () => {
   it("should return formatted date when given a valid date object", () => {
@@ -38,5 +38,14 @@ describe("formatToDateTime function", () => {
     const expectedOutput = "Invalid Date";
     const actualOutput = formatToDateTime(invalidDate);
     expect(actualOutput).toBe(expectedOutput);
+  });
+});
+
+describe("getDaysAgo", () => {
+  it("counts by the calendar, not by 24 hours", () => {
+    const justAfterMidnight = new Date(2026, 5, 2, 0, 1).getTime();
+    expect(getDaysAgo(new Date(2026, 5, 2, 0, 0).getTime(), justAfterMidnight)).toBe(0);
+    expect(getDaysAgo(new Date(2026, 5, 1, 23, 59).getTime(), justAfterMidnight)).toBe(1);
+    expect(getDaysAgo(new Date(2026, 4, 31, 12).getTime(), justAfterMidnight)).toBe(2);
   });
 });
