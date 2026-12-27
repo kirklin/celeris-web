@@ -20,16 +20,11 @@ function initializeHttpRequest() {
       return userStore.getToken;
     },
   }));
-  HttpRequestEngine.setTimeoutHandler(() => {
-    const userStore = useUserStoreWithOut();
-    userStore.setToken(undefined);
-    userStore.logout(true).then(() => {});
-  });
-  HttpRequestEngine.setUnauthorizedHandler(() => {
-    const userStore = useUserStoreWithOut();
-    userStore.setToken(undefined);
-    userStore.logout(true).then(() => {});
-  });
+  const handleSessionExpired = () => {
+    void useUserStoreWithOut().handleSessionExpired();
+  };
+  HttpRequestEngine.setTimeoutHandler(handleSessionExpired);
+  HttpRequestEngine.setUnauthorizedHandler(handleSessionExpired);
   HttpRequestEngine.setMessageHandler((message, mode) => {
     if (mode === "message") {
       _message.info(message);

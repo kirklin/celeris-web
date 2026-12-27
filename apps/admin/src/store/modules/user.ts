@@ -1,6 +1,6 @@
 import type { RoleConstants } from "@celeris/constants";
 import type { MessageMode } from "@celeris/request";
-import type { UserInfo } from "@celeris/types/src/user";
+import type { UserInfo } from "@celeris/types";
 import type { LoginParams } from "~/apis/internal/auth";
 import { PageConstants, PermissionCacheTypeConstants } from "@celeris/constants";
 import { field, getErrorMessage, logger } from "@celeris/utils";
@@ -8,6 +8,7 @@ import { defineStore } from "pinia";
 import { loginApi, logoutApi, userInfoApi } from "~/apis/internal/auth";
 import { router } from "~/router";
 import { PAGE_NOT_FOUND_ROUTE } from "~/router/routes/basic";
+import { createLoginLocation, getLoginRedirect, isPageNotFound } from "~/router/utils";
 import { DEFAULT_PROJECT_SETTING } from "~/setting/projectSetting";
 import { usePermissionStore } from "~/store/modules/permission";
 import { APP_USER_STORE_ID } from "../constants";
@@ -208,7 +209,11 @@ export const useUserStore = defineStore(APP_USER_STORE_ID, {
           permissionStore.setShouldAddRouteDynamically(true);
         }
         if (redirectToHome) {
-          await router.replace(userInfo?.homePageUrl || PageConstants.BASE_HOME);
+          const home = userInfo?.homePageUrl || PageConstants.BASE_HOME;
+          const redirect = getLoginRedirect(router.currentRoute.value);
+          // The page asked for may be out of reach for the account that logged in
+          // 登录的账号可能无权访问之前的页面
+          await router.replace(redirect && !isPageNotFound(router.resolve(redirect)) ? redirect : home);
         }
       }
       return userInfo;
@@ -245,6 +250,23 @@ export const useUserStore = defineStore(APP_USER_STORE_ID, {
       this.resetUserState();
       if (redirectToLogin) {
         await router.push(PageConstants.BASE_LOGIN);
+      }
+    },
+
+    /**
+     * The server no longer accepts the token: log in again, then come back to the current page.
+     * 服务器不再接受当前令牌：重新登录后回到当前页面。
+     */
+    async handleSessionExpired() {
+      if (!this.getToken) {
+        return;
+      }
+      this.resetUserState();
+      const { matched, fullPath } = router.currentRoute.value;
+      // During the first navigation nothing is matched yet, and the permission guard redirects by itself
+      // 首次导航时还没有匹配的路由，由权限守卫负责跳转
+      if (matched.length) {
+        await router.push(createLoginLocation(fullPath));
       }
     },
   },
