@@ -16,10 +16,6 @@ export function useHeaderSetting() {
   // Get whether to show the search
   const getShouldShowSearch = computed(() => appStore.getHeaderSetting.shouldShowSearch);
 
-  // 获取是否显示通知
-  // Get whether to show the notice
-  const getShouldShowNotice = computed(() => appStore.getHeaderSetting.shouldShowNotice);
-
   // 获取是否显示设置抽屉
   // Get whether to show the setting drawer
   const getShouldShowSettingDrawer = computed(() => appStore.getHeaderSetting.shouldShowSettingDrawer);
@@ -45,7 +41,6 @@ export function useHeaderSetting() {
     getShouldShowHeader,
     getShouldShowFullScreen,
     getShouldShowSearch,
-    getShouldShowNotice,
     getShouldShowSettingDrawer,
     setShouldShowSettingDrawer,
     toggleShouldShowSettingDrawer,

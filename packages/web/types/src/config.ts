@@ -2,8 +2,6 @@ import type {
   PermissionCacheTypeConstants,
   PermissionModeConstants,
   RouterTransitionConstants,
-  SessionTimeoutProcessingConstants,
-  SettingButtonPositionConstants,
 } from "@celeris/constants";
 
 export interface MenuSetting {
@@ -20,9 +18,6 @@ export interface HeaderSetting {
   // 是否显示搜索
   // Whether to display the search
   shouldShowSearch: boolean;
-  // 是否显示通知
-  // Whether to display the notice
-  shouldShowNotice: boolean;
   // 是否显示设置抽屉
   // Whether to display the setting drawer
   shouldShowSettingDrawer: boolean;
@@ -85,10 +80,6 @@ export interface ProjectSetting {
   // Whether to display the dark mode toggle button
   shouldShowDarkModeToggle: boolean;
 
-  // 配置按钮显示位置
-  // The position of the setting button display
-  settingButtonPosition: SettingButtonPositionConstants;
-
   // 权限模式
   // The permission mode
   permissionMode: PermissionModeConstants;
@@ -96,10 +87,6 @@ export interface ProjectSetting {
   // 权限缓存类型
   // The permission cache type
   permissionCacheType: PermissionCacheTypeConstants;
-
-  // 会话超时处理方式
-  // The session timeout processing method
-  sessionTimeoutProcessing: SessionTimeoutProcessingConstants;
 
   // 主界面全屏显示，不显示菜单和顶部
   // Whether to display the main interface in full screen, without menu and top bar
@@ -129,10 +116,6 @@ export interface ProjectSetting {
   // Whether to enable keep-alive for page layout
   shouldOpenKeepAlive: boolean;
 
-  // 锁屏时间
-  // The lock screen time
-  lockTime: number;
-
   // 是否显示面包屑
   // Whether to display the breadcrumb
   shouldShowBreadCrumb: boolean;
@@ -141,10 +124,6 @@ export interface ProjectSetting {
   // Whether to display the breadcrumb icon
   shouldShowBreadCrumbIcon: boolean;
 
-  // 是否使用 error-handler-plugin
-  // Whether to use the error-handler-plugin
-  shouldUseErrorHandle: boolean;
-
   // 是否开启返回顶部
   // Whether to enable the back to top function
   shouldUseOpenBackTop: boolean;
@@ -152,10 +131,6 @@ export interface ProjectSetting {
   // 是否可以嵌入 iframe 页面
   // Whether to embed iframe pages
   canEmbedIFramePage: boolean;
-
-  // 是否在切换界面时删除未关闭的消息并通知
-  // Whether to delete unclosed messages and notify when switching pages
-  shouldCloseMessageOnSwitch: boolean;
 
   // 是否在切换界面时取消已发送但未响应的 http 请求
   // Whether to cancel sent but unresponsive http requests when switching pages

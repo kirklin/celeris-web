@@ -38,15 +38,3 @@ export enum PermissionCacheTypeConstants {
    */
   SESSION_STORAGE = "SESSION_STORAGE",
 }
-
-// 会话超时处理方式的枚举类型
-// Enum type for session timeout processing method
-export enum SessionTimeoutProcessingConstants {
-  // 路由跳转
-  // Route jump
-  ROUTE_JUMP,
-
-  // 页面覆盖
-  // Page coverage
-  PAGE_COVERAGE,
-}
