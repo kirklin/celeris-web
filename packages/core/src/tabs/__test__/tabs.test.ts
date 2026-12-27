@@ -36,7 +36,12 @@ describe("tabs", () => {
     expect(paths(getRecentTabs(open("/a", "/b"), pinned, 3))).toEqual(["/b"]);
   });
 
-  it("shows as many recent tabs as fit, the most recent one last", () => {
+  it("shows as many recent tabs as fit", () => {
     expect(paths(getRecentTabs(open("/a", "/b", "/c", "/d"), [], 3))).toEqual(["/b", "/c", "/d"]);
+    expect(paths(getRecentTabs(open("/a", "/b", "/c", "/d", "/a"), [], 3))).toEqual(["/a", "/c", "/d"]);
+  });
+
+  it("keeps every tab in its place when an open one is used again", () => {
+    expect(paths(getRecentTabs(open("/a", "/b", "/c", "/a"), [], 3))).toEqual(["/a", "/b", "/c"]);
   });
 });
