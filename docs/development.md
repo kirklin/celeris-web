@@ -137,4 +137,4 @@ Colors are CSS variables, available as Tailwind classes. Surfaces go from `bg-fr
 pnpm run release
 ```
 
-This raises the version and pushes a `v*` tag. GitHub Actions then publishes the packages. A new package has to be published once by hand before it can be set up as a trusted publisher on npm.
+This raises the version and pushes a `v*` tag. GitHub Actions then creates the GitHub release, and publishes the packages if the repository variable `NPM_PUBLISH` is `true`. A new package has to be published once by hand before it can be set up as a trusted publisher on npm.

@@ -9,7 +9,9 @@ jobs:
   release:
     uses: sxzz/workflows/.github/workflows/release.yml@v1
     with:
-      publish: true
+      # Every tag gets a GitHub release. The npm packages follow once the repository variable is set.
+      # 每个标签都会生成 GitHub Release，设置仓库变量后才会同时发布 npm 包。
+      publish: ${{ vars.NPM_PUBLISH == 'true' }}
     permissions:
       contents: write
       id-token: write

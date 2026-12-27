@@ -137,4 +137,4 @@ mock 接口不保存修改，刷新页面后恢复初始数据。数据中的文
 pnpm run release
 ```
 
-该命令会更新版本号并推送 `v*` 标签，随后由 GitHub Actions 发布。新的包需要先手动发布一次，才能在 npm 上设置为可信发布。
+该命令会更新版本号并推送 `v*` 标签，随后由 GitHub Actions 生成 GitHub Release。仓库变量 `NPM_PUBLISH` 为 `true` 时，会同时发布 npm 包。新的包需要先手动发布一次，才能在 npm 上设置为可信发布。
