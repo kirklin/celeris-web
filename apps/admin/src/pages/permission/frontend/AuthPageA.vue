@@ -2,10 +2,11 @@
 import { RoleConstants } from "@celeris/constants";
 
 const { t } = useI18n();
+const { getRoleLabel } = useRoleLabel();
 </script>
 
 <template>
-  <NCard :title="t('page.permission.roleButtonText', { role: RoleConstants.ADMIN })" />
+  <NCard :title="t('page.permission.roleButtonText', { role: getRoleLabel(RoleConstants.ADMIN) })" />
 </template>
 
 <style scoped>
