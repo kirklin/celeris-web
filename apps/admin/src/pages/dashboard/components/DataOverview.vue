@@ -52,56 +52,57 @@ function generateSeries(name: string, lineColor: string, itemBorderColor: string
 }
 const loading = ref<boolean>(true);
 const { getDarkMode } = useThemeSetting();
-const renderData = computed(() => [
+const { t } = useI18n();
+const xAxis = ref<string[]>([]);
+const overview = ref<Record<string, { count: number; value: number[] }>>({});
+
+const metrics = computed(() => [
   {
-    title: "用户数",
-    value: 1902,
-    prefix: {
-      icon: "tabler:user-square-rounded",
-      background: getDarkMode.value ? "#593E2F" : "#FFE4BA",
-      iconColor: getDarkMode.value ? "#F29A43" : "#F77234",
-    },
+    name: "users",
+    title: t("page.dashboard.users"),
+    icon: "tabler:user-square-rounded",
+    background: getDarkMode.value ? "#3F385E" : "#F5E8FF",
+    iconColor: getDarkMode.value ? "#8558D3" : "#722ED1",
+    lineColor: "#722ED1",
+    borderColor: "#F5E8FF",
   },
   {
-    title: "总对话数",
-    value: 2445,
-    prefix: {
-      icon: "tabler:messages",
-      background: getDarkMode.value ? "#3D5A62" : "#E8FFFB",
-      iconColor: getDarkMode.value ? "#6ED1CE" : "#33D1C9",
-    },
+    name: "conversations",
+    title: t("page.dashboard.conversations"),
+    icon: "tabler:messages",
+    background: getDarkMode.value ? "#593E2F" : "#FFE4BA",
+    iconColor: getDarkMode.value ? "#F29A43" : "#F77234",
+    lineColor: "#F77234",
+    borderColor: "#FFE4BA",
   },
   {
-    title: "被复制对话数",
-    value: 3034,
-    prefix: {
-      icon: "tabler:message",
-      background: getDarkMode.value ? "#354276" : "#E8F3FF",
-      iconColor: getDarkMode.value ? "#4A7FF7" : "#165DFF",
-    },
+    name: "copied",
+    title: t("page.dashboard.copied"),
+    icon: "tabler:message",
+    background: getDarkMode.value ? "#3D5A62" : "#E8FFFB",
+    iconColor: getDarkMode.value ? "#6ED1CE" : "#33D1C9",
+    lineColor: "#33D1C9",
+    borderColor: "#E8FFFB",
   },
   {
-    title: "点赞数",
-    value: 1275,
-    prefix: {
-      icon: "tabler:thumb-up-filled",
-      background: getDarkMode.value ? "#3F385E" : "#F5E8FF",
-      iconColor: getDarkMode.value ? "#8558D3" : "#722ED1",
-    },
+    name: "likes",
+    title: t("page.dashboard.likes"),
+    icon: "tabler:thumb-up-filled",
+    background: getDarkMode.value ? "#354276" : "#E8F3FF",
+    iconColor: getDarkMode.value ? "#4A7FF7" : "#165DFF",
+    lineColor: "#3469FF",
+    borderColor: "#E8F3FF",
   },
 ]);
-const xAxis = ref<string[]>([]);
-const userData = ref<number[]>([]);
-const totalConversationData = ref<number[]>([]);
-const copiedConversationData = ref<number[]>([]);
-const likedResponsesData = ref<number[]>([]);
 const { chartOption } = useChartOption((isDark: boolean) => {
   return {
     grid: {
-      left: "2.6%",
-      right: "4",
-      top: "40",
-      bottom: "40",
+      left: 0,
+      right: 4,
+      top: 40,
+      bottom: 0,
+      outerBoundsMode: "same",
+      outerBoundsContain: "axisLabel",
     },
     xAxis: {
       type: "category",
@@ -110,15 +111,10 @@ const { chartOption } = useChartOption((isDark: boolean) => {
       boundaryGap: false,
       axisLabel: {
         color: "#4E5969",
-        formatter(value: number, idx: number) {
-          if (idx === 0) {
-            return "";
-          }
-          if (idx === xAxis.value.length - 1) {
-            return "";
-          }
-          return `${value}`;
-        },
+        // Keep the first and the last label inside the chart
+        // 让首尾两个标签留在图表内
+        alignMinLabel: "left",
+        alignMaxLabel: "right",
       },
       axisLine: {
         show: false,
@@ -167,77 +163,20 @@ const { chartOption } = useChartOption((isDark: boolean) => {
       },
       className: "echarts-tooltip-custom",
     },
-    graphic: {
-      elements: [
-        {
-          type: "text",
-          left: "2.6%",
-          bottom: "18",
-          style: {
-            text: "12.10",
-            textAlign: "center",
-            fill: "#4E5969",
-            fontSize: 12,
-          },
-        },
-        {
-          type: "text",
-          right: "0",
-          bottom: "18",
-          style: {
-            text: "12.17",
-            textAlign: "center",
-            fill: "#4E5969",
-            fontSize: 12,
-          },
-        },
-      ],
-    },
-    series: [
-      generateSeries(
-        "用户数",
-        "#722ED1",
-        "#F5E8FF",
-        userData.value,
-      ),
-      generateSeries(
-        "总对话数",
-        "#F77234",
-        "#FFE4BA",
-        totalConversationData.value,
-      ),
-      generateSeries(
-        "被复制对话数",
-        "#33D1C9",
-        "#E8FFFB",
-        copiedConversationData.value,
-      ),
-      generateSeries(
-        "点赞数",
-        "#3469FF",
-        "#E8F3FF",
-        likedResponsesData.value,
-      ),
-    ],
+    series: metrics.value.map(({ name, title, lineColor, borderColor }) =>
+      generateSeries(title, lineColor, borderColor, overview.value[name]?.value ?? []),
+    ),
   };
 });
 async function fetchData() {
   loading.value = true;
   try {
-    const data = await queryDataOverview();
-    xAxis.value = data.xAxis;
-    data.data.forEach((el) => {
-      if (el.name === "用户数") {
-        userData.value = el.value;
-      } else if (el.name === "总对话数") {
-        totalConversationData.value = el.value;
-      } else if (el.name === "被复制对话数") {
-        copiedConversationData.value = el.value;
-      }
-      likedResponsesData.value = el.value;
-    });
+    const { xAxis: labels, data } = await queryDataOverview();
+    xAxis.value = labels;
+    overview.value = Object.fromEntries(data.map(({ name, count, value }) => [name, { count, value }]));
   } catch {
-    loading.value = false;
+    // The request layer has already shown the error
+    // 请求层已提示错误
   } finally {
     loading.value = false;
   }
@@ -246,27 +185,19 @@ fetchData();
 </script>
 
 <template>
-  <NSpin :show="loading" style="width: 100%">
-    <NCard
-      title="数据总览"
-    >
-      <NRow justify="space-between">
-        <NCol v-for="(item, idx) in renderData" :key="idx" :span="6">
-          <NStatistic
-            :label="item.title"
-            tabular-nums
-          >
-            <span class="inline-block w-8 h-8 text-center align-baseline flex-center rounded mr-2" :style="{ background: item.prefix.background }">
-              <CAIcon :size="20" :icon="item.prefix.icon" :color="item.prefix.iconColor" />
+  <NSpin :show="loading" class="w-full">
+    <NCard :title="t('page.dashboard.overview')">
+      <NGrid cols="2 s:4" responsive="screen" :x-gap="16" :y-gap="16">
+        <NGridItem v-for="item in metrics" :key="item.name">
+          <NStatistic :label="item.title" tabular-nums>
+            <span class="inline-block w-8 h-8 text-center align-baseline flex-center rounded mr-2" :style="{ background: item.background }">
+              <CAIcon :size="20" :icon="item.icon" :color="item.iconColor" />
             </span>
-            <span>{{ item.value }}</span>
+            <span>{{ overview[item.name]?.count.toLocaleString() ?? "-" }}</span>
           </NStatistic>
-        </NCol>
-      </NRow>
-      <CACharts style="height: 320px; margin-top: 10px" :option="chartOption" />
+        </NGridItem>
+      </NGrid>
+      <CACharts style="height: 320px; margin-top: 10px" :options="chartOption" />
     </NCard>
   </NSpin>
 </template>
-
-<style scoped>
-</style>

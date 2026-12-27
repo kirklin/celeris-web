@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useThemeVars } from "@celeris/ca-components";
 
+const { t } = useI18n();
 const themeVariables = useThemeVars();
 const { chartOption } = useChartOption((isDark: boolean) => {
   return {
@@ -27,12 +28,12 @@ const { chartOption } = useChartOption((isDark: boolean) => {
       center: ["35%", "50%"],
       radius: 80,
       indicator: [
-        { name: "API调用次数" },
-        { name: "响应时间" },
-        { name: "错误率" },
-        { name: "服务器负载" },
-        { name: "用户满意度" },
-        { name: "消息处理速度" },
+        { name: t("page.dashboard.metrics.calls") },
+        { name: t("page.dashboard.metrics.responseTime") },
+        { name: t("page.dashboard.metrics.errorRate") },
+        { name: t("page.dashboard.metrics.load") },
+        { name: t("page.dashboard.metrics.satisfaction") },
+        { name: t("page.dashboard.metrics.speed") },
       ],
       axisName: {
         color: isDark ? "#ffffff" : "#1D2129",
@@ -94,9 +95,9 @@ const { chartOption } = useChartOption((isDark: boolean) => {
 <template>
   <!--  清晰地传达该模块关注的是Chatbot的技术性能方面的指标。 -->
   <NCard
-    title="技术指标综述"
+    :title="t('page.dashboard.performance')"
   >
-    <CACharts style="height: 222px" :option="chartOption" />
+    <CACharts style="height: 222px" :options="chartOption" />
   </NCard>
 </template>
 

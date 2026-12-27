@@ -5,7 +5,7 @@ export default eventHandler(async (event) => {
     const { quota } = await readBody(event);
 
     const getLineData = () => {
-      const xAxis = Array.from({ length: 12 }).fill(0).map((_item, index) => `${index + 1}日`);
+      const xAxis = Array.from({ length: 12 }).fill(0).map((_item, index) => `${index + 1}`);
       const data = {
         name: quota,
         value: Array.from({ length: 12 }).fill(0).map(() => getRandomNumber(1000, 3000)),

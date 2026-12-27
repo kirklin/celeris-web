@@ -21,10 +21,10 @@ export default eventHandler(() => {
     });
 
     const data = [
-      generateLineData("用户数"),
-      generateLineData("总对话数"),
-      generateLineData("被复制对话数"),
-      generateLineData("点赞数"),
+      generateLineData("users"),
+      generateLineData("conversations"),
+      generateLineData("copied"),
+      generateLineData("likes"),
     ];
 
     return createSuccessResponse({ xAxis, data });

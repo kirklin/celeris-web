@@ -26,9 +26,9 @@ const props = defineProps({
 });
 
 const loading = ref<boolean>(true);
-const count = ref();
+const count = ref<number>();
 const growth = ref(100);
-const chartData = ref<any>([]);
+const chartData = ref<number[]>([]);
 const themeVariables = useThemeVars();
 const { chartOption } = useChartOption(() => {
   return {
@@ -50,15 +50,12 @@ const { chartOption } = useChartOption(() => {
       trigger: "axis",
       formatter(params) {
         const [firstElement] = params as ToolTipFormatterParams[];
-        const getData = () => {
-          return firstElement.componentSubType === "line" ? firstElement.data : (firstElement.data as any)?.value;
-        };
-        if (!isNil(firstElement)) {
-          count.value = getData();
+        if (isNil(firstElement)) {
+          return "";
         }
-        return `<div>
-            <p class="tooltip-title">${getData()}</p>
-          </div>`;
+        const value = Number(firstElement.value);
+        count.value = value;
+        return `<p class="tooltip-title">${value.toLocaleString()}</p>`;
       },
     },
     series: [
@@ -66,6 +63,10 @@ const { chartOption } = useChartOption(() => {
         data: chartData.value,
         ...(props.chartType === "bar"
           ? {
+              itemStyle: {
+                color: ({ dataIndex }: { dataIndex: number }) =>
+                  dataIndex % 2 ? themeVariables.value.primaryColor : themeVariables.value.warningColor,
+              },
               type: "bar",
               barWidth: 7,
               barGap: "0",
@@ -86,24 +87,12 @@ async function fetchData(params: { quota: string }) {
   loading.value = true;
   try {
     const data = await queryUserAnalysisData(params);
-    const { chartData: resChartData } = data;
     count.value = data.count;
     growth.value = data.growth;
-    resChartData.data.value.forEach((el: number, idx: number) => {
-      if (props.chartType === "bar") {
-        chartData.value.push({
-          value: el,
-          itemStyle: {
-            color: idx % 2 ? themeVariables.value.primaryColor : themeVariables.value.warningColor,
-          },
-        });
-      } else {
-        chartData.value.push(el);
-      }
-    });
+    chartData.value = data.chartData.data.value;
   } catch {
-    // you can report use errorHandler or other
-    loading.value = false;
+    // The request layer has already shown the error
+    // 请求层已提示错误
   } finally {
     loading.value = false;
   }
