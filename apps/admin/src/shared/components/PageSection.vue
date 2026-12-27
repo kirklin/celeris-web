@@ -10,8 +10,9 @@ defineProps<{
 </script>
 
 <template>
-  <!-- A page is made of blocks, each one about a single thing. 页面由多个区块组成，每个区块只展示一项内容 -->
-  <section class="min-w-0 rounded-xl bg-panel p-4 shadow-block md:p-5">
+  <!-- A block in a page made of blocks, and a plain part of a page that is one surface already -->
+  <!-- 在由区块组成的页面中是一个区块，在铺满的页面中只是其中的一部分 -->
+  <section class="min-w-0 rounded-xl bg-panel p-4 shadow-block in-data-[surface=panel]:p-0! in-data-[surface=panel]:shadow-none md:p-5">
     <header v-if="title || description || $slots.extra" class="flex flex-wrap items-center gap-x-4 gap-y-2" :class="{ 'mb-3': $slots.default, 'min-h-8': $slots.extra }">
       <div class="min-w-fit flex-1">
         <h2 v-if="title" class="text-base font-medium">
