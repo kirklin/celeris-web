@@ -81,6 +81,14 @@ Packages are read from their source, so changes show up right away without a bui
 
 Tests check both. Icons from [Iconify](https://icon-sets.iconify.design/) work too, `icon-[tabler--package]` for example, once `@iconify-json/tabler` is installed in `packages/theme`.
 
+## Logo
+
+To use your own logo, replace these:
+
+- `src/shared/components/AppLogo.vue`: the sidebar and the login page. It is drawn in the theme color.
+- `index.html`: shown while the app is loading.
+- `public/`: `favicon.svg` and `favicon.ico` for browser tabs, `apple-touch-icon.png` and `pwa-*.png` for the installed app. The maskable one fills the whole square, with the logo in the middle 80%.
+
 ## Illustrations
 
 `src/shared/illustrations` holds the pictures of cards and empty states. They are drawn in code and take their colors from the theme, so they also work in the dark. Start from `IllustrationFrame`, leave out words, and show the result in `IllustratedCard`:

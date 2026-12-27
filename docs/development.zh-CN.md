@@ -81,6 +81,14 @@ graph LR
 
 这两步都有测试检查。也可以使用 [Iconify](https://icon-sets.iconify.design/) 的图标，例如在 `packages/theme` 中安装 `@iconify-json/tabler` 后使用 `icon-[tabler--package]`。
 
+## 标志
+
+换成自己的标志需要替换以下文件：
+
+- `src/shared/components/AppLogo.vue`：用于侧边栏和登录页，颜色跟随主题。
+- `index.html`：应用加载时显示。
+- `public/`：`favicon.svg` 和 `favicon.ico` 用于浏览器标签页，`apple-touch-icon.png` 和 `pwa-*.png` 用于安装后的应用图标。maskable 图标铺满整个方形，标志位于中间 80% 的范围内。
+
 ## 设计图
 
 `src/shared/illustrations` 中是卡片和空状态使用的设计图，全部用代码绘制，颜色跟随主题，深色模式下也能正常显示。绘制时以 `IllustrationFrame` 为基础，图中不写文字，完成后放入 `IllustratedCard`：
