@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createSSRApp, h, resolveDirective, withDirectives } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { CAAuthority, CAIcon, setupPermission } from "../index";
+import { CAAuthority, CAIcon, CASegmented, setupPermission } from "../index";
 
 function render(component: Parameters<typeof h>[0], props: Record<string, unknown>, roles?: string[]) {
   const app = createSSRApp({ render: () => h(component as any, props, () => "secret") });
@@ -27,6 +27,17 @@ describe("setupPermission", () => {
     });
     setupPermission(app, () => true);
     expect(await renderToString(app)).toContain("delete");
+  });
+});
+
+describe("cASegmented", () => {
+  it("is a labelled group of radio buttons with the current value checked", async () => {
+    const options = [{ value: "day", label: "Day" }, { value: "week", label: "Week" }];
+    const html = await render(CASegmented, { modelValue: "week", options, label: "Range" });
+    expect(html).toContain("role=\"radiogroup\" aria-label=\"Range\"");
+    const inputs = html.match(/<input[^>]*>/g)!;
+    expect(inputs.map(input => input.includes(" checked"))).toEqual([false, true]);
+    expect(new Set(inputs.map(input => input.match(/name="[^"]+"/)![0])).size).toBe(1);
   });
 });
 

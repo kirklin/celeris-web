@@ -18,25 +18,22 @@ const { getRoleLabel } = useRoleLabel();
 const { isBackendMode, setBackendMode, switchRole } = useDemoAccount();
 
 const isActive = computed(() => isBackendMode.value === (props.mode === "backend"));
-const roles = [RoleConstants.ADMIN, RoleConstants.USER];
+const modes = computed(() => [
+  { value: false, label: t("permission.frontendMode") },
+  { value: true, label: t("permission.backendMode") },
+]);
+const roles = computed(() => [RoleConstants.ADMIN, RoleConstants.USER].map(role => ({ value: role as Role, label: getRoleLabel(role) })));
 </script>
 
 <template>
   <PageSection :title="t(`permission.${mode}`)" :description="t(`permission.${mode}Hint`)">
-    <dl class="divide-y divide-border border-y border-border">
+    <dl class="divide-y divide-border border-t border-border">
       <div class="flex min-h-13 items-center gap-4 py-2">
         <dt class="w-28 shrink-0 text-muted-foreground">
           {{ t("permission.mode") }}
         </dt>
         <dd>
-          <NRadioGroup :value="isBackendMode" size="small" @update:value="setBackendMode">
-            <NRadioButton :value="false">
-              {{ t("permission.frontendMode") }}
-            </NRadioButton>
-            <NRadioButton :value="true">
-              {{ t("permission.backendMode") }}
-            </NRadioButton>
-          </NRadioGroup>
+          <CASegmented :model-value="isBackendMode" :options="modes" :label="t('permission.mode')" @update:model-value="setBackendMode" />
         </dd>
       </div>
       <div class="flex min-h-13 items-center gap-4 py-2">
@@ -44,11 +41,7 @@ const roles = [RoleConstants.ADMIN, RoleConstants.USER];
           {{ t("permission.role") }}
         </dt>
         <dd>
-          <NRadioGroup :value="userStore.roles[0]" :disabled="!isActive" size="small" @update:value="(role: Role) => switchRole(role)">
-            <NRadioButton v-for="role in roles" :key="role" :value="role">
-              {{ getRoleLabel(role) }}
-            </NRadioButton>
-          </NRadioGroup>
+          <CASegmented :model-value="userStore.roles[0]" :options="roles" :label="t('permission.role')" :disabled="!isActive" @update:model-value="switchRole" />
         </dd>
       </div>
       <div v-if="isBackendMode" class="flex min-h-13 items-center gap-4 py-2">
@@ -60,7 +53,7 @@ const roles = [RoleConstants.ADMIN, RoleConstants.USER];
         </dd>
       </div>
     </dl>
-    <p v-if="!isActive" class="mt-3 text-sm text-muted-foreground">
+    <p v-if="!isActive" class="mt-1 text-sm text-muted-foreground">
       {{ t(`permission.switchTo.${mode}`) }}
     </p>
   </PageSection>
